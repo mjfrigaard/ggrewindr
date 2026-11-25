@@ -1081,6 +1081,33 @@ When a font file can't be found, the theme falls back to `"sans"`. You can also 
 theme_oksoda(base_family = "sans", title_family = "sans")
 ```
 
+## Call stack
+
+The trees below come from [`stackcallr`](https://mjfrigaard.github.io/stackcallr/). `call_tree_dir()` parses the files in `R/` without running them.
+
+Every theme loads its fonts in its default arguments, so `include_defaults = TRUE` is needed to see the font helpers. `theme_tetris()` uses both of them:
+
+```{r}
+#| label: call-stack-tetris
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "theme_tetris", include_defaults = TRUE)
+```
+
+The rest of each theme is `ggplot2` code. Set `include_ns = "ggplot2"` to show those calls. `theme_aim()` builds on `theme_bw()` and changes its elements with `theme()`:
+
+```{r}
+#| label: call-stack-aim
+#| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
+#| collapse: false
+#| comment: ""
+stackcallr::call_tree_dir("../R", root = "theme_aim", include_defaults = TRUE,
+                          include_ns = "ggplot2")
+```
+
+The other themes follow the same pattern.
+
 ## Using a theme for a whole document
 
 Set a theme once in the setup chunk with `theme_set()`, and the plotting code after it doesn't need a `theme_*()` call.
