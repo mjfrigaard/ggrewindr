@@ -162,13 +162,17 @@ With `mode = "light"`:
 last_plot() + theme_bopit(base_size = 13, mode = "light")
 ```
 
-## Console wars
+## Consoles
 
-`theme_consolewars()`: Sega blue vs. Nintendo red on charcoal. Below we simulate games owned and hours played for two consoles.
+`theme_consoles()` covers three 90s game consoles. Pick one with `variant` (`"consolewars"`, `"n64"`, or `"rzone"`), and switch between dark and light with `mode`. The Nintendo 64 defaults to light, the others to dark.
 
-![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sega-Genesis-NA-Mk2-Console-Set.png), public domain.](../man/figures/theme_consolewars/sega-genesis-na-mk2-console-set.png){width="60%" fig-align="center"}
+### Console wars
 
-![Image: Digital Game Museum, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Super_Nintendo_(7973380020).jpg), CC BY 2.0.](../man/figures/theme_consolewars/super-nintendo-7973380020.jpg){width="60%" fig-align="center"}
+`theme_consoles("consolewars")`: Sega blue vs. Nintendo red on charcoal. Below we simulate games owned and hours played for two consoles.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sega-Genesis-NA-Mk2-Console-Set.png), public domain.](../man/figures/theme_consoles/sega-genesis-na-mk2-console-set.png){width="60%" fig-align="center"}
+
+![Image: Digital Game Museum, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Super_Nintendo_(7973380020).jpg), CC BY 2.0.](../man/figures/theme_consoles/super-nintendo-7973380020.jpg){width="60%" fig-align="center"}
 
 ```{r}
 #| label: consolewars
@@ -178,14 +182,63 @@ kids$hours <- 2 + 0.6 * kids$games + ifelse(kids$console == "SNES", 2, 0) + rnor
 ggplot(kids, aes(x = games, y = hours, color = console)) +
   geom_point() +
   labs(title = "The console wars", caption = "Simulated data", x = "Games owned", y = "Hours per week", color = NULL) +
-  theme_consolewars(base_size = 13)
+  theme_consoles("consolewars", base_size = 13)
 ```
 
 With `mode = "light"`:
 
 ```{r}
 #| label: consolewars-light
-last_plot() + theme_consolewars(base_size = 13, mode = "light")
+last_plot() + theme_consoles("consolewars", base_size = 13, mode = "light")
+```
+
+### Nintendo 64
+
+`theme_consoles("n64")` uses controller gray and the four logo colors. Below we simulate 200 Mario Kart 64 lap times from a heavy tailed t distribution.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:N64-Console-Set.png), public domain.](../man/figures/theme_consoles/n64-console-set.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: n64
+set.seed(64)
+mario_kart_laps <- data.frame(seconds = 45 + 2 * rt(n = 200, df = 3))
+ggplot(mario_kart_laps, aes(x = "", y = seconds)) +
+  geom_boxplot() +
+  labs(title = "Mario Kart 64 (simulated)",
+       x = NULL, y = "Lap time (seconds)") +
+  theme_consoles("n64", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: n64-dark
+last_plot() + theme_consoles("n64", base_size = 13, mode = "dark")
+```
+
+### Tiger R-Zone
+
+`theme_consoles("rzone")` uses Tiger's 1995 R-Zone headset: black plastic, a red frame and title, red LCD, purple, and pink marks, pale blue visor text, and an Archivo Narrow title. Below we simulate the seconds 100 players needed to clear the first level on two tries.
+
+![Image: Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg), public domain.](../man/figures/theme_consoles/tiger-rzone-headset.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: rzone
+set.seed(1993)
+tries <- data.frame(try = rep(c("First", "Second"), each = 100))
+tries$seconds <- rlnorm(200, log(ifelse(tries$try == "First", 40, 20)), 0.5)
+ggplot(tries, aes(x = seconds, y = try, fill = try)) +
+  geom_boxplot(width = 0.3, show.legend = FALSE) +
+  labs(title = "Tiger R-Zone", caption = "Simulated data",
+       x = "Seconds to clear the first level", y = NULL) +
+  theme_consoles("rzone", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: rzone-light
+last_plot() + theme_consoles("rzone", base_size = 13, mode = "light")
 ```
 
 ## CU-SeeMe
@@ -529,23 +582,6 @@ With `mode = "light"`:
 last_plot() + theme_netscape(base_size = 13, mode = "light")
 ```
 
-## Nintendo 64
-
-`theme_n64()` uses controller gray and the four logo colors. Below we simulate 200 Mario Kart 64 lap times from a heavy tailed t distribution.
-
-![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:N64-Console-Set.png), public domain.](../man/figures/theme_n64/n64-console-set.png){width="60%" fig-align="center"}
-
-```{r}
-#| label: n64
-set.seed(64)
-mario_kart_laps <- data.frame(seconds = 45 + 2 * rt(n = 200, df = 3))
-ggplot(mario_kart_laps, aes(x = "", y = seconds)) +
-  geom_boxplot() +
-  labs(title = "Mario Kart 64 (simulated)",
-       x = NULL, y = "Lap time (seconds)") +
-  theme_n64(base_size = 13)
-```
-
 ## Novell NetWare
 
 `theme_netware()` uses three NetWare 2.0 boxes: a pale blush background with dark ink text, a NetWare red frame and title, maroon, red, rose, and blush marks, and a Cabin title. Below we simulate the file servers running each NetWare version from 1990 to 1998.
@@ -562,52 +598,6 @@ ggplot(servers, aes(x = year, y = n, fill = version)) +
   geom_col() +
   labs(title = "NetWare servers", caption = "Simulated data", x = NULL, y = "Servers", fill = "Version") +
   theme_netware(base_size = 13)
-```
-
-## OK Soda
-
-`theme_oksoda()` uses the gray comic book cans Coca-Cola sold from 1993 to 1995: brushed silver, black ink, OK red bars, slate and brick accents, and an OK red Cousine title. Below we simulate one day of sales at 300 test market stores from a normal distribution.
-
-![Image: TeemPlayer, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:OK_Soda_Original_4.jpg), CC BY-SA 3.0.](../man/figures/theme_oksoda/ok-soda-original-4.jpg){width="60%" fig-align="center"}
-
-```{r}
-#| label: oksoda
-set.seed(1014)
-ok_soda_sales <- data.frame(
-  cans = round(rnorm(n = 300, mean = 45, sd = 12))
-)
-ggplot(ok_soda_sales, aes(x = cans)) +
-  geom_histogram(bins = 30) +
-  labs(title = "OK Soda", caption = "Simulated data",
-       subtitle = "Cans sold per store in one day",
-       x = "Cans sold") +
-  theme_oksoda(base_size = 13)
-```
-
-## Orbitz
-
-`theme_orbitz()` uses a bottle of Orbitz, the 1997 drink with floating gel balls: a black background, a gold frame, gold and magenta marks, and a Permanent Marker title. Below we compare the share of kids buying Orbitz and Surge each week after Orbitz arrived.
-
-![Image: Jesse! S?, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bottle_of_Orbitz_drink.jpg), CC BY 2.0.](../man/figures/theme_orbitz/bottle-of-orbitz-drink.jpg){width="40%" fig-align="center"}
-
-```{r}
-#| label: orbitz
-p_surge <- 0.8 * plogis(-2 + 0.6 * (0:6))
-drinks <- data.frame(week = factor(rep(1:7, 2)),
-  choice = factor(rep(c("Surge", "Orbitz"), each = 7), levels = c("Surge", "Orbitz")),
-  share = c(p_surge, -(0.8 - p_surge)))
-ggplot(drinks, aes(x = week, y = share, fill = choice)) +
-  geom_col(width = 0.5) +
-  labs(title = "Orbitz vs. Surge", caption = "Simulated data",
-       x = "Week", y = "Share of kids", fill = NULL) +
-  theme_orbitz(base_size = 13)
-```
-
-With `mode = "light"`:
-
-```{r}
-#| label: orbitz-light
-last_plot() + theme_orbitz(base_size = 13, mode = "light")
 ```
 
 ## Oregon Trail
@@ -753,6 +743,115 @@ With `mode = "light"`:
 last_plot() + theme_snick(base_size = 13, mode = "light")
 ```
 
+## Sodas
+
+`theme_soda()` covers four 90s sodas. Pick one with `variant` (`"oksoda"`, `"surge"`, `"bawls"`, or `"orbitz"`), and switch between dark and light with `mode`. OK Soda defaults to light, the others to dark.
+
+### OK Soda
+
+`theme_soda("oksoda")` uses the gray comic book cans Coca-Cola sold from 1993 to 1995: brushed silver, black ink, OK red bars, slate and brick accents, and an OK red Cousine title. Below we simulate one day of sales at 300 test market stores from a normal distribution.
+
+![Image: TeemPlayer, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:OK_Soda_Original_4.jpg), CC BY-SA 3.0.](../man/figures/theme_soda/ok-soda-original-4.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: oksoda
+set.seed(1014)
+ok_soda_sales <- data.frame(
+  cans = round(rnorm(n = 300, mean = 45, sd = 12))
+)
+ggplot(ok_soda_sales, aes(x = cans)) +
+  geom_histogram(bins = 30) +
+  labs(title = "OK Soda", caption = "Simulated data",
+       subtitle = "Cans sold per store in one day",
+       x = "Cans sold") +
+  theme_soda("oksoda", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: oksoda-dark
+last_plot() + theme_soda("oksoda", base_size = 13, mode = "dark")
+```
+
+### Surge
+
+`theme_soda("surge")`: Surge green on black, with a dark to bright green continuous scale. Below we simulate cans of Surge and hours of video games.
+
+![Image: theimpulsivebuy, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Burger_King_Frozen_Surge_(22789420399).jpg), CC BY-SA 2.0.](../man/figures/theme_soda/burger-king-frozen-surge-22789420399.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: surge
+set.seed(1996)
+teens <- data.frame(cans = rgamma(2000, 2, 0.5))
+teens$hours <- 3 + 1.5 * teens$cans + rnorm(2000, 0, 3)
+ggplot(teens, aes(x = cans, y = hours)) +
+  geom_bin2d(bins = 20) +
+  labs(title = "Surge and video games", caption = "Simulated data", x = "Cans per week", y = "Gaming hours") +
+  theme_soda("surge", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: surge-light
+last_plot() + theme_soda("surge", base_size = 13, mode = "light")
+```
+
+### Bawls
+
+`theme_soda("bawls")` uses a bottle of Bawls Guarana, the 1996 energy drink in cobalt blue glass with raised bumps: a deep navy background, a cobalt frame, glass blue, cap silver, violet, and cyan marks, and a white Libre Caslon Display title. Below we simulate the bottles emptied at a LAN party, by game and night.
+
+![Image: John Prentice, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bawls_bottle_(2009).jpg), CC BY 2.0.](../man/figures/theme_soda/bawls-bottle-2009.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: bawls
+set.seed(1996)
+lan_party <- expand.grid(
+  game = c("Quake", "StarCraft", "Unreal", "Half-Life"),
+  night = c("Friday", "Saturday")
+)
+lan_party$bottles <- rpois(nrow(lan_party), lambda = 30)
+ggplot(lan_party, aes(x = night, y = bottles, fill = game)) +
+  geom_col(position = "dodge") +
+  labs(title = "Bawls at the LAN party", caption = "Simulated data",
+       x = NULL, y = "Bottles emptied", fill = NULL) +
+  theme_soda("bawls", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: bawls-light
+last_plot() + theme_soda("bawls", base_size = 13, mode = "light")
+```
+
+### Orbitz
+
+`theme_soda("orbitz")` uses a bottle of Orbitz, the 1997 drink with floating gel balls: a black background, a gold frame, gold and magenta marks, and a Permanent Marker title. Below we compare the share of kids buying Orbitz and Surge each week after Orbitz arrived.
+
+![Image: Jesse! S?, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bottle_of_Orbitz_drink.jpg), CC BY 2.0.](../man/figures/theme_soda/bottle-of-orbitz-drink.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: orbitz
+p_surge <- 0.8 * plogis(-2 + 0.6 * (0:6))
+drinks <- data.frame(week = factor(rep(1:7, 2)),
+  choice = factor(rep(c("Surge", "Orbitz"), each = 7), levels = c("Surge", "Orbitz")),
+  share = c(p_surge, -(0.8 - p_surge)))
+ggplot(drinks, aes(x = week, y = share, fill = choice)) +
+  geom_col(width = 0.5) +
+  labs(title = "Orbitz vs. Surge", caption = "Simulated data",
+       x = "Week", y = "Share of kids", fill = NULL) +
+  theme_soda("orbitz", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: orbitz-light
+last_plot() + theme_soda("orbitz", base_size = 13, mode = "light")
+```
+
 ## Sony Walkman
 
 `theme_walkman()` uses the Sports Walkman: a sports yellow body, blue buttons, a charcoal display, and an orange SPORTS label. Below we simulate median battery life for three models and two battery types.
@@ -806,30 +905,6 @@ ggplot(shots, aes(x = feet, color = model)) +
   geom_freqpoly(binwidth = 2, linewidth = 1) +
   labs(title = "Super Soaker range (simulated)", x = "Range (feet)", color = "Model") +
   theme_supersoaker(base_size = 13)
-```
-
-## Surge
-
-`theme_surge()`: Surge green on black, with a dark to bright green continuous scale. Below we simulate cans of Surge and hours of video games.
-
-![Image: theimpulsivebuy, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Burger_King_Frozen_Surge_(22789420399).jpg), CC BY-SA 2.0.](../man/figures/theme_surge/burger-king-frozen-surge-22789420399.jpg){width="60%" fig-align="center"}
-
-```{r}
-#| label: surge
-set.seed(1996)
-teens <- data.frame(cans = rgamma(2000, 2, 0.5))
-teens$hours <- 3 + 1.5 * teens$cans + rnorm(2000, 0, 3)
-ggplot(teens, aes(x = cans, y = hours)) +
-  geom_bin2d(bins = 20) +
-  labs(title = "Surge and video games", caption = "Simulated data", x = "Cans per week", y = "Gaming hours") +
-  theme_surge(base_size = 13)
-```
-
-With `mode = "light"`:
-
-```{r}
-#| label: surge-light
-last_plot() + theme_surge(base_size = 13, mode = "light")
 ```
 
 ## Talkboy
@@ -891,31 +966,6 @@ With `mode = "light"`:
 ```{r}
 #| label: tetris-light
 last_plot() + theme_tetris(base_size = 13, mode = "light")
-```
-
-## Tiger R-Zone
-
-`theme_rzone()` uses Tiger's 1995 R-Zone headset: black plastic, a red frame and title, red LCD, purple, and pink marks, pale blue visor text, and an Archivo Narrow title. Below we simulate the seconds 100 players needed to clear the first level on two tries.
-
-![Image: Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg), public domain.](../man/figures/theme_rzone/tiger-rzone-headset.jpg){width="60%" fig-align="center"}
-
-```{r}
-#| label: rzone
-set.seed(1993)
-tries <- data.frame(try = rep(c("First", "Second"), each = 100))
-tries$seconds <- rlnorm(200, log(ifelse(tries$try == "First", 40, 20)), 0.5)
-ggplot(tries, aes(x = seconds, y = try, fill = try)) +
-  geom_boxplot(width = 0.3, show.legend = FALSE) +
-  labs(title = "Tiger R-Zone", caption = "Simulated data",
-       x = "Seconds to clear the first level", y = NULL) +
-  theme_rzone(base_size = 13)
-```
-
-With `mode = "light"`:
-
-```{r}
-#| label: rzone-light
-last_plot() + theme_rzone(base_size = 13, mode = "light")
 ```
 
 ## Titanic
@@ -1029,15 +1079,15 @@ last_plot() + theme_y2k(base_size = 13, mode = "light")
 These themes use Arimo for the body text and a display font for the title:
 
 * Anton (`theme_blockbuster()`)
-* Archivo Black (`theme_n64()` and `theme_freshprince()`)
+* Archivo Black (`theme_consoles("n64")` and `theme_freshprince()`)
 * Macondo (`theme_jurassic()`)
 * Varela Round (`theme_happymeal()`)
 * Caveat (`theme_pogs()`)
 * Barlow Condensed (`theme_walkman()`)
-* Cousine (`theme_oksoda()`)
+* Cousine (`theme_soda("oksoda")`)
 * Kaushan Script (`theme_talkboy()`)
 * Arimo (`theme_wired()`)
-* Permanent Marker (`theme_orbitz()`)
+* Permanent Marker (`theme_soda("orbitz")`)
 * Tinos (`theme_netscape()`)
 * Libre Caslon Display (`theme_titanic()`)
 * Varela Round (`theme_koosh()`)
@@ -1047,7 +1097,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Marcellus (`theme_squeezit()`)
 * Fira Mono (`theme_oregontrail()`)
 * Varela Round (`theme_aim()`)
-* Archivo Narrow (`theme_rzone()`)
+* Archivo Narrow (`theme_consoles("rzone")`)
 * Barlow Condensed (`theme_batman()`)
 * Archivo Black (`theme_snick()`)
 * Yellowtail (`theme_savedbythebell()`)
@@ -1055,12 +1105,13 @@ These themes use Arimo for the body text and a display font for the title:
 * PT Mono (`theme_y2k()`)
 * Patrick Hand (`theme_gushers()`)
 * Anton (`theme_doom()`)
-* Russo One (`theme_consolewars()`)
+* Russo One (`theme_consoles("consolewars")`)
 * Special Elite (`theme_seinfeld()`)
 * Cormorant SC (`theme_powerrangers()`)
 * Arvo (`theme_bopit()`)
 * Comic Neue (`theme_geocities()`)
-* Barlow (`theme_surge()`)
+* Barlow (`theme_soda("surge")`)
+* Libre Caslon Display (`theme_soda("bawls")`)
 * Tinos (`theme_microdrive()`)
 * Cabin (`theme_netware()`)
 * Archivo Narrow (`theme_j2me()`)
@@ -1078,14 +1129,14 @@ When a font file can't be found, the theme falls back to `"sans"`. You can also 
 ```{r}
 #| label: family
 #| eval: false
-theme_oksoda(base_family = "sans", title_family = "sans")
+theme_soda("oksoda", base_family = "sans", title_family = "sans")
 ```
 
 ## Call stack
 
 The trees below come from [`stackcallr`](https://mjfrigaard.github.io/stackcallr/). `call_tree_dir()` parses the files in `R/` without running them.
 
-Every theme loads its fonts in its default arguments, so `include_defaults = TRUE` is needed to see the font helpers. `theme_tetris()` uses both of them:
+Most themes load their fonts in their default arguments, so `include_defaults = TRUE` is needed to see the font helpers. `theme_tetris()` uses both of them:
 
 ```{r}
 #| label: call-stack-tetris
@@ -1115,7 +1166,7 @@ Set a theme once in the setup chunk with `theme_set()`, and the plotting code af
 ```{r}
 #| label: theme-set
 #| eval: false
-ggplot2::theme_set(ggrewindr::theme_oksoda(base_size = 15))
+ggplot2::theme_set(ggrewindr::theme_soda("oksoda", base_size = 15))
 ```
 
 The same works for the light version of a dark theme:

@@ -34,17 +34,16 @@ reference:
 - title: 90s themes
   contents:
   - theme_gameboy
-  - theme_oksoda
+  - theme_soda
   - theme_talkboy
   - theme_blockbuster
   - theme_wired
-  - theme_n64
+  - theme_consoles
   - theme_jurassic
   - theme_happymeal
   - theme_freshprince
   - theme_pogs
   - theme_walkman
-  - theme_orbitz
   - theme_netscape
   - theme_titanic
   - theme_koosh
@@ -55,7 +54,6 @@ reference:
   - theme_squeezit
   - theme_oregontrail
   - theme_aim
-  - theme_rzone
   - theme_batman
   - theme_snick
   - theme_savedbythebell
@@ -63,12 +61,10 @@ reference:
   - theme_y2k
   - theme_gushers
   - theme_doom
-  - theme_consolewars
   - theme_seinfeld
   - theme_powerrangers
   - theme_bopit
   - theme_geocities
-  - theme_surge
   - theme_microdrive
   - theme_netware
   - theme_j2me
