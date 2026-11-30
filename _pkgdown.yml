@@ -33,49 +33,18 @@ navbar:
 reference:
 - title: 90s themes
   contents:
-  - theme_gameboy
   - theme_soda
-  - theme_talkboy
-  - theme_blockbuster
-  - theme_wired
   - theme_consoles
-  - theme_jurassic
-  - theme_happymeal
-  - theme_freshprince
-  - theme_pogs
-  - theme_walkman
-  - theme_netscape
-  - theme_titanic
-  - theme_koosh
-  - theme_tamagotchi
-  - theme_supersoaker
-  - theme_goosebumps
-  - theme_tetris
-  - theme_squeezit
-  - theme_oregontrail
-  - theme_aim
-  - theme_batman
-  - theme_snick
-  - theme_savedbythebell
-  - theme_hypercolor
-  - theme_y2k
-  - theme_gushers
-  - theme_doom
-  - theme_seinfeld
-  - theme_powerrangers
-  - theme_bopit
-  - theme_geocities
-  - theme_microdrive
-  - theme_netware
-  - theme_j2me
-  - theme_palmpilot
-  - theme_visor
-  - theme_pager
-  - theme_cuseeme
-  - theme_vrml
-  - theme_javaapplet
-  - theme_cuecat
-  - theme_audrey
+  - theme_hh_console
+  - theme_movies
+  - theme_shows
+  - theme_toons
+  - theme_internet
+  - theme_tech
+  - theme_media
+  - theme_games
+  - theme_toys
+  - theme_snacks
 - title: Fonts
   contents:
   - font_path

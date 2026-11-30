@@ -4,6 +4,18 @@
 * New Bawls Guarana variant: `theme_soda("bawls")`, sampled from a cobalt Bawls bottle, with a Libre Caslon Display title.
 * Every soda variant has a dark and a light `mode`. OK Soda gains a dark mode, and Bawls has both.
 * `theme_consoles()` replaces `theme_consolewars()`, `theme_n64()`, and `theme_rzone()`, which are removed. Pick a console with `variant` (`"consolewars"`, `"n64"`, or `"rzone"`). Every variant has a dark and a light `mode`; the Nintendo 64 gains a dark mode.
+* `theme_hh_console()` replaces `theme_gameboy()`, which is removed, and adds a Sega Game Gear variant. Use `theme_hh_console("gameboy")` where you used `theme_gameboy()`; the Game Boy gains a dark mode.
+* Nine more families replace the remaining single themes, each with a `variant` and a dark and light `mode` (`mode = NULL` keeps each reference's own look). Use `theme_<family>("<old name>")` where you used `theme_<old name>()`:
+  * `theme_movies()`: batman, jurassic, titanic. Batman keeps only the 1989 palette; the `"classic"` and `"darknight"` palettes are gone.
+  * `theme_shows()`: freshprince, savedbythebell, seinfeld, powerrangers.
+  * `theme_toons()`: snick.
+  * `theme_internet()`: aim, geocities, netscape.
+  * `theme_tech()`: audrey, cuseeme, cuecat, visor, microdrive, palmpilot, walkman, talkboy, pager.
+  * `theme_media()`: wired, y2k, blockbuster, goosebumps.
+  * `theme_games()`: oregontrail, tetris, doom.
+  * `theme_toys()`: bopit, koosh, pogs, supersoaker, tamagotchi.
+  * `theme_snacks()`: squeezit, gushers, happymeal.
+* Removed `theme_j2me()`, `theme_javaapplet()`, `theme_netware()`, `theme_vrml()`, and `theme_hypercolor()`.
 
 # ggrewindr 0.2.0
 
