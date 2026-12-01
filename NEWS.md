@@ -1,4 +1,4 @@
-# ggrewindr (development version)
+# ggrewindr 0.3.0
 
 * `theme_soda()` replaces `theme_oksoda()`, `theme_surge()`, and `theme_orbitz()`, which are removed. Pick a soda with `variant` (`"oksoda"`, `"surge"`, `"bawls"`, or `"orbitz"`). Use `theme_soda("surge")` where you used `theme_surge()`.
 * New Bawls Guarana variant: `theme_soda("bawls")`, sampled from a cobalt Bawls bottle, with a Libre Caslon Display title.
