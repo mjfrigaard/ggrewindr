@@ -54,3 +54,4 @@ articles:
   navbar: ~
   contents:
   - themes
+  - articles/complexity
