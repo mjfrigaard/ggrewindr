@@ -5,7 +5,7 @@
 \title{90s game console theme}
 \usage{
 theme_consoles(
-  variant = c("consolewars", "n64", "rzone"),
+  variant = c("consolewars", "n64", "nes", "rzone"),
   mode = NULL,
   base_size = 15,
   base_family = register_font("Arimo"),
@@ -13,8 +13,8 @@ theme_consoles(
 )
 }
 \arguments{
-\item{variant}{One of \code{"consolewars"} (the default), \code{"n64"}, or
-\code{"rzone"}.}
+\item{variant}{One of \code{"consolewars"} (the default), \code{"n64"}, \code{"nes"},
+or \code{"rzone"}.}
 
 \item{mode}{\code{"dark"} or \code{"light"}. Defaults to the variant's own look.}
 
@@ -30,7 +30,7 @@ font when it's available, otherwise \code{"sans"}.}
 A \code{ggplot2} theme object.
 }
 \description{
-A \code{ggplot2} theme built from three 90s game consoles:
+A \code{ggplot2} theme built from four 90s game consoles:
 }
 \details{
 \itemize{
@@ -40,13 +40,17 @@ purple, gray, and gold marks, and a Nintendo red Russo One title.
 \item \code{"n64"}: the Nintendo 64: a controller gray background, a charcoal
 frame, the red, green, blue, and yellow logo colors, and an Archivo
 Black title.
+\item \code{"nes"}: the Nintendo Entertainment System: a console gray background,
+a controller charcoal frame, red button, charcoal, and gray marks,
+and a Nintendo logo red title in the pixel font Press Start 2P.
 \item \code{"rzone"}: the Tiger R-Zone headset (1995): black plastic, a red frame
 and title, red LCD, purple logo, and pink marks, a pale blue visor text
 color, and an Archivo Narrow title.
 }
 
 Every variant has a dark and a light mode. The Nintendo 64 defaults to
-light (the controller gray), the others default to dark.
+light (the controller gray) and the NES to light (the console gray); the
+others default to dark.
 }
 \examples{
 library(ggplot2)

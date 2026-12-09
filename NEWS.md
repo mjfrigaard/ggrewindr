@@ -1,3 +1,7 @@
+# ggrewindr (development version)
+
+* New Nintendo Entertainment System variant: `theme_consoles("nes")`, sampled from the NES console and controller, with a Press Start 2P title. It has a dark and a light `mode` and defaults to light.
+
 # ggrewindr 0.3.0
 
 * `theme_soda()` replaces `theme_oksoda()`, `theme_surge()`, and `theme_orbitz()`, which are removed. Pick a soda with `variant` (`"oksoda"`, `"surge"`, `"bawls"`, or `"orbitz"`). Use `theme_soda("surge")` where you used `theme_surge()`.

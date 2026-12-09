@@ -1,6 +1,6 @@
 #' 90s game console theme
 #'
-#' A `ggplot2` theme built from three 90s game consoles:
+#' A `ggplot2` theme built from four 90s game consoles:
 #'
 #' * `"consolewars"`: the Sega vs. Nintendo console wars: a charcoal
 #'   background, a Sega blue frame, Sega blue, Nintendo red, Super Nintendo
@@ -8,15 +8,19 @@
 #' * `"n64"`: the Nintendo 64: a controller gray background, a charcoal
 #'   frame, the red, green, blue, and yellow logo colors, and an Archivo
 #'   Black title.
+#' * `"nes"`: the Nintendo Entertainment System: a console gray background,
+#'   a controller charcoal frame, red button, charcoal, and gray marks,
+#'   and a Nintendo logo red title in the pixel font Press Start 2P.
 #' * `"rzone"`: the Tiger R-Zone headset (1995): black plastic, a red frame
 #'   and title, red LCD, purple logo, and pink marks, a pale blue visor text
 #'   color, and an Archivo Narrow title.
 #'
 #' Every variant has a dark and a light mode. The Nintendo 64 defaults to
-#' light (the controller gray), the others default to dark.
+#' light (the controller gray) and the NES to light (the console gray); the
+#' others default to dark.
 #'
-#' @param variant One of `"consolewars"` (the default), `"n64"`, or
-#'     `"rzone"`.
+#' @param variant One of `"consolewars"` (the default), `"n64"`, `"nes"`,
+#'     or `"rzone"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Arimo, which
@@ -36,7 +40,7 @@
 #' p + theme_consoles("n64", base_family = "sans", title_family = "sans")
 #' p + theme_consoles("rzone", mode = "light", base_family = "sans",
 #'                    title_family = "sans")
-theme_consoles <- function(variant = c("consolewars", "n64", "rzone"),
+theme_consoles <- function(variant = c("consolewars", "n64", "nes", "rzone"),
                            mode = NULL,
                            base_size = 15,
                            base_family = register_font("Arimo"),
@@ -48,7 +52,11 @@ theme_consoles <- function(variant = c("consolewars", "n64", "rzone"),
   }
   mode <- match.arg(mode, c("dark", "light"))
   if (is.null(title_family)) {
-    title_family <- register_font(spec$title_font, weight = spec$title_weight)
+    title_family <- if (spec$title_font == "Press Start 2P") {
+      gameboy_font()
+    } else {
+      register_font(spec$title_font, weight = spec$title_weight)
+    }
   }
   pal <- spec[[mode]]
   cols <- pal$cols
@@ -142,6 +150,30 @@ consoles_specs <- list(
                colour = "#E8E8E8", fill = "#4F86F7"),
       # blue, red, green, yellow
       discrete = c("#4F86F7", "#FF4D4D", "#2BC46B", "#FFC300")
+    )
+  ),
+  # the NES console and controller: gray plastic, charcoal face, red buttons
+  nes = list(
+    title_font = "Press Start 2P", title_weight = 400, title_size = 1.1,
+    mode = "light",
+    light = list(
+      cols = c(bg = "#CBCAC6", frame = "#383835", panel = "#D7D6D0",
+               grid = "#BCBCB5", border = NA, text = "#383835",
+               subtitle = "#383835", title = "#A50E0F", strip = "#383835",
+               strip_text = "#D7D6D0", accent = "#C70D02",
+               colour = "#383835", fill = "#C70D02"),
+      # red buttons, charcoal face, lower body gray
+      discrete = c("#C70D02", "#383835", "#72706F")
+    ),
+    # the charcoal controller face becomes the background
+    dark = list(
+      cols = c(bg = "#383835", frame = "#CBCAC6", panel = "#1F1F1F",
+               grid = "#4D4C4C", border = NA, text = "#D7D6D0",
+               subtitle = "#D7D6D0", title = "#FF7B6E", strip = "#CBCAC6",
+               strip_text = "#383835", accent = "#FF5A4A",
+               colour = "#D7D6D0", fill = "#FF5A4A"),
+      # red, console gray, mid gray
+      discrete = c("#FF5A4A", "#CBCAC6", "#8E8C88")
     )
   ),
   # the Tiger R-Zone headset and controller

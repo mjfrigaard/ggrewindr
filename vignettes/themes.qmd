@@ -27,7 +27,7 @@ library(ggplot2)
 
 ## Consoles
 
-`theme_consoles()` covers three 90s game consoles. Pick one with `variant` (`"consolewars"`, `"n64"`, or `"rzone"`), and switch between dark and light with `mode`. The Nintendo 64 defaults to light, the others to dark.
+`theme_consoles()` covers four 90s game consoles. Pick one with `variant` (`"consolewars"`, `"n64"`, `"nes"`, or `"rzone"`), and switch between dark and light with `mode`. The Nintendo 64 and the NES default to light, the others to dark.
 
 ### Console wars
 
@@ -77,6 +77,35 @@ With `mode = "dark"`:
 ```{r}
 #| label: n64-dark
 last_plot() + theme_consoles("n64", base_size = 13, mode = "dark")
+```
+
+### Nintendo Entertainment System
+
+`theme_consoles("nes")` uses the NES console and controller: console gray, a charcoal frame, red, charcoal, and gray marks from the A and B buttons, the controller face, and the lower body, and a Nintendo red Press Start 2P title. Below we simulate the cartridges sold each year in three genres.
+
+![Image: Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NES-Console-Set.png), public domain.](../man/figures/theme_consoles/nes-console-set.png){width="60%" fig-align="center"}
+
+![Image: Evan-Amos, modified by Gunnar.offel, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nintendo-Entertainment-System-NES-Controller-FL.png), public domain.](../man/figures/theme_consoles/nes-controller.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: nes
+set.seed(1985)
+cartridges <- expand.grid(year = 1986:1990,
+                          genre = c("Platformer", "Sports", "Puzzle"))
+cartridges$sold <- rpois(nrow(cartridges),
+                         c(Platformer = 40, Sports = 25, Puzzle = 15)[cartridges$genre])
+ggplot(cartridges, aes(x = factor(year), y = sold, fill = genre)) +
+  geom_col() +
+  labs(title = "NES carts", caption = "Simulated data",
+       x = NULL, y = "Cartridges sold (thousands)", fill = NULL) +
+  theme_consoles("nes", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: nes-dark
+last_plot() + theme_consoles("nes", base_size = 13, mode = "dark")
 ```
 
 ### Tiger R-Zone
@@ -1164,7 +1193,7 @@ last_plot() + theme_shows("powerrangers", base_size = 13, mode = "dark")
 
 ## Fonts
 
-`theme_hh_console("gameboy")` and `theme_games("tetris")` use Press Start 2P, which ships with `ggrewindr`. The other themes use open source fonts from Google Fonts, and they ship with `ggrewindr` too. Each font keeps its license (SIL Open Font License or Apache License) next to it in the `assets` folder (see `font_path()`), so the themes look the same on macOS, Windows, and Linux.
+`theme_hh_console("gameboy")`, `theme_games("tetris")`, and the `theme_consoles("nes")` title use Press Start 2P, which ships with `ggrewindr`. The other themes use open source fonts from Google Fonts, and they ship with `ggrewindr` too. Each font keeps its license (SIL Open Font License or Apache License) next to it in the `assets` folder (see `font_path()`), so the themes look the same on macOS, Windows, and Linux.
 
 These themes use Arimo for the body text and a display font for the title:
 
