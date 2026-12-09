@@ -37,6 +37,14 @@ test_that("theme_consoles has a dark and light mode for every variant", {
                               title_family = "sans")$plot.background$fill, "#383835")
 })
 
+test_that("theme_consoles n64 uses the button colors for its frame", {
+  thm <- theme_consoles("n64", base_family = "sans", title_family = "sans")
+  expect_equal(thm$plot.background$colour, "#0047AB")
+  expect_equal(thm$panel.border$colour, "#009E3C")
+  expect_equal(thm$strip.background$fill, "#FFC300")
+  expect_equal(thm$plot.title$colour, "#E4000F")
+})
+
 test_that("theme_consoles draws a panel border only for n64", {
   expect_s3_class(theme_consoles("n64", base_family = "sans",
                                  title_family = "sans")$panel.border,

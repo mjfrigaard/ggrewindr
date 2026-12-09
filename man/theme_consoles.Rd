@@ -37,9 +37,9 @@ A \code{ggplot2} theme built from four 90s game consoles:
 \item \code{"consolewars"}: the Sega vs. Nintendo console wars: a charcoal
 background, a Sega blue frame, Sega blue, Nintendo red, Super Nintendo
 purple, gray, and gold marks, and a Nintendo red Russo One title.
-\item \code{"n64"}: the Nintendo 64: a controller gray background, a charcoal
-frame, the red, green, blue, and yellow logo colors, and an Archivo
-Black title.
+\item \code{"n64"}: the Nintendo 64: a controller gray background, and the blue,
+green, yellow, and red buttons as the frame, panel border, strips, and
+title. The marks use all four, and the title is Archivo Black.
 \item \code{"nes"}: the Nintendo Entertainment System: a console gray background,
 a controller charcoal frame, red button, charcoal, and gray marks,
 and a Nintendo logo red title in the pixel font Press Start 2P.

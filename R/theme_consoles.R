@@ -5,9 +5,9 @@
 #' * `"consolewars"`: the Sega vs. Nintendo console wars: a charcoal
 #'   background, a Sega blue frame, Sega blue, Nintendo red, Super Nintendo
 #'   purple, gray, and gold marks, and a Nintendo red Russo One title.
-#' * `"n64"`: the Nintendo 64: a controller gray background, a charcoal
-#'   frame, the red, green, blue, and yellow logo colors, and an Archivo
-#'   Black title.
+#' * `"n64"`: the Nintendo 64: a controller gray background, and the blue,
+#'   green, yellow, and red buttons as the frame, panel border, strips, and
+#'   title. The marks use all four, and the title is Archivo Black.
 #' * `"nes"`: the Nintendo Entertainment System: a console gray background,
 #'   a controller charcoal frame, red button, charcoal, and gray marks,
 #'   and a Nintendo logo red title in the pixel font Press Start 2P.
@@ -133,19 +133,19 @@ consoles_specs <- list(
     title_font = "Archivo Black", title_weight = 400, title_size = 1.2,
     mode = "light",
     light = list(
-      cols = c(bg = "#D3D3D3", frame = "#2B2B2B", panel = "#FFFFFF",
-               grid = "#D3D3D3", border = "#2B2B2B", text = "#2B2B2B",
-               subtitle = "#0047AB", title = "#E4000F", strip = "#2B2B2B",
-               strip_text = "#D3D3D3", accent = "#E4000F",
+      cols = c(bg = "#D3D3D3", frame = "#0047AB", panel = "#FFFFFF",
+               grid = "#D3D3D3", border = "#009E3C", text = "#2B2B2B",
+               subtitle = "#0047AB", title = "#E4000F", strip = "#FFC300",
+               strip_text = "#2B2B2B", accent = "#E4000F",
                colour = "#2B2B2B", fill = "#0047AB"),
       # blue, red, green, yellow
       discrete = c("#0047AB", "#E4000F", "#009E3C", "#FFC300")
     ),
     # the charcoal console body becomes the background
     dark = list(
-      cols = c(bg = "#2B2B2B", frame = "#D3D3D3", panel = "#1E1E1E",
-               grid = "#3E3E3E", border = "#D3D3D3", text = "#E8E8E8",
-               subtitle = "#7FA8FF", title = "#FF4D4D", strip = "#D3D3D3",
+      cols = c(bg = "#2B2B2B", frame = "#4F86F7", panel = "#1E1E1E",
+               grid = "#3E3E3E", border = "#2BC46B", text = "#E8E8E8",
+               subtitle = "#7FA8FF", title = "#FF4D4D", strip = "#FFC300",
                strip_text = "#2B2B2B", accent = "#FF4D4D",
                colour = "#E8E8E8", fill = "#4F86F7"),
       # blue, red, green, yellow

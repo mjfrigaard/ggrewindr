@@ -57,7 +57,7 @@ last_plot() + theme_consoles("consolewars", base_size = 13, mode = "light")
 
 ### Nintendo 64
 
-`theme_consoles("n64")` uses controller gray and the four logo colors. Below we simulate 200 Mario Kart 64 lap times from a heavy tailed t distribution.
+`theme_consoles("n64")` uses controller gray and the four button colors: a blue frame, a green panel border, yellow strips, a red title, and all four as marks. Below we simulate 200 Mario Kart 64 lap times from a heavy tailed t distribution.
 
 ![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:N64-Console-Set.png), public domain.](../man/figures/theme_consoles/n64-console-set.png){width="60%" fig-align="center"}
 
