@@ -5,7 +5,7 @@
 \title{90s game console theme}
 \usage{
 theme_consoles(
-  variant = c("consolewars", "n64", "nes", "rzone"),
+  variant = c("consolewars", "genesis", "n64", "nes", "rzone"),
   mode = NULL,
   base_size = 15,
   base_family = register_font("Arimo"),
@@ -13,8 +13,8 @@ theme_consoles(
 )
 }
 \arguments{
-\item{variant}{One of \code{"consolewars"} (the default), \code{"n64"}, \code{"nes"},
-or \code{"rzone"}.}
+\item{variant}{One of \code{"consolewars"} (the default), \code{"genesis"},
+\code{"n64"}, \code{"nes"}, or \code{"rzone"}.}
 
 \item{mode}{\code{"dark"} or \code{"light"}. Defaults to the variant's own look.}
 
@@ -30,13 +30,16 @@ font when it's available, otherwise \code{"sans"}.}
 A \code{ggplot2} theme object.
 }
 \description{
-A \code{ggplot2} theme built from four 90s game consoles:
+A \code{ggplot2} theme built from five 90s game consoles:
 }
 \details{
 \itemize{
 \item \code{"consolewars"}: the Sega vs. Nintendo console wars: a charcoal
 background, a Sega blue frame, Sega blue, Nintendo red, Super Nintendo
 purple, gray, and gold marks, and a Nintendo red Russo One title.
+\item \code{"genesis"}: the Sega Genesis, sampled from the \emph{Sonic the Hedgehog}
+(1991) box art: the black grid background, a white frame, Sonic blue,
+peach, pink, green, and gold marks, and a pink Anton title.
 \item \code{"n64"}: the Nintendo 64: a controller gray background, and the blue,
 green, yellow, and red buttons as the frame, panel border, strips, and
 title. The marks use all four, and the title is Archivo Black.

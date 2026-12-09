@@ -71,6 +71,7 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_hh_console("gamegear")` | Sega Game Gear | Box plots (hours of play per set of batteries) |
 | `theme_soda("oksoda")` | OK Soda | Histograms (cans sold per store) |
 | `theme_soda("bawls")` | Bawls Guarana | Dodged bar graphs (bottles at a LAN party) |
+| `theme_consoles("genesis")` | Sega Genesis (Sonic the Hedgehog box art) | Step plots (rings at the end of each zone) |
 | `theme_consoles("nes")` | Nintendo Entertainment System | Stacked bar graphs (cartridges sold by genre) |
 | `theme_tech("talkboy")` | Talkboy | Frequency polygons (recorded message lengths) |
 

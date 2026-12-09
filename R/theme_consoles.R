@@ -1,10 +1,13 @@
 #' 90s game console theme
 #'
-#' A `ggplot2` theme built from four 90s game consoles:
+#' A `ggplot2` theme built from five 90s game consoles:
 #'
 #' * `"consolewars"`: the Sega vs. Nintendo console wars: a charcoal
 #'   background, a Sega blue frame, Sega blue, Nintendo red, Super Nintendo
 #'   purple, gray, and gold marks, and a Nintendo red Russo One title.
+#' * `"genesis"`: the Sega Genesis, sampled from the *Sonic the Hedgehog*
+#'   (1991) box art: the black grid background, a white frame, Sonic blue,
+#'   peach, pink, green, and gold marks, and a pink Anton title.
 #' * `"n64"`: the Nintendo 64: a controller gray background, and the blue,
 #'   green, yellow, and red buttons as the frame, panel border, strips, and
 #'   title. The marks use all four, and the title is Archivo Black.
@@ -19,8 +22,8 @@
 #' light (the controller gray) and the NES to light (the console gray); the
 #' others default to dark.
 #'
-#' @param variant One of `"consolewars"` (the default), `"n64"`, `"nes"`,
-#'     or `"rzone"`.
+#' @param variant One of `"consolewars"` (the default), `"genesis"`,
+#'     `"n64"`, `"nes"`, or `"rzone"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Arimo, which
@@ -40,7 +43,8 @@
 #' p + theme_consoles("n64", base_family = "sans", title_family = "sans")
 #' p + theme_consoles("rzone", mode = "light", base_family = "sans",
 #'                    title_family = "sans")
-theme_consoles <- function(variant = c("consolewars", "n64", "nes", "rzone"),
+theme_consoles <- function(variant = c("consolewars", "genesis", "n64", "nes",
+                                       "rzone"),
                            mode = NULL,
                            base_size = 15,
                            base_family = register_font("Arimo"),
@@ -126,6 +130,31 @@ consoles_specs <- list(
                strip_text = "#FFFAFA", accent = "#D40000",
                colour = "#0061EA", fill = "#0061EA"),
       discrete = c("#0061EA", "#D40000", "#9384EA", "#909090", "#B28E00")
+    )
+  ),
+  # the Sega Genesis Sonic the Hedgehog box art: black grid, white band,
+  # Sonic blue, his peach belly, the pink title, the leaves, and the sand
+  genesis = list(
+    title_font = "Anton", title_weight = 400, title_size = 1.5,
+    mode = "dark",
+    dark = list(
+      cols = c(bg = "#151A1C", frame = "#F6FAF7", panel = "#23272A",
+               grid = "#34393C", border = NA, text = "#F6FAF7",
+               subtitle = "#78C0E7", title = "#F0466A", strip = "#5E97DA",
+               strip_text = "#151A1C", accent = "#E62951",
+               colour = "#F6FAF7", fill = "#5E97DA"),
+      # blue, peach, pink, green, gold
+      discrete = c("#5E97DA", "#F4A663", "#E62951", "#84B476", "#F8D482")
+    ),
+    # the white band becomes the background, the black grid the frame
+    light = list(
+      cols = c(bg = "#EEF2EF", frame = "#151A1C", panel = "#FFFFFF",
+               grid = "#DCE1DE", border = NA, text = "#151A1C",
+               subtitle = "#29539A", title = "#C81E42", strip = "#29539A",
+               strip_text = "#FFFFFF", accent = "#C81E42",
+               colour = "#151A1C", fill = "#29539A"),
+      # blue, pink, sky, gold, black
+      discrete = c("#29539A", "#C81E42", "#2F86B8", "#8A6A00", "#151A1C")
     )
   ),
   # the Nintendo 64 console and controller, and the four logo colors

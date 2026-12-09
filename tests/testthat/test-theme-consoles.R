@@ -7,6 +7,7 @@ consoles_plot <- function() {
 test_that("theme_consoles keeps each variant's default look", {
   expected <- list(
     consolewars = c(bg = "#1C1C1C", fill = "#427EFF"),
+    genesis = c(bg = "#151A1C", fill = "#5E97DA"),
     n64 = c(bg = "#D3D3D3", fill = "#0047AB"),
     nes = c(bg = "#CBCAC6", fill = "#C70D02"),
     rzone = c(bg = "#1D1D1E", fill = "#F0382A")
@@ -21,7 +22,7 @@ test_that("theme_consoles keeps each variant's default look", {
 })
 
 test_that("theme_consoles has a dark and light mode for every variant", {
-  for (v in c("consolewars", "n64", "nes", "rzone")) {
+  for (v in c("consolewars", "genesis", "n64", "nes", "rzone")) {
     for (m in c("dark", "light")) {
       thm <- theme_consoles(v, mode = m, base_family = "sans", title_family = "sans")
       expect_no_error(ggplot2::ggplotGrob(consoles_plot() + thm))
@@ -33,6 +34,8 @@ test_that("theme_consoles has a dark and light mode for every variant", {
                               title_family = "sans")$plot.background$fill, "#F6E8E7")
   expect_equal(theme_consoles("n64", mode = "dark", base_family = "sans",
                               title_family = "sans")$plot.background$fill, "#2B2B2B")
+  expect_equal(theme_consoles("genesis", mode = "light", base_family = "sans",
+                              title_family = "sans")$plot.background$fill, "#EEF2EF")
   expect_equal(theme_consoles("nes", mode = "dark", base_family = "sans",
                               title_family = "sans")$plot.background$fill, "#383835")
 })

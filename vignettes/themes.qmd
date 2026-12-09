@@ -27,7 +27,7 @@ library(ggplot2)
 
 ## Consoles
 
-`theme_consoles()` covers four 90s game consoles. Pick one with `variant` (`"consolewars"`, `"n64"`, `"nes"`, or `"rzone"`), and switch between dark and light with `mode`. The Nintendo 64 and the NES default to light, the others to dark.
+`theme_consoles()` covers five 90s game consoles. Pick one with `variant` (`"consolewars"`, `"genesis"`, `"n64"`, `"nes"`, or `"rzone"`), and switch between dark and light with `mode`. The Nintendo 64 and the NES default to light, the others to dark.
 
 ### Console wars
 
@@ -53,6 +53,34 @@ With `mode = "light"`:
 ```{r}
 #| label: consolewars-light
 last_plot() + theme_consoles("consolewars", base_size = 13, mode = "light")
+```
+
+### Sega Genesis
+
+`theme_consoles("genesis")` takes its colors from the *Sonic the Hedgehog* (1991) [box art](https://en.wikipedia.org/wiki/File:Sonic_the_Hedgehog_1_Genesis_box_art.jpg), since the console itself is all black: the black grid background, a white frame, Sonic blue, peach, pink, green, and gold marks, and a pink Anton title. Below we simulate the rings 100 players held at the end of three zones.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sega-Genesis-NA-Mk2-Console-Set.png), public domain.](../man/figures/theme_consoles/sega-genesis-na-mk2-console-set.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: genesis
+set.seed(1991)
+rings <- data.frame(zone = rep(c("Green Hill", "Marble", "Spring Yard"),
+                               each = 100))
+rings$rings <- rpois(300, c("Green Hill" = 60, "Marble" = 25,
+                            "Spring Yard" = 45)[rings$zone])
+ggplot(rings, aes(x = rings, colour = zone)) +
+  stat_ecdf(linewidth = 1) +
+  labs(title = "Sonic the Hedgehog", caption = "Simulated data",
+       x = "Rings at the end of the zone", y = "Share of players",
+       colour = NULL) +
+  theme_consoles("genesis", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: genesis-light
+last_plot() + theme_consoles("genesis", base_size = 13, mode = "light")
 ```
 
 ### Nintendo 64
@@ -1197,7 +1225,7 @@ last_plot() + theme_shows("powerrangers", base_size = 13, mode = "dark")
 
 These themes use Arimo for the body text and a display font for the title:
 
-* Anton (`theme_media("blockbuster")`)
+* Anton (`theme_media("blockbuster")` and `theme_consoles("genesis")`)
 * Archivo Black (`theme_consoles("n64")` and `theme_shows("freshprince")`)
 * Macondo (`theme_movies("jurassic")`)
 * Varela Round (`theme_snacks("happymeal")`)

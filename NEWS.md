@@ -1,5 +1,6 @@
 # ggrewindr (development version)
 
+* New Sega Genesis variant: `theme_consoles("genesis")`, with colors from the *Sonic the Hedgehog* (1991) box art and an Anton title. It has a dark and a light `mode` and defaults to dark.
 * New Nintendo Entertainment System variant: `theme_consoles("nes")`, sampled from the NES console and controller, with a Press Start 2P title. It has a dark and a light `mode` and defaults to light.
 * `theme_consoles("n64")` uses its blue, green, yellow, and red buttons for the frame, panel border, strips, and title (they were charcoal), so it no longer looks like the NES.
 
