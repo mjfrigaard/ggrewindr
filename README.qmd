@@ -15,7 +15,7 @@ knitr:
 <!-- badges: start -->
 <!-- badges: end -->
 
-`ggrewindr` is a collection of late 90s `ggplot2` themes in 12 families: sodas, consoles, handhelds, movies, TV shows, cartoons, the internet, tech, media, games, toys, and snacks. Pick a reference with `variant` and switch between dark and light with `mode`. Each theme samples its palette from a freely licensed image of its reference, and every palette is checked for text contrast and color blind separation. The themes started in [`fmggp2`](https://mjfrigaard.github.io/fmggp2/), the support package for [ggplot2: field manual](https://mjfrigaard.github.io/fm-ggp2/).
+`ggrewindr` is a collection of late 90s `ggplot2` themes in 13 families: sodas, consoles, handhelds, movies, TV shows, cartoons, the internet, tech, media, games, toys, snacks, and DNA evidence. Pick a reference with `variant` and switch between dark and light with `mode`. Most themes sample their palette from a freely licensed image of their reference, and every palette is checked for text contrast and color blind separation. Three themes sample non-free images, which are linked rather than bundled: `theme_consoles("genesis")` (the *Sonic the Hedgehog* box art), `theme_media("wired")` (a WIRED cover), and `theme_dna("autorad")` (Figure 2.4 of the 1996 NRC report). `theme_media("goosebumps")` cites no image. The themes started in [`fmggp2`](https://mjfrigaard.github.io/fmggp2/), the support package for [ggplot2: field manual](https://mjfrigaard.github.io/fm-ggp2/).
 
 ## Installation
 
@@ -76,6 +76,7 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_consoles("genesis")` | Sega Genesis (Sonic the Hedgehog box art) | Step plots (rings at the end of each zone) |
 | `theme_consoles("nes")` | Nintendo Entertainment System | Stacked bar graphs (cartridges sold by genre) |
 | `theme_tech("talkboy")` | Talkboy | Frequency polygons (recorded message lengths) |
+| `theme_dna("autorad")` | RFLP autoradiograph (NRC 1996, Figure 2.4) | Bar graphs (D2S44 allele counts by bin) |
 
 The two graphs below use `theme_soda("oksoda")` and `theme_tech("talkboy")` with simulated data.
 

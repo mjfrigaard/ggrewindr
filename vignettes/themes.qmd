@@ -161,6 +161,34 @@ With `mode = "light"`:
 last_plot() + theme_consoles("rzone", base_size = 13, mode = "light")
 ```
 
+## DNA evidence
+
+`theme_dna()` covers 90s forensic DNA typing, as described in the National Research Council report *The Evaluation of Forensic DNA Evidence* (1996). Pick one with `variant` (currently only `"autorad"`), and switch between dark and light with `mode`. The autorad defaults to light.
+
+### Autoradiograph
+
+`theme_dna("autorad")` takes its grays from the RFLP autoradiograph in [Figure 2.4](https://www.ncbi.nlm.nih.gov/books/NBK232609/) of the report (the image is not bundled): pale gray film, dark gray bands, a band gray frame and strips, and a bold Arimo title like the figure's lane labels. The print is grayscale, so there are only three discrete marks. Below are the real D2S44 allele counts per size bin from Table 4.5 of the report, summed over the Canadian, Swiss, French, and Spanish databases.
+
+```{r}
+#| label: autorad
+d2s44 <- data.frame(
+  bin = 4:21,
+  alleles = c(11, 30, 54, 132, 112, 350, 261, 222, 208, 246, 94, 90, 133,
+              302, 222, 209, 58, 46))
+ggplot(d2s44, aes(x = factor(bin), y = alleles)) +
+  geom_col() +
+  labs(title = "D2S44 alleles", x = "Bin", y = "Alleles",
+       caption = "NRC (1996), Table 4.5") +
+  theme_dna("autorad", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: autorad-dark
+last_plot() + theme_dna("autorad", base_size = 13, mode = "dark")
+```
+
 ## Games
 
 `theme_games()` covers three 90s computer games. Pick one with `variant` (`"oregontrail"`, `"tetris"`, or `"doom"`), and switch between dark and light with `mode`. All three default to dark.
@@ -1233,7 +1261,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Barlow Condensed (`theme_tech("walkman")`)
 * Cousine (`theme_soda("oksoda")`)
 * Kaushan Script (`theme_tech("talkboy")`)
-* Arimo (`theme_media("wired")`)
+* Arimo (`theme_media("wired")` and `theme_dna("autorad")`)
 * Permanent Marker (`theme_soda("orbitz")`)
 * Tinos (`theme_internet("netscape")`)
 * Libre Caslon Display (`theme_movies("titanic")`)

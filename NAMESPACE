@@ -2,6 +2,7 @@
 
 export(font_path)
 export(theme_consoles)
+export(theme_dna)
 export(theme_games)
 export(theme_hh_console)
 export(theme_internet)
