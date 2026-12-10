@@ -54,4 +54,5 @@ articles:
   navbar: ~
   contents:
   - themes
-  - articles/complexity
+  - code-health
+  - code-complexity

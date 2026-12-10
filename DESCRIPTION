@@ -19,10 +19,13 @@ Suggests:
     showtext,
     quarto,
     stackcallr,
-    testthat (>= 3.0.0)
+    testthat (>= 3.0.0),
+    covr,
+    glockr
 VignetteBuilder: quarto
-Remotes: 
-    mjfrigaard/stackcallr
+Remotes:  
+    mjfrigaard/stackcallr,
+    mjfrigaard/glockr
 Config/testthat/edition: 3
 URL: https://mjfrigaard.github.io/ggrewindr/, https://github.com/mjfrigaard/ggrewindr
 BugReports: https://github.com/mjfrigaard/ggrewindr/issues
