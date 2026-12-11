@@ -25,6 +25,95 @@ library(ggrewindr)
 library(ggplot2)
 ```
 
+## Cars
+
+`theme_cars()` covers weird 90s car trends. Pick one with `variant` (`"travtek"`, `"digitaldash"`, or `"teal"`), and switch between dark and light with `mode`. TravTek and the digital dash default to dark, teal to light.
+
+### TravTek
+
+TravTek put GPS navigation in 100 Oldsmobile Toronados rented out in Orlando from 1992 to 1993. `theme_cars("travtek")` takes its colors from [video stills of the TravTek screen](https://images-stag.jazelc.com/uploads/theautopian-m2en/Early-In-Car-Navigation-System-Throwback-Thursday-1-20-screenshot-1536x864.png) (Motoring TV, via The Autopian; the stills are copyrighted, so they are linked, not bundled): a black dashboard, a charcoal CRT, cyan touchscreen buttons as strips, cyan, green, yellow, and red map marks, and a yellow Cousine title like the welcome screen. Its light mode follows the black and white screens printed in the Federal Highway Administration's evaluation. Below are trip planning times read from Figure 18 of that report (approximate), by display and voice guidance.
+
+![Image: TravTek local area map, Federal Highway Administration, [FHWA-RD-95-197](https://www.fhwa.dot.gov/publications/research/safety/95197/sec2.cfm), public domain.](../man/figures/theme_cars/fhwa-travtek-local-area-map.png){width="50%" fig-align="center"}
+
+```{r}
+#| label: travtek
+travtek <- data.frame(
+  display = rep(c("None", "Guidance", "Route map"), each = 2),
+  voice = rep(c("Voice on", "Voice off"), times = 3),
+  minutes = c(1.2, 7.2, 1.2, 1.2, 1.4, 1.3))
+travtek$display <- factor(travtek$display, levels = c("None", "Guidance", "Route map"))
+ggplot(travtek, aes(x = display, y = minutes, fill = voice)) +
+  geom_col(position = "dodge") +
+  labs(title = "TravTek trip planning", x = "Visual display",
+       y = "Minutes", fill = NULL, caption = "FHWA-RD-95-197, Figure 18") +
+  theme_cars("travtek", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: travtek-light
+last_plot() + theme_cars("travtek", base_size = 13, mode = "light")
+```
+
+### Digital dashboard
+
+`theme_cars("digitaldash")` uses the vacuum fluorescent cluster of a Mercury Grand Marquis: a black cluster, a charcoal bezel frame, VFD teal text and strips, teal, yellow, red, and orange gauge marks, and a yellow Archivo Narrow title like the warning lights. Below we simulate fuel economy over a week of commuting.
+
+![Image: Ruben de Rijcke, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vfd_car.jpg), CC BY-SA 3.0.](../man/figures/theme_cars/mercury-grand-marquis-vfd-cluster.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: digitaldash
+set.seed(1992)
+trips <- data.frame(
+  day = factor(rep(c("Mon", "Tue", "Wed", "Thu", "Fri"), times = 3),
+               levels = c("Mon", "Tue", "Wed", "Thu", "Fri")),
+  road = rep(c("City", "Highway", "Mixed"), each = 5))
+trips$mpg <- round(rnorm(15, mean = c(City = 17, Highway = 25, Mixed = 21)[trips$road], sd = 1.2), 1)
+ggplot(trips, aes(x = day, y = mpg, colour = road, group = road)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  labs(title = "AVG ECON (simulated)", x = NULL, y = "Miles per gallon",
+       colour = NULL) +
+  theme_cars("digitaldash", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: digitaldash-light
+last_plot() + theme_cars("digitaldash", base_size = 13, mode = "light")
+```
+
+### Teal paint
+
+Teal and aqua were among the most popular new car colors in the early 90s. `theme_cars("teal")` is sampled from a Chevrolet Cavalier in Bright Aqua Metallic: an overcast sky background, an aqua frame and strips, aqua, amber lamp, bumper black, and highlight blue marks, and a Barlow title. Below we simulate the share of new cars painted teal or aqua, by vehicle type, from 1990 to 1999.
+
+![Image: Cutlass, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1992-1994_Chevrolet_Cavalier_VL_coupe_in_Bright_Aqua_Metallic,_front_left,_10-12-2020.jpg), CC0.](../man/figures/theme_cars/chevrolet-cavalier-bright-aqua.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: teal
+set.seed(1995)
+paint <- expand.grid(year = 1990:1999,
+                     type = c("Compact", "Midsize", "Minivan", "Pickup"))
+height <- c(Compact = 14, Midsize = 10, Minivan = 12, Pickup = 6)[paint$type]
+paint$share <- height * exp(-((paint$year - 1993)^2) / 8) + 2 +
+  rnorm(nrow(paint), 0, 0.6)
+ggplot(paint, aes(x = year, y = share, colour = type)) +
+  geom_line(linewidth = 1) +
+  scale_x_continuous(breaks = seq(1990, 1998, 2)) +
+  labs(title = "Teal cars (simulated)", x = NULL,
+       y = "Share of new cars (%)", colour = NULL) +
+  theme_cars("teal", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: teal-dark
+last_plot() + theme_cars("teal", base_size = 13, mode = "dark")
+```
+
 ## Consoles
 
 `theme_consoles()` covers five 90s game consoles. Pick one with `variant` (`"consolewars"`, `"genesis"`, `"n64"`, `"nes"`, or `"rzone"`), and switch between dark and light with `mode`. The Nintendo 64 and the NES default to light, the others to dark.
@@ -219,58 +308,6 @@ With `mode = "dark"`:
 ```{r}
 #| label: str-dark
 last_plot() + theme_dna("str", base_size = 13, mode = "dark")
-```
-
-## PC games
-
-`theme_pc_games()` covers two 90s computer games. Pick one with `variant` (`"oregontrail"` or `"doom"`), and switch between dark and light with `mode`. Both default to dark.
-
-### Oregon Trail
-
-`theme_pc_games("oregontrail")`: The Oregon Trail running in an Apple II emulator, with a gray window frame, a black screen, and three shades of phosphor green. Below we simulate days to reach Oregon from a log normal distribution.
-
-![Image: The Pug Father, [Flickr](https://www.flickr.com/photos/fleur-design/1155468051), CC BY 2.0.](../man/figures/theme_pc_games/nicole-has-dysentary.jpg){width="60%" fig-align="center"}
-
-```{r}
-#| label: oregontrail
-set.seed(1985)
-trips <- data.frame(profession = rep(c("Banker", "Carpenter", "Farmer"), each = 100))
-trips$days <- rlnorm(300, log(c(Banker = 140, Carpenter = 155, Farmer = 170)[trips$profession]), 0.2)
-ggplot(trips, aes(x = profession, y = days, fill = profession)) +
-  geom_boxplot(alpha = 2/3, show.legend = FALSE) +
-  labs(title = "The Oregon Trail (simulated)", x = NULL, y = "Days") +
-  theme_pc_games("oregontrail", base_size = 13)
-```
-
-With `mode = "light"`:
-
-```{r}
-#| label: oregontrail-light
-last_plot() + theme_pc_games("oregontrail", base_size = 13, mode = "light")
-```
-
-### Doom
-
-`theme_pc_games("doom")`: hellfire red and orange on scorched brown. Below we simulate Doom frame rates by processor speed.
-
-![Image: Bethesda, Copyright Microsoft, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Doom_classic_box_art.png), CC BY 3.0.](../man/figures/theme_pc_games/doom-classic-box-art.png){width="60%" fig-align="center"}
-
-```{r}
-#| label: doom
-set.seed(1993)
-pcs <- data.frame(mhz = runif(100, 25, 100))
-pcs$fps <- pmin(35, 0.45 * pcs$mhz + rnorm(100, 0, 3))
-ggplot(pcs, aes(x = mhz, y = fps)) +
-  geom_point() +
-  labs(title = "Doom frame rates", caption = "Simulated data", x = "CPU (MHz)", y = "Frames per second") +
-  theme_pc_games("doom", base_size = 13)
-```
-
-With `mode = "light"`:
-
-```{r}
-#| label: doom-light
-last_plot() + theme_pc_games("doom", base_size = 13, mode = "light")
 ```
 
 ## Handhelds
@@ -608,6 +645,58 @@ With `mode = "light"`:
 ```{r}
 #| label: titanic-light
 last_plot() + theme_movies("titanic", base_size = 13, mode = "light")
+```
+
+## PC games
+
+`theme_pc_games()` covers two 90s computer games. Pick one with `variant` (`"oregontrail"` or `"doom"`), and switch between dark and light with `mode`. Both default to dark.
+
+### Oregon Trail
+
+`theme_pc_games("oregontrail")`: The Oregon Trail running in an Apple II emulator, with a gray window frame, a black screen, and three shades of phosphor green. Below we simulate days to reach Oregon from a log normal distribution.
+
+![Image: The Pug Father, [Flickr](https://www.flickr.com/photos/fleur-design/1155468051), CC BY 2.0.](../man/figures/theme_pc_games/nicole-has-dysentary.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: oregontrail
+set.seed(1985)
+trips <- data.frame(profession = rep(c("Banker", "Carpenter", "Farmer"), each = 100))
+trips$days <- rlnorm(300, log(c(Banker = 140, Carpenter = 155, Farmer = 170)[trips$profession]), 0.2)
+ggplot(trips, aes(x = profession, y = days, fill = profession)) +
+  geom_boxplot(alpha = 2/3, show.legend = FALSE) +
+  labs(title = "The Oregon Trail (simulated)", x = NULL, y = "Days") +
+  theme_pc_games("oregontrail", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: oregontrail-light
+last_plot() + theme_pc_games("oregontrail", base_size = 13, mode = "light")
+```
+
+### Doom
+
+`theme_pc_games("doom")`: hellfire red and orange on scorched brown. Below we simulate Doom frame rates by processor speed.
+
+![Image: Bethesda, Copyright Microsoft, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Doom_classic_box_art.png), CC BY 3.0.](../man/figures/theme_pc_games/doom-classic-box-art.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: doom
+set.seed(1993)
+pcs <- data.frame(mhz = runif(100, 25, 100))
+pcs$fps <- pmin(35, 0.45 * pcs$mhz + rnorm(100, 0, 3))
+ggplot(pcs, aes(x = mhz, y = fps)) +
+  geom_point() +
+  labs(title = "Doom frame rates", caption = "Simulated data", x = "CPU (MHz)", y = "Frames per second") +
+  theme_pc_games("doom", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: doom-light
+last_plot() + theme_pc_games("doom", base_size = 13, mode = "light")
 ```
 
 ## Snacks
@@ -1291,7 +1380,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Varela Round (`theme_snacks("happymeal")`)
 * Caveat (`theme_toys("pogs")`)
 * Barlow Condensed (`theme_tech("walkman")`)
-* Cousine (`theme_soda("oksoda")`)
+* Cousine (`theme_soda("oksoda")` and `theme_cars("travtek")`)
 * Kaushan Script (`theme_tech("talkboy")`)
 * Arimo (`theme_media("wired")` and `theme_dna()`)
 * Permanent Marker (`theme_soda("orbitz")`)
@@ -1304,7 +1393,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Marcellus (`theme_snacks("squeezit")`)
 * Fira Mono (`theme_pc_games("oregontrail")`)
 * Varela Round (`theme_internet("aim")`)
-* Archivo Narrow (`theme_consoles("rzone")`)
+* Archivo Narrow (`theme_consoles("rzone")` and `theme_cars("digitaldash")`)
 * Barlow Condensed (`theme_movies("batman")`)
 * Archivo Black (`theme_toons("snick")`)
 * Yellowtail (`theme_shows("savedbythebell")`)
@@ -1316,7 +1405,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Cormorant SC (`theme_shows("powerrangers")`)
 * Arvo (`theme_toys("bopit")`)
 * Comic Neue (`theme_internet("geocities")`)
-* Barlow (`theme_soda("surge")`)
+* Barlow (`theme_soda("surge")` and `theme_cars("teal")`)
 * Libre Caslon Display (`theme_soda("bawls")`)
 * Tinos (`theme_tech("microdrive")`)
 * Jost (`theme_tech("palmpilot")`)

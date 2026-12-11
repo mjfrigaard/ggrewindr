@@ -1,5 +1,9 @@
 # ggrewindr (development version)
 
+* New `theme_cars()` family for weird 90s car trends, with a dark and a light `mode`:
+    * `theme_cars("travtek")`: the 1992 TravTek in-car navigation screen, with a Cousine title. Defaults to dark.
+    * `theme_cars("digitaldash")`: a vacuum fluorescent digital dashboard (Mercury Grand Marquis), with an Archivo Narrow title. Defaults to dark.
+    * `theme_cars("teal")`: teal paint, from a Chevrolet Cavalier in Bright Aqua Metallic, with a Barlow title. Defaults to light.
 * `theme_handhelds()` replaces `theme_hh_console()`, and `theme_pc_games()` replaces `theme_games()`; the old functions are removed. Tetris moves to the handhelds: use `theme_handhelds("tetris")` where you used `theme_games("tetris")`, `theme_handhelds("gameboy")` or `"gamegear"` where you used `theme_hh_console()`, and `theme_pc_games("oregontrail")` or `"doom"` where you used `theme_games()`.
 * New `theme_dna()` family for 90s forensic DNA typing, as described in the National Research Council report *The Evaluation of Forensic DNA Evidence* (1996). Both variants have a dark and a light `mode`, default to light, and use a bold Arimo title.
     * `theme_dna("autorad")`: an RFLP autoradiograph on a light box (National Cancer Institute photo, public domain), with a cyan glow, blue film, and navy chrome.

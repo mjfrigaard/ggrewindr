@@ -46,6 +46,7 @@ reference:
   - theme_toys
   - theme_snacks
   - theme_dna
+  - theme_cars
 - title: Fonts
   contents:
   - font_path

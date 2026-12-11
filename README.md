@@ -6,15 +6,16 @@
 
 <!-- badges: end -->
 
-`ggrewindr` is a collection of late 90s `ggplot2` themes in 13 families:
-sodas, consoles, handhelds, movies, TV shows, cartoons, the internet,
+`ggrewindr` is a collection of late 90s `ggplot2` themes in 14 families:
+sodas, cars, consoles, handhelds, movies, TV shows, cartoons, the internet,
 tech, media, PC games, toys, snacks, and DNA evidence. Pick a reference with `variant`
 and switch between dark and light with `mode`. Most themes sample their
 palette from a freely licensed image of their reference, and every palette
-is checked for text contrast and color blind separation. Two themes
+is checked for text contrast and color blind separation. Three themes
 sample non-free images, which are linked rather than bundled:
-`theme_consoles("genesis")` (the *Sonic the Hedgehog* box art) and
-`theme_media("wired")` (a WIRED cover). `theme_media("goosebumps")`
+`theme_consoles("genesis")` (the *Sonic the Hedgehog* box art),
+`theme_media("wired")` (a WIRED cover), and `theme_cars("travtek")`
+(TravTek video stills). `theme_media("goosebumps")`
 cites no image. The themes
 started in [`fmggp2`](https://mjfrigaard.github.io/fmggp2/), the support
 package for [ggplot2: field
@@ -80,6 +81,9 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_tech("talkboy")` | Talkboy | Frequency polygons (recorded message lengths) |
 | `theme_dna("autorad")` | RFLP autoradiograph on a light box (NCI photo) | Bar graphs (D2S44 allele counts by bin) |
 | `theme_dna("str")` | STR electropherogram (NIST) | Faceted spike plots (STR peak heights by locus) |
+| `theme_cars("travtek")` | TravTek in-car navigation (1992) | Dodged bar graphs (trip planning time by display) |
+| `theme_cars("digitaldash")` | Digital dashboard (Mercury Grand Marquis) | Line graphs (fuel economy by road) |
+| `theme_cars("teal")` | Teal paint (Chevrolet Cavalier, Bright Aqua) | Line graphs (teal share of new cars by vehicle type) |
 
 The two graphs below use `theme_soda("oksoda")` and
 `theme_tech("talkboy")` with simulated data.

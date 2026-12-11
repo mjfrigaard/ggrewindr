@@ -1,0 +1,183 @@
+#' 90s car theme
+#'
+#' A `ggplot2` theme built from weird 90s car trends:
+#'
+#' * `"travtek"`: TravTek (1992), the in-car navigation test run in 100
+#'   Oldsmobile Toronados in Orlando: a black dashboard, a charcoal CRT,
+#'   cyan touchscreen button strips, cyan, green, yellow, and red map marks,
+#'   and a yellow Cousine title like the welcome screen.
+#' * `"digitaldash"`: a vacuum fluorescent digital dashboard (Mercury Grand
+#'   Marquis): a black cluster, a charcoal bezel frame, VFD teal text,
+#'   teal, yellow, red, and orange gauge marks, and a yellow Archivo Narrow
+#'   title like the warning lights.
+#' * `"teal"`: teal paint, here a Chevrolet Cavalier in Bright Aqua Metallic:
+#'   an overcast sky background, an aqua frame and strips, aqua, amber
+#'   lamp, bumper black, and highlight blue marks, and a Barlow title.
+#'
+#' Every variant has a dark and a light mode. TravTek and the digital dash
+#' default to dark, teal to light.
+#'
+#' @param variant One of `"travtek"` (the default), `"digitaldash"`, or
+#'     `"teal"`.
+#' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
+#' @param base_size Base font size. Defaults to `15`.
+#' @param base_family Base font family. Defaults to Arimo, which
+#'     ships with `ggrewindr`.
+#' @param title_family Title font family. Defaults to the variant's title
+#'     font when it's available, otherwise `"sans"`.
+#'
+#' @return A `ggplot2` theme object.
+#'
+#' @export
+#'
+#' @examples
+#' library(ggplot2)
+#' p <- ggplot(data.frame(x = c("a", "b", "b", "c")), aes(x = x, fill = x)) +
+#'   geom_bar() +
+#'   labs(title = "TravTek")
+#' p + theme_cars("travtek", base_family = "sans", title_family = "sans")
+#' p + theme_cars("digitaldash", base_family = "sans", title_family = "sans")
+#' p + theme_cars("teal", mode = "dark", base_family = "sans",
+#'                title_family = "sans")
+theme_cars <- function(variant = c("travtek", "digitaldash", "teal"),
+                       mode = NULL,
+                       base_size = 15,
+                       base_family = NULL,
+                       title_family = NULL) {
+  variant <- match.arg(variant)
+  spec <- cars_specs[[variant]]
+  if (is.null(mode)) {
+    mode <- spec$mode
+  }
+  mode <- match.arg(mode, c("dark", "light"))
+  if (is.null(base_family)) {
+    base_family <- register_font("Arimo")
+  }
+  if (is.null(title_family)) {
+    title_family <- register_font(spec$title_font, weight = spec$title_weight)
+  }
+  pal <- spec[[mode]]
+  cols <- pal$cols
+  ggplot2::theme_bw(base_size = base_size, base_family = base_family) +
+    ggplot2::theme(
+      text = ggplot2::element_text(colour = cols[["text"]]),
+      plot.background = ggplot2::element_rect(fill = cols[["bg"]],
+                                              colour = cols[["frame"]],
+                                              linewidth = base_size / 2),
+      plot.margin = ggplot2::margin(base_size, base_size, base_size, base_size),
+      plot.title.position = "plot",
+      plot.title = ggplot2::element_text(family = title_family,
+                                         face = spec$title_face,
+                                         colour = cols[["title"]],
+                                         size = ggplot2::rel(spec$title_size)),
+      plot.subtitle = ggplot2::element_text(colour = cols[["text"]],
+                                            margin = ggplot2::margin(2, 0, 8, 0)),
+      panel.background = ggplot2::element_rect(fill = cols[["panel"]]),
+      panel.border = ggplot2::element_blank(),
+      panel.grid.major = ggplot2::element_line(colour = cols[["grid"]],
+                                               linewidth = spec$grid_width),
+      panel.grid.minor = ggplot2::element_blank(),
+      axis.text = ggplot2::element_text(colour = cols[["text"]]),
+      axis.ticks = ggplot2::element_blank(),
+      strip.background = ggplot2::element_rect(fill = cols[["strip"]], colour = NA),
+      strip.text = ggplot2::element_text(colour = cols[["strip_text"]], face = "bold"),
+      legend.background = ggplot2::element_blank(),
+      legend.key = ggplot2::element_rect(fill = cols[["key"]], colour = NA),
+      # discrete fills and colours
+      palette.fill.discrete = pal$discrete,
+      palette.colour.discrete = pal$discrete,
+      # default marks
+      geom = ggplot2::element_geom(ink = cols[["ink"]],
+                                   paper = cols[["panel"]],
+                                   accent = cols[["accent"]],
+                                   colour = cols[["colour"]],
+                                   fill = cols[["fill"]],
+                                   family = base_family)
+    )
+}
+
+# Each variant: title font, face, and size, grid line width, default mode,
+# and a dark and light palette. The palettes share role names so
+# theme_cars() can use one theme body. `key` fills the legend keys and `ink`
+# is the default ink for marks.
+cars_specs <- list(
+  # TravTek video stills (Motoring TV, linked not bundled): dashboard black,
+  # CRT #383B3D, white text #DFDFE1, welcome text yellow #EBE9AA, button
+  # cyan #A2F2FC, map cyan #7EC5D7, YES/NO green #90E581, street blue
+  # #89B7D1, interstate red. Green and red are shifted for colour blindness.
+  travtek = list(
+    title_font = "Cousine", title_weight = 700, title_face = "bold",
+    title_size = 1.4, grid_width = 0.4, mode = "dark",
+    dark = list(
+      cols = c(bg = "#1C1D1E", frame = "#4A4B4C", panel = "#2E3133",
+               grid = "#46505A", text = "#DFDFE1", title = "#E8E27A",
+               strip = "#A2F2FC", strip_text = "#1C1D1E", key = "#2E3133",
+               ink = "#DFDFE1", accent = "#7EC5D7", colour = "#7EC5D7",
+               fill = "#7EC5D7"),
+      # map cyan, button green, welcome yellow, interstate red
+      discrete = c("#7EC5D7", "#4FB83F", "#ECE57A", "#E07070")
+    ),
+    # the FHWA report's printed screens
+    light = list(
+      cols = c(bg = "#E6E7E8", frame = "#393A3A", panel = "#FFFFFF",
+               grid = "#D9DEE3", text = "#1C1D1E", title = "#1F6F80",
+               strip = "#7EC5D7", strip_text = "#1C1D1E", key = "#FFFFFF",
+               ink = "#1C1D1E", accent = "#1C7C90", colour = "#1C7C90",
+               fill = "#1C7C90"),
+      # cyan, green, yellow, and black
+      discrete = c("#1C7C90", "#3B9A2F", "#806F00", "#1C1D1E")
+    )
+  ),
+  # Mercury Grand Marquis VFD cluster (Ruben de Rijcke, CC BY-SA 3.0): black
+  # #121412, bezel #40494A, VFD teal #3FECBA, yellow #FEFA43, red #C6130E,
+  # orange gear letter, blue vinyl dash #5A748C.
+  digitaldash = list(
+    title_font = "Archivo Narrow", title_weight = 700, title_face = "bold",
+    title_size = 1.5, grid_width = 0.4, mode = "dark",
+    dark = list(
+      cols = c(bg = "#121412", frame = "#40494A", panel = "#0A0C0A",
+               grid = "#1F2A26", text = "#3FECBA", title = "#FEFA43",
+               strip = "#3FECBA", strip_text = "#121412", key = "#0A0C0A",
+               ink = "#3FECBA", accent = "#FEFA43", colour = "#3FECBA",
+               fill = "#3FECBA"),
+      # VFD teal, yellow, red, and orange
+      discrete = c("#3FECBA", "#FEFA43", "#F2443A", "#F08A30")
+    ),
+    # the cluster switched off, framed by the blue vinyl dash
+    light = list(
+      cols = c(bg = "#DCE3E8", frame = "#5A748C", panel = "#FFFFFF",
+               grid = "#E3E8EB", text = "#0E3B30", title = "#0E3B30",
+               strip = "#5A748C", strip_text = "#FFFFFF", key = "#FFFFFF",
+               ink = "#0E3B30", accent = "#0E8A6A", colour = "#0E8A6A",
+               fill = "#0E8A6A"),
+      # teal, olive, red, and black
+      discrete = c("#0E8A6A", "#635A00", "#D63A2E", "#1E2227")
+    )
+  ),
+  # Chevrolet Cavalier in Bright Aqua Metallic (Cutlass, CC0): paint
+  # #1F4058 to #126692 to #17ABDB to #61C2EA, amber lamp #F2884B, bumper
+  # #06090D, overcast sky #C2CED1.
+  teal = list(
+    title_font = "Barlow", title_weight = 700, title_face = "bold",
+    title_size = 1.5, grid_width = 0.4, mode = "light",
+    light = list(
+      cols = c(bg = "#E3EAEC", frame = "#126692", panel = "#F7FAFB",
+               grid = "#D3DEE2", text = "#1F2A33", title = "#126692",
+               strip = "#126692", strip_text = "#FFFFFF", key = "#F7FAFB",
+               ink = "#1F2A33", accent = "#C8581A", colour = "#126692",
+               fill = "#126692"),
+      # aqua, amber, bumper black, highlight blue
+      discrete = c("#126692", "#C8581A", "#1E2227", "#4F8FB5")
+    ),
+    # the car in a parking lot at night
+    dark = list(
+      cols = c(bg = "#1E2125", frame = "#17ABDB", panel = "#2A2E33",
+               grid = "#3D434A", text = "#E3EAEC", title = "#61C2EA",
+               strip = "#17ABDB", strip_text = "#0B0E12", key = "#2A2E33",
+               ink = "#E3EAEC", accent = "#F2884B", colour = "#61C2EA",
+               fill = "#61C2EA"),
+      # aqua, amber, chrome, lot line yellow
+      discrete = c("#61C2EA", "#F2884B", "#E3EAEC", "#E2C64A")
+    )
+  )
+)
