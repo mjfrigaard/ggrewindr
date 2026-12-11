@@ -163,11 +163,13 @@ last_plot() + theme_consoles("rzone", base_size = 13, mode = "light")
 
 ## DNA evidence
 
-`theme_dna()` covers 90s forensic DNA typing, as described in the National Research Council report *The Evaluation of Forensic DNA Evidence* (1996). Pick one with `variant` (currently only `"autorad"`), and switch between dark and light with `mode`. The autorad defaults to light.
+`theme_dna()` covers 90s forensic DNA typing, as described in the National Research Council report *The Evaluation of Forensic DNA Evidence* (1996). Pick one with `variant` (`"autorad"` or `"str"`), and switch between dark and light with `mode`. Both default to light.
 
 ### Autoradiograph
 
-`theme_dna("autorad")` takes its grays from the RFLP autoradiograph in [Figure 2.4](https://www.ncbi.nlm.nih.gov/books/NBK232609/) of the report (the image is not bundled): pale gray film, dark gray bands, a band gray frame and strips, and a bold Arimo title like the figure's lane labels. The print is grayscale, so there are only three discrete marks. Below are the real D2S44 allele counts per size bin from Table 4.5 of the report, summed over the Canadian, Swiss, French, and Spanish databases.
+RFLP typing ran a radioactive probe over a membrane and exposed it to x-ray film, which was read on a light box (see [Figure 2.4](https://www.ncbi.nlm.nih.gov/books/NBK232609/) of the report). `theme_dna("autorad")` takes its colors from a photo of sequencing films held up to a light box: a pale cyan glow, blue film, navy chrome, band dark and film blue marks, and a bold Arimo title. There are three discrete marks. Below are the real D2S44 allele counts per size bin from Table 4.5 of the report, summed over the Canadian, Swiss, French, and Spanish databases.
+
+![Image: John Crawford, National Cancer Institute, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:DNA_sequencing_gels.jpg), public domain (cropped).](../man/figures/theme_dna/nci-2488-dna-sequencing-gel.jpg){width="30%" fig-align="center"}
 
 ```{r}
 #| label: autorad
@@ -187,6 +189,36 @@ With `mode = "dark"`:
 ```{r}
 #| label: autorad-dark
 last_plot() + theme_dna("autorad", base_size = 13, mode = "dark")
+```
+
+### STR electropherogram
+
+The report names short tandem repeats (STRs), amplified together and read on automated sequencers, as the method coming next. `theme_dna("str")` takes its colors from an STR electropherogram: a white panel, gray locus box strips, blue, green, black, and red dye channel marks (the red and green are shifted in lightness so they stay apart for red-green colour blindness), and a bold Arimo title. Below we simulate peak heights for the alleles at one locus per dye.
+
+![Image: NIST, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:STR_electropherogram_of_a_three_person_mixture.jpg), public domain.](../man/figures/theme_dna/str-electropherogram-three-person-mixture.jpg){width="50%" fig-align="center"}
+
+```{r}
+#| label: str
+set.seed(1996)
+peaks <- data.frame(
+  dye = rep(c("blue", "green", "black", "red"), each = 4),
+  locus = rep(c("D8S1179", "D3S1358", "vWA", "FGA"), each = 4),
+  size = c(126, 130, 138, 142, 114, 118, 126, 130, 160, 168, 172, 180,
+           220, 228, 232, 240))
+peaks$rfu <- round(rlnorm(16, meanlog = 6.5, sdlog = 0.5))
+peaks$dye <- factor(peaks$dye, levels = c("blue", "green", "black", "red"))
+ggplot(peaks, aes(x = size, ymin = 0, ymax = rfu, colour = dye)) +
+  geom_linerange(linewidth = 1.2) +
+  facet_wrap(~ locus, ncol = 1) +
+  labs(title = "STR peaks", x = "Size (bp)", y = "RFU", colour = "Dye") +
+  theme_dna("str", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: str-dark
+last_plot() + theme_dna("str", base_size = 13, mode = "dark")
 ```
 
 ## Games
@@ -1261,7 +1293,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Barlow Condensed (`theme_tech("walkman")`)
 * Cousine (`theme_soda("oksoda")`)
 * Kaushan Script (`theme_tech("talkboy")`)
-* Arimo (`theme_media("wired")` and `theme_dna("autorad")`)
+* Arimo (`theme_media("wired")` and `theme_dna()`)
 * Permanent Marker (`theme_soda("orbitz")`)
 * Tinos (`theme_internet("netscape")`)
 * Libre Caslon Display (`theme_movies("titanic")`)

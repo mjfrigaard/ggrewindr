@@ -5,7 +5,7 @@
 \title{90s DNA evidence theme}
 \usage{
 theme_dna(
-  variant = c("autorad"),
+  variant = c("autorad", "str"),
   mode = NULL,
   base_size = 15,
   base_family = NULL,
@@ -13,7 +13,7 @@ theme_dna(
 )
 }
 \arguments{
-\item{variant}{One of \code{"autorad"} (the default).}
+\item{variant}{One of \code{"autorad"} (the default) or \code{"str"}.}
 
 \item{mode}{\code{"dark"} or \code{"light"}. Defaults to the variant's own look.}
 
@@ -35,12 +35,15 @@ National Research Council report \emph{The Evaluation of Forensic DNA Evidence}
 }
 \details{
 \itemize{
-\item \code{"autorad"}: the RFLP autoradiograph in Figure 2.4 of the report: pale
-gray x-ray film, dark gray bands, a band gray frame and strips, gray
-marks, and a bold Arimo title like the figure's lane labels.
+\item \code{"autorad"}: an RFLP autoradiograph held up to a light box (National
+Cancer Institute photo 2488): a pale cyan glow, blue film, navy chrome,
+band dark and film blue marks, and a bold Arimo title.
+\item \code{"str"}: an STR electropherogram (NIST): a white panel, gray locus box
+strips, blue, green, black, and red dye channel marks, and a bold Arimo
+title.
 }
 
-Every variant has a dark and a light mode. The autorad defaults to light.
+Every variant has a dark and a light mode. Both default to light.
 }
 \examples{
 library(ggplot2)
@@ -50,4 +53,5 @@ p <- ggplot(data.frame(x = c("a", "b", "b")), aes(x = x, fill = x)) +
 p + theme_dna("autorad", base_family = "sans", title_family = "sans")
 p + theme_dna("autorad", mode = "dark", base_family = "sans",
               title_family = "sans")
+p + theme_dna("str", base_family = "sans", title_family = "sans")
 }

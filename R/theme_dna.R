@@ -4,13 +4,16 @@
 #' National Research Council report *The Evaluation of Forensic DNA Evidence*
 #' (1996):
 #'
-#' * `"autorad"`: the RFLP autoradiograph in Figure 2.4 of the report: pale
-#'   gray x-ray film, dark gray bands, a band gray frame and strips, gray
-#'   marks, and a bold Arimo title like the figure's lane labels.
+#' * `"autorad"`: an RFLP autoradiograph held up to a light box (National
+#'   Cancer Institute photo 2488): a pale cyan glow, blue film, navy chrome,
+#'   band dark and film blue marks, and a bold Arimo title.
+#' * `"str"`: an STR electropherogram (NIST): a white panel, gray locus box
+#'   strips, blue, green, black, and red dye channel marks, and a bold Arimo
+#'   title.
 #'
-#' Every variant has a dark and a light mode. The autorad defaults to light.
+#' Every variant has a dark and a light mode. Both default to light.
 #'
-#' @param variant One of `"autorad"` (the default).
+#' @param variant One of `"autorad"` (the default) or `"str"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Arimo, which
@@ -30,7 +33,8 @@
 #' p + theme_dna("autorad", base_family = "sans", title_family = "sans")
 #' p + theme_dna("autorad", mode = "dark", base_family = "sans",
 #'               title_family = "sans")
-theme_dna <- function(variant = c("autorad"),
+#' p + theme_dna("str", base_family = "sans", title_family = "sans")
+theme_dna <- function(variant = c("autorad", "str"),
                       mode = NULL,
                       base_size = 15,
                       base_family = NULL,
@@ -92,30 +96,57 @@ theme_dna <- function(variant = c("autorad"),
 # theme_dna() can use one theme body. `key` fills the legend keys and `ink`
 # is the default ink for marks.
 dna_specs <- list(
-  # NRC (1996) Figure 2.4, an autorad at the D1S7 locus. The print is
-  # grayscale: film #D7D7D7, band core #3F3F3F, band edge #5C5C5C, smear
-  # #8C8C8C. Fewer than four grays pass mark contrast on the film.
+  # NCI photo 2488 (John Crawford, public domain): sequencing films held up
+  # to a light box. Glow #EDFEFE, film #C9EAF5 to #A6D0E9, band smear
+  # #7BA4C5, band core #3C3740. Chrome is the film blue, deepened.
   autorad = list(
     title_font = "Arimo", title_weight = 700, title_face = "bold",
     title_size = 1.5, grid_width = 0.4, mode = "light",
     light = list(
-      cols = c(bg = "#ECECEC", frame = "#3F3F3F", panel = "#D7D7D7",
-               grid = "#C4C4C4", text = "#3F3F3F", title = "#262626",
-               strip = "#3F3F3F", strip_text = "#ECECEC", key = "#D7D7D7",
-               ink = "#3F3F3F", accent = "#5C5C5C", colour = "#3F3F3F",
-               fill = "#3F3F3F"),
-      # dense band, band core, band edge
-      discrete = c("#1E1E1E", "#3F3F3F", "#5C5C5C")
+      cols = c(bg = "#EDFEFE", frame = "#2F5D86", panel = "#C9EAF5",
+               grid = "#A6D0E9", text = "#3C3740", title = "#2F5D86",
+               strip = "#2F5D86", strip_text = "#EDFEFE", key = "#C9EAF5",
+               ink = "#3C3740", accent = "#5B87AD", colour = "#3C3740",
+               fill = "#2F5D86"),
+      # band core, deep film blue, band smear
+      discrete = c("#3C3740", "#2F5D86", "#5B87AD")
     ),
-    # the film on a darkroom bench
+    # the light box in a dark room
     dark = list(
-      cols = c(bg = "#1E1E1E", frame = "#D7D7D7", panel = "#2B2B2B",
-               grid = "#3F3F3F", text = "#D7D7D7", title = "#ECECEC",
-               strip = "#D7D7D7", strip_text = "#1E1E1E", key = "#2B2B2B",
-               ink = "#D7D7D7", accent = "#8C8C8C", colour = "#D7D7D7",
-               fill = "#D7D7D7"),
-      # clear film, light film, smear
-      discrete = c("#ECECEC", "#B5B5B5", "#8C8C8C")
+      cols = c(bg = "#0F1A24", frame = "#A6D0E9", panel = "#182A38",
+               grid = "#2B4255", text = "#C9EAF5", title = "#EDFEFE",
+               strip = "#A6D0E9", strip_text = "#0F1A24", key = "#182A38",
+               ink = "#C9EAF5", accent = "#6C97BD", colour = "#C9EAF5",
+               fill = "#A6D0E9"),
+      # glow, film, band smear
+      discrete = c("#EDFEFE", "#A6D0E9", "#6C97BD")
+    )
+  ),
+  # NIST STR electropherogram of a three person mixture (Identifiler, public
+  # domain): white panel, locus boxes #C6C9C4, dye traces blue #4A4AF8, green
+  # #43C143, black #3B3B4A, red #BF2A29. Green and red are shifted in
+  # lightness so they stay apart for red-green colour blindness.
+  str = list(
+    title_font = "Arimo", title_weight = 700, title_face = "bold",
+    title_size = 1.5, grid_width = 0.4, mode = "light",
+    light = list(
+      cols = c(bg = "#FFFFFF", frame = "#7E7E7E", panel = "#FFFFFF",
+               grid = "#E2E4E4", text = "#1E1E1E", title = "#1E1E1E",
+               strip = "#C6C9C4", strip_text = "#1E1E1E", key = "#FFFFFF",
+               ink = "#1E1E1E", accent = "#3A3AE6", colour = "#3A3AE6",
+               fill = "#3A3AE6"),
+      # blue, green, black, and red dyes
+      discrete = c("#3A3AE6", "#2E9A2E", "#1E1E1E", "#B01E1E")
+    ),
+    # the traces on a black screen
+    dark = list(
+      cols = c(bg = "#000000", frame = "#C6C9C4", panel = "#141414",
+               grid = "#3B3B3B", text = "#E2E4E4", title = "#FFFFFF",
+               strip = "#C6C9C4", strip_text = "#141414", key = "#141414",
+               ink = "#E2E4E4", accent = "#8080FF", colour = "#8080FF",
+               fill = "#8080FF"),
+      # blue, green, white, and red dyes
+      discrete = c("#8080FF", "#5AD15A", "#E2E4E4", "#D8383A")
     )
   )
 )
