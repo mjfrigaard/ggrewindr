@@ -1,22 +1,17 @@
-#' 90s computer game theme
+#' 90s PC game theme
 #'
-#' A `ggplot2` theme built from three 90s computer games:
+#' A `ggplot2` theme built from 90s computer games:
 #'
 #' * `"oregontrail"`: The Oregon Trail on an Apple II emulator: a gray
 #'   window frame, a black screen, phosphor green text and marks in three
 #'   shades, and a Fira Mono title.
-#' * `"tetris"`: Tetris: a black well, a cyan frame, the seven tetromino
-#'   colors (cyan, yellow, purple, green, red, blue, and orange) as marks,
-#'   and a yellow title in the pixel font Press Start 2P (bundled with the
-#'   package).
 #' * `"doom"`: Doom (1993): a scorched brown background, a hellfire red
 #'   frame and title, red, orange, gunmetal, armor green, blue key, and
 #'   yellow key marks, and an Anton title.
 #'
-#' Every variant has a dark and a light mode, and all three default to dark.
+#' Every variant has a dark and a light mode, and both default to dark.
 #'
-#' @param variant One of `"oregontrail"` (the default), `"tetris"`, or
-#'     `"doom"`.
+#' @param variant One of `"oregontrail"` (the default) or `"doom"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Arimo, which
@@ -32,17 +27,17 @@
 #' library(ggplot2)
 #' p <- ggplot(data.frame(x = c("a", "b", "b")), aes(x = x, fill = x)) +
 #'   geom_bar() +
-#'   labs(title = "Tetris")
-#' p + theme_games("tetris", base_family = "sans", title_family = "sans")
-#' p + theme_games("doom", mode = "light", base_family = "sans",
-#'                 title_family = "sans")
-theme_games <- function(variant = c("oregontrail", "tetris", "doom"),
-                        mode = NULL,
-                        base_size = 15,
-                        base_family = NULL,
-                        title_family = NULL) {
+#'   labs(title = "Doom")
+#' p + theme_pc_games("doom", base_family = "sans", title_family = "sans")
+#' p + theme_pc_games("oregontrail", mode = "light", base_family = "sans",
+#'                    title_family = "sans")
+theme_pc_games <- function(variant = c("oregontrail", "doom"),
+                           mode = NULL,
+                           base_size = 15,
+                           base_family = NULL,
+                           title_family = NULL) {
   variant <- match.arg(variant)
-  spec <- games_specs[[variant]]
+  spec <- pc_games_specs[[variant]]
   if (is.null(mode)) {
     mode <- spec$mode
   }
@@ -51,11 +46,7 @@ theme_games <- function(variant = c("oregontrail", "tetris", "doom"),
     base_family <- register_font("Arimo")
   }
   if (is.null(title_family)) {
-    title_family <- if (spec$title_font == "Press Start 2P") {
-      gameboy_font()
-    } else {
-      register_font(spec$title_font, weight = spec$title_weight)
-    }
+    title_family <- register_font(spec$title_font, weight = spec$title_weight)
   }
   pal <- spec[[mode]]
   cols <- pal$cols
@@ -97,8 +88,8 @@ theme_games <- function(variant = c("oregontrail", "tetris", "doom"),
 }
 
 # Each variant: title font, default mode, and a dark and light palette. The
-# palettes share role names so theme_games() can use one theme body.
-games_specs <- list(
+# palettes share role names so theme_pc_games() can use one theme body.
+pc_games_specs <- list(
   # an Apple II screen in a gray emulator window
   oregontrail = list(
     title_font = "Fira Mono", title_weight = 400, title_size = 1.4,
@@ -117,28 +108,6 @@ games_specs <- list(
                strip = "#005900", strip_text = "#E4EEE4",
                accent = "#2B8A2B", colour = "#005900", fill = "#278027"),
       discrete = c("#005900", "#2B8A2B", "#45B545")
-    )
-  ),
-  # the seven tetromino colors
-  tetris = list(
-    title_font = "Press Start 2P", title_weight = 400, title_size = 1.5,
-    mode = "dark",
-    dark = list(
-      cols = c(bg = "#000000", frame = "#00F0F0", panel = "#0B0B0B",
-               grid = "#333333", text = "#F5F5F5", title = "#F0F000",
-               strip = "#00F0F0", strip_text = "#000000",
-               accent = "#00F0F0", colour = "#F5F5F5", fill = "#00F0F0"),
-      # cyan, yellow, purple, green, red, blue, orange
-      discrete = c("#00F0F0", "#F0F000", "#A000F0", "#00F000", "#F00000",
-                   "#0000F0", "#F0A000")
-    ),
-    light = list(
-      cols = c(bg = "#EDEDED", frame = "#00A0A0", panel = "#FBFBFB",
-               grid = "#D9D9D9", text = "#1A1A1A", title = "#0000F0",
-               strip = "#00A0A0", strip_text = "#1A1A1A",
-               accent = "#00A0A0", colour = "#1A1A1A", fill = "#00A0A0"),
-      discrete = c("#00A0A0", "#959500", "#A000F0", "#00A700", "#F00000",
-                   "#0000F0", "#CD8000")
     )
   ),
   # the hell textures, the status bar, and the keycards

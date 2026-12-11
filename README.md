@@ -8,7 +8,7 @@
 
 `ggrewindr` is a collection of late 90s `ggplot2` themes in 13 families:
 sodas, consoles, handhelds, movies, TV shows, cartoons, the internet,
-tech, media, games, toys, snacks, and DNA evidence. Pick a reference with `variant`
+tech, media, PC games, toys, snacks, and DNA evidence. Pick a reference with `variant`
 and switch between dark and light with `mode`. Most themes sample their
 palette from a freely licensed image of their reference, and every palette
 is checked for text contrast and color blind separation. Two themes
@@ -42,7 +42,7 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_shows("powerrangers")` | Power Rangers | Grouped bubble charts (putties defeated) |
 | `theme_shows("seinfeld")` | Seinfeld | Bubble charts (Seinfeld episodes) |
 | `theme_consoles("consolewars")` | Console wars | Grouped scatter plots (Sega vs. Nintendo) |
-| `theme_games("doom")` | Doom | Scatter plots (frame rate by CPU speed) |
+| `theme_pc_games("doom")` | Doom | Scatter plots (frame rate by CPU speed) |
 | `theme_snacks("gushers")` | Fruit Gushers | Instance charts (lunch table trades by year) |
 | `theme_media("y2k")` | Y2K | Alluvial charts (Y2K prep surveys) |
 | `theme_shows("savedbythebell")` | Saved by the Bell | Slope graphs (Bayside quiz averages) |
@@ -51,10 +51,10 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_movies("batman")` | Batman (1989) | Line graphs (weekly box office) |
 | `theme_consoles("rzone")` | Tiger R-Zone | Raincloud plots (seconds to clear the first level) |
 | `theme_internet("aim")` | AOL Instant Messenger | Grouped violin plots (buddy list sizes) |
-| `theme_games("oregontrail")` | The Oregon Trail | Grouped box plots (days to reach Oregon) |
+| `theme_pc_games("oregontrail")` | The Oregon Trail | Grouped box plots (days to reach Oregon) |
 | `theme_snacks("squeezit")` | Squeezit | Ridgeline plots (seconds to finish a bottle) |
 | `theme_tech("pager")` | Two-way pagers | Overlapping and stacked densities (message lengths by pager) |
-| `theme_games("tetris")` | Tetris | Beeswarm plots (lines cleared by player) |
+| `theme_handhelds("tetris")` | Tetris | Beeswarm plots (lines cleared by player) |
 | `theme_media("goosebumps")` | Goosebumps books | Overlapping dot plots (books read by grade) |
 | `theme_toys("supersoaker")` | Super Soaker | Overlapping frequency polygons (range by model) |
 | `theme_toys("tamagotchi")` | Tamagotchi | Overlapping histograms (virtual pet lifespans) |
@@ -71,8 +71,8 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_tech("microdrive")` | IBM Microdrive | Violin plots (photo file sizes) |
 | `theme_media("wired")` | WIRED magazine | Density plots (story reading times) |
 | `theme_media("blockbuster")` | Blockbuster Video | Dot plots (weekly rentals) |
-| `theme_hh_console("gameboy")` | Original Game Boy screen | Bar graphs (Pokémon starters) |
-| `theme_hh_console("gamegear")` | Sega Game Gear | Box plots (hours of play per set of batteries) |
+| `theme_handhelds("gameboy")` | Original Game Boy screen | Bar graphs (Pokémon starters) |
+| `theme_handhelds("gamegear")` | Sega Game Gear | Box plots (hours of play per set of batteries) |
 | `theme_soda("oksoda")` | OK Soda | Histograms (cans sold per store) |
 | `theme_soda("bawls")` | Bawls Guarana | Dodged bar graphs (bottles at a LAN party) |
 | `theme_consoles("genesis")` | Sega Genesis (Sonic the Hedgehog box art) | Step plots (rings at the end of each zone) |

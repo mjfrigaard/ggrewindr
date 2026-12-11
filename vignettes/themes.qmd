@@ -221,15 +221,15 @@ With `mode = "dark"`:
 last_plot() + theme_dna("str", base_size = 13, mode = "dark")
 ```
 
-## Games
+## PC games
 
-`theme_games()` covers three 90s computer games. Pick one with `variant` (`"oregontrail"`, `"tetris"`, or `"doom"`), and switch between dark and light with `mode`. All three default to dark.
+`theme_pc_games()` covers two 90s computer games. Pick one with `variant` (`"oregontrail"` or `"doom"`), and switch between dark and light with `mode`. Both default to dark.
 
 ### Oregon Trail
 
-`theme_games("oregontrail")`: The Oregon Trail running in an Apple II emulator, with a gray window frame, a black screen, and three shades of phosphor green. Below we simulate days to reach Oregon from a log normal distribution.
+`theme_pc_games("oregontrail")`: The Oregon Trail running in an Apple II emulator, with a gray window frame, a black screen, and three shades of phosphor green. Below we simulate days to reach Oregon from a log normal distribution.
 
-![Image: The Pug Father, [Flickr](https://www.flickr.com/photos/fleur-design/1155468051), CC BY 2.0.](../man/figures/theme_games/nicole-has-dysentary.jpg){width="60%" fig-align="center"}
+![Image: The Pug Father, [Flickr](https://www.flickr.com/photos/fleur-design/1155468051), CC BY 2.0.](../man/figures/theme_pc_games/nicole-has-dysentary.jpg){width="60%" fig-align="center"}
 
 ```{r}
 #| label: oregontrail
@@ -239,45 +239,21 @@ trips$days <- rlnorm(300, log(c(Banker = 140, Carpenter = 155, Farmer = 170)[tri
 ggplot(trips, aes(x = profession, y = days, fill = profession)) +
   geom_boxplot(alpha = 2/3, show.legend = FALSE) +
   labs(title = "The Oregon Trail (simulated)", x = NULL, y = "Days") +
-  theme_games("oregontrail", base_size = 13)
+  theme_pc_games("oregontrail", base_size = 13)
 ```
 
 With `mode = "light"`:
 
 ```{r}
 #| label: oregontrail-light
-last_plot() + theme_games("oregontrail", base_size = 13, mode = "light")
-```
-
-### Tetris
-
-`theme_games("tetris")`: a black well and the seven tetromino colors. Below we simulate lines cleared from a negative binomial distribution.
-
-![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tetrominoes_IJLO_STZ_Worlds.svg), public domain.](../man/figures/theme_games/tetrominoes-ijlo-stz-worlds.png){width="60%" fig-align="center"}
-
-```{r}
-#| label: tetris
-set.seed(1989)
-games <- data.frame(player = rep(c("Casual", "Expert"), each = 80))
-games$lines <- rnbinom(160, size = 5, mu = ifelse(games$player == "Casual", 25, 120))
-ggplot(games, aes(x = player, y = lines, color = player)) +
-  geom_jitter(width = 0.2, show.legend = FALSE) +
-  labs(title = "Tetris (simulated)", x = NULL, y = "Lines cleared") +
-  theme_games("tetris", base_size = 13)
-```
-
-With `mode = "light"`:
-
-```{r}
-#| label: tetris-light
-last_plot() + theme_games("tetris", base_size = 13, mode = "light")
+last_plot() + theme_pc_games("oregontrail", base_size = 13, mode = "light")
 ```
 
 ### Doom
 
-`theme_games("doom")`: hellfire red and orange on scorched brown. Below we simulate Doom frame rates by processor speed.
+`theme_pc_games("doom")`: hellfire red and orange on scorched brown. Below we simulate Doom frame rates by processor speed.
 
-![Image: Bethesda, Copyright Microsoft, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Doom_classic_box_art.png), CC BY 3.0.](../man/figures/theme_games/doom-classic-box-art.png){width="60%" fig-align="center"}
+![Image: Bethesda, Copyright Microsoft, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Doom_classic_box_art.png), CC BY 3.0.](../man/figures/theme_pc_games/doom-classic-box-art.png){width="60%" fig-align="center"}
 
 ```{r}
 #| label: doom
@@ -287,25 +263,25 @@ pcs$fps <- pmin(35, 0.45 * pcs$mhz + rnorm(100, 0, 3))
 ggplot(pcs, aes(x = mhz, y = fps)) +
   geom_point() +
   labs(title = "Doom frame rates", caption = "Simulated data", x = "CPU (MHz)", y = "Frames per second") +
-  theme_games("doom", base_size = 13)
+  theme_pc_games("doom", base_size = 13)
 ```
 
 With `mode = "light"`:
 
 ```{r}
 #| label: doom-light
-last_plot() + theme_games("doom", base_size = 13, mode = "light")
+last_plot() + theme_pc_games("doom", base_size = 13, mode = "light")
 ```
 
-## Handheld consoles
+## Handhelds
 
-`theme_hh_console()` covers two 90s handhelds. Pick one with `variant` (`"gameboy"` or `"gamegear"`), and switch between dark and light with `mode`. The Game Boy defaults to light, the Game Gear to dark.
+`theme_handhelds()` covers two 90s handhelds and Tetris. Pick one with `variant` (`"gameboy"`, `"gamegear"`, or `"tetris"`), and switch between dark and light with `mode`. The Game Boy defaults to light, the Game Gear and Tetris to dark.
 
 ### Game Boy
 
-`theme_hh_console("gameboy")` uses the four shades of green from the original Game Boy screen and the pixel font Press Start 2P, which ships with `ggrewindr`. Below we simulate the starter chosen by 300 *Pokémon Red and Blue* players.
+`theme_handhelds("gameboy")` uses the four shades of green from the original Game Boy screen and the pixel font Press Start 2P, which ships with `ggrewindr`. Below we simulate the starter chosen by 300 *Pokémon Red and Blue* players.
 
-![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Game-Boy-FL.jpg), public domain.](../man/figures/theme_hh_console/game-boy-fl.jpg){width="60%" fig-align="center"}
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Game-Boy-FL.jpg), public domain.](../man/figures/theme_handhelds/game-boy-fl.jpg){width="60%" fig-align="center"}
 
 ```{r}
 #| label: gameboy
@@ -319,21 +295,21 @@ ggplot(pokemon_starters, aes(x = starter, fill = starter)) +
   labs(title = "Pokemon Red and Blue (simulated)",
        subtitle = "Starter chosen by 300 players",
        x = "Starter", y = "Count") +
-  theme_hh_console("gameboy", base_size = 13)
+  theme_handhelds("gameboy", base_size = 13)
 ```
 
 With `mode = "dark"`:
 
 ```{r}
 #| label: gameboy-dark
-last_plot() + theme_hh_console("gameboy", base_size = 13, mode = "dark")
+last_plot() + theme_handhelds("gameboy", base_size = 13, mode = "dark")
 ```
 
 ### Game Gear
 
-`theme_hh_console("gamegear")` uses Sega's 1990 Game Gear: a black bezel, a charcoal frame, the red, green, and blue logo dots as marks, a teal subtitle, and a white Russo One title. Below we simulate how long six AA batteries lasted for 100 players of each game.
+`theme_handhelds("gamegear")` uses Sega's 1990 Game Gear: a black bezel, a charcoal frame, the red, green, and blue logo dots as marks, a teal subtitle, and a white Russo One title. Below we simulate how long six AA batteries lasted for 100 players of each game.
 
-![Image: Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Game-Gear-Handheld.jpg), public domain.](../man/figures/theme_hh_console/game-gear-handheld.jpg){width="60%" fig-align="center"}
+![Image: Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Game-Gear-Handheld.jpg), public domain.](../man/figures/theme_handhelds/game-gear-handheld.jpg){width="60%" fig-align="center"}
 
 ```{r}
 #| label: gamegear
@@ -346,14 +322,38 @@ ggplot(batteries, aes(x = game, y = hours, fill = game)) +
   geom_boxplot(show.legend = FALSE) +
   labs(title = "Game Gear", subtitle = "Hours of play on six AA batteries",
        caption = "Simulated data", x = NULL, y = "Hours") +
-  theme_hh_console("gamegear", base_size = 13)
+  theme_handhelds("gamegear", base_size = 13)
 ```
 
 With `mode = "light"`:
 
 ```{r}
 #| label: gamegear-light
-last_plot() + theme_hh_console("gamegear", base_size = 13, mode = "light")
+last_plot() + theme_handhelds("gamegear", base_size = 13, mode = "light")
+```
+
+### Tetris
+
+`theme_handhelds("tetris")`: Tetris, the Game Boy's pack in game, with a black well and the seven tetromino colors. Below we simulate lines cleared from a negative binomial distribution.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tetrominoes_IJLO_STZ_Worlds.svg), public domain.](../man/figures/theme_handhelds/tetrominoes-ijlo-stz-worlds.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: tetris
+set.seed(1989)
+games <- data.frame(player = rep(c("Casual", "Expert"), each = 80))
+games$lines <- rnbinom(160, size = 5, mu = ifelse(games$player == "Casual", 25, 120))
+ggplot(games, aes(x = player, y = lines, color = player)) +
+  geom_jitter(width = 0.2, show.legend = FALSE) +
+  labs(title = "Tetris (simulated)", x = NULL, y = "Lines cleared") +
+  theme_handhelds("tetris", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: tetris-light
+last_plot() + theme_handhelds("tetris", base_size = 13, mode = "light")
 ```
 
 ## Internet
@@ -1281,7 +1281,7 @@ last_plot() + theme_shows("powerrangers", base_size = 13, mode = "dark")
 
 ## Fonts
 
-`theme_hh_console("gameboy")`, `theme_games("tetris")`, and the `theme_consoles("nes")` title use Press Start 2P, which ships with `ggrewindr`. The other themes use open source fonts from Google Fonts, and they ship with `ggrewindr` too. Each font keeps its license (SIL Open Font License or Apache License) next to it in the `assets` folder (see `font_path()`), so the themes look the same on macOS, Windows, and Linux.
+`theme_handhelds("gameboy")`, `theme_handhelds("tetris")`, and the `theme_consoles("nes")` title use Press Start 2P, which ships with `ggrewindr`. The other themes use open source fonts from Google Fonts, and they ship with `ggrewindr` too. Each font keeps its license (SIL Open Font License or Apache License) next to it in the `assets` folder (see `font_path()`), so the themes look the same on macOS, Windows, and Linux.
 
 These themes use Arimo for the body text and a display font for the title:
 
@@ -1302,7 +1302,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Archivo Black (`theme_toys("supersoaker")`)
 * Uncial Antiqua (`theme_media("goosebumps")`)
 * Marcellus (`theme_snacks("squeezit")`)
-* Fira Mono (`theme_games("oregontrail")`)
+* Fira Mono (`theme_pc_games("oregontrail")`)
 * Varela Round (`theme_internet("aim")`)
 * Archivo Narrow (`theme_consoles("rzone")`)
 * Barlow Condensed (`theme_movies("batman")`)
@@ -1310,8 +1310,8 @@ These themes use Arimo for the body text and a display font for the title:
 * Yellowtail (`theme_shows("savedbythebell")`)
 * PT Mono (`theme_media("y2k")`)
 * Patrick Hand (`theme_snacks("gushers")`)
-* Anton (`theme_games("doom")`)
-* Russo One (`theme_consoles("consolewars")` and `theme_hh_console("gamegear")`)
+* Anton (`theme_pc_games("doom")`)
+* Russo One (`theme_consoles("consolewars")` and `theme_handhelds("gamegear")`)
 * Special Elite (`theme_shows("seinfeld")`)
 * Cormorant SC (`theme_shows("powerrangers")`)
 * Arvo (`theme_toys("bopit")`)
@@ -1338,14 +1338,14 @@ theme_soda("oksoda", base_family = "sans", title_family = "sans")
 
 The trees below come from [`stackcallr`](https://mjfrigaard.github.io/stackcallr/). `call_tree_dir()` parses the files in `R/` without running them.
 
-Each theme picks its fonts inside the function when `base_family` or `title_family` is `NULL`, so the tree shows the font helpers. `theme_games()` uses both of them:
+Each theme picks its fonts inside the function when `base_family` or `title_family` is `NULL`, so the tree shows the font helpers. `theme_handhelds()` uses both of them:
 
 ```{r}
-#| label: call-stack-games
+#| label: call-stack-handhelds
 #| eval: !expr requireNamespace("stackcallr", quietly = TRUE)
 #| collapse: false
 #| comment: ""
-stackcallr::call_tree_dir("../R", root = "theme_games")
+stackcallr::call_tree_dir("../R", root = "theme_handhelds")
 ```
 
 The rest of each theme is `ggplot2` code. Set `include_ns = "ggplot2"` to show those calls. `theme_internet()` builds on `theme_bw()` and changes its elements with `theme()`:
@@ -1375,5 +1375,5 @@ The same works for the light version of a dark theme:
 ```{r}
 #| label: theme-set-light
 #| eval: false
-ggplot2::theme_set(ggrewindr::theme_games("doom", base_size = 15, mode = "light"))
+ggplot2::theme_set(ggrewindr::theme_pc_games("doom", base_size = 15, mode = "light"))
 ```

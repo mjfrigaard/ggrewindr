@@ -11,7 +11,7 @@ A file path.
 }
 \description{
 Returns the folder that holds the fonts shipped with \code{ggrewindr} (currently
-Press Start 2P, used by \code{theme_hh_console("gameboy")} and \code{theme_games("tetris")}).
+Press Start 2P, used by \code{theme_handhelds("gameboy")} and \code{theme_handhelds("tetris")}).
 }
 \examples{
 font_path()

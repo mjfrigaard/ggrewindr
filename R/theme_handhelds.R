@@ -1,6 +1,6 @@
-#' 90s handheld console theme
+#' 90s handheld theme
 #'
-#' A `ggplot2` theme built from two 90s handheld consoles:
+#' A `ggplot2` theme built from 90s handheld consoles and their games:
 #'
 #' * `"gameboy"`: the original Game Boy screen: the four shade green
 #'   palette, a dark green frame, and the pixel font Press Start 2P (bundled
@@ -8,18 +8,24 @@
 #' * `"gamegear"`: the Sega Game Gear (1990): a black bezel, a charcoal
 #'   frame, the red, green, and blue logo dots as marks, a blue Start button
 #'   strip, and a white Russo One title.
+#' * `"tetris"`: Tetris: a black well, a cyan frame, the seven tetromino
+#'   colors (cyan, yellow, purple, green, red, blue, and orange) as marks,
+#'   and a yellow title in the pixel font Press Start 2P (bundled with the
+#'   package).
 #'
 #' Every variant has a dark and a light mode. The Game Boy defaults to light
-#' (the green screen), the Game Gear defaults to dark.
+#' (the green screen), the Game Gear and Tetris default to dark.
 #'
-#' @param variant One of `"gameboy"` (the default) or `"gamegear"`.
+#' @param variant One of `"gameboy"` (the default), `"gamegear"`, or
+#'     `"tetris"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Press Start 2P for the
-#'     Game Boy and Arimo for the Game Gear (both ship with `ggrewindr`),
+#'     Game Boy and Arimo for the others (both ship with `ggrewindr`),
 #'     or `"sans"` when the font file can't be found.
 #' @param title_family Title font family. Defaults to the base family for
-#'     the Game Boy and Russo One for the Game Gear.
+#'     the Game Boy, Russo One for the Game Gear, and Press Start 2P for
+#'     Tetris.
 #'
 #' @return A `ggplot2` theme object.
 #'
@@ -30,15 +36,16 @@
 #' p <- ggplot(data.frame(x = c("a", "b", "b", "c")), aes(x = x, fill = x)) +
 #'   geom_bar() +
 #'   labs(title = "Game Gear")
-#' p + theme_hh_console("gamegear", base_family = "sans", title_family = "sans")
-#' p + theme_hh_console("gameboy", mode = "dark", base_family = "sans")
-theme_hh_console <- function(variant = c("gameboy", "gamegear"),
-                             mode = NULL,
-                             base_size = 15,
-                             base_family = NULL,
-                             title_family = NULL) {
+#' p + theme_handhelds("gamegear", base_family = "sans", title_family = "sans")
+#' p + theme_handhelds("gameboy", mode = "dark", base_family = "sans")
+#' p + theme_handhelds("tetris", base_family = "sans", title_family = "sans")
+theme_handhelds <- function(variant = c("gameboy", "gamegear", "tetris"),
+                            mode = NULL,
+                            base_size = 15,
+                            base_family = NULL,
+                            title_family = NULL) {
   variant <- match.arg(variant)
-  spec <- hh_console_specs[[variant]]
+  spec <- handhelds_specs[[variant]]
   if (is.null(mode)) {
     mode <- spec$mode
   }
@@ -47,7 +54,10 @@ theme_hh_console <- function(variant = c("gameboy", "gamegear"),
     base_family <- if (variant == "gameboy") gameboy_font() else register_font("Arimo")
   }
   if (is.null(title_family)) {
-    title_family <- if (variant == "gameboy") base_family else register_font("Russo One")
+    title_family <- switch(variant,
+                           gameboy = base_family,
+                           gamegear = register_font("Russo One"),
+                           tetris = gameboy_font())
   }
   pal <- spec[[mode]]
   cols <- pal$cols
@@ -95,9 +105,9 @@ theme_hh_console <- function(variant = c("gameboy", "gamegear"),
 }
 
 # Each variant: title size, default mode, and a dark and light palette. The
-# palettes share role names so theme_hh_console() can use one theme body.
+# palettes share role names so theme_handhelds() can use one theme body.
 # `border` is the panel border colour, or NA for none.
-hh_console_specs <- list(
+handhelds_specs <- list(
   # the original Game Boy screen: four shades of green
   gameboy = list(
     title_size = 1.5, mode = "light",
@@ -141,6 +151,29 @@ hh_console_specs <- list(
                colour = "#FAFAFA", fill = "#004EA4"),
       # blue, red, green, gray
       discrete = c("#004EA4", "#B3141C", "#1FA27F", "#8A8A90")
+    )
+  ),
+  # the seven tetromino colors
+  tetris = list(
+    title_size = 1.5, mode = "dark",
+    dark = list(
+      cols = c(bg = "#000000", frame = "#00F0F0", panel = "#0B0B0B",
+               grid = "#333333", border = NA, text = "#F5F5F5",
+               subtitle = "#F5F5F5", title = "#F0F000", strip = "#00F0F0",
+               strip_text = "#000000", accent = "#00F0F0",
+               colour = "#F5F5F5", fill = "#00F0F0"),
+      # cyan, yellow, purple, green, red, blue, orange
+      discrete = c("#00F0F0", "#F0F000", "#A000F0", "#00F000", "#F00000",
+                   "#0000F0", "#F0A000")
+    ),
+    light = list(
+      cols = c(bg = "#EDEDED", frame = "#00A0A0", panel = "#FBFBFB",
+               grid = "#D9D9D9", border = NA, text = "#1A1A1A",
+               subtitle = "#1A1A1A", title = "#0000F0", strip = "#00A0A0",
+               strip_text = "#1A1A1A", accent = "#00A0A0",
+               colour = "#1A1A1A", fill = "#00A0A0"),
+      discrete = c("#00A0A0", "#959500", "#A000F0", "#00A700", "#F00000",
+                   "#0000F0", "#CD8000")
     )
   )
 )

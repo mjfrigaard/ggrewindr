@@ -63,7 +63,7 @@ Flags: `r if (has_scc) s$flags else "not run"`.
 
 ## Most complex files
 
-The table below lists the source files from the highest cyclomatic complexity (the number of independent paths through the code) to the lowest. `theme_hh_console.R` sits near the top because it builds the Game Boy and Game Gear handheld console themes, which branch on variant, light or dark mode, and fonts.
+The table below lists the source files from the highest cyclomatic complexity (the number of independent paths through the code) to the lowest. `theme_handhelds.R` sits near the top because it builds the Game Boy, Game Gear, and Tetris themes, which branch on variant, light or dark mode, and fonts.
 
 ```{r}
 #| label: files

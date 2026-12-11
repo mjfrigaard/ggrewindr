@@ -1,5 +1,6 @@
 # ggrewindr (development version)
 
+* `theme_handhelds()` replaces `theme_hh_console()`, and `theme_pc_games()` replaces `theme_games()`; the old functions are removed. Tetris moves to the handhelds: use `theme_handhelds("tetris")` where you used `theme_games("tetris")`, `theme_handhelds("gameboy")` or `"gamegear"` where you used `theme_hh_console()`, and `theme_pc_games("oregontrail")` or `"doom"` where you used `theme_games()`.
 * New `theme_dna()` family for 90s forensic DNA typing, as described in the National Research Council report *The Evaluation of Forensic DNA Evidence* (1996). Both variants have a dark and a light `mode`, default to light, and use a bold Arimo title.
     * `theme_dna("autorad")`: an RFLP autoradiograph on a light box (National Cancer Institute photo, public domain), with a cyan glow, blue film, and navy chrome.
     * `theme_dna("str")`: an STR electropherogram (NIST, public domain), with blue, green, black, and red dye channel marks.

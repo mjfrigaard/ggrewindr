@@ -1,7 +1,7 @@
 #' Path to the bundled fonts
 #'
 #' Returns the folder that holds the fonts shipped with `ggrewindr` (currently
-#' Press Start 2P, used by `theme_hh_console("gameboy")` and `theme_games("tetris")`).
+#' Press Start 2P, used by `theme_handhelds("gameboy")` and `theme_handhelds("tetris")`).
 #'
 #' @return A file path.
 #'
