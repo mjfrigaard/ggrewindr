@@ -5,7 +5,7 @@
 \title{90s car theme}
 \usage{
 theme_cars(
-  variant = c("travtek", "digitaldash", "teal"),
+  variant = c("travtek", "digitaldash", "teal", "crt"),
   mode = NULL,
   base_size = 15,
   base_family = NULL,
@@ -13,8 +13,8 @@ theme_cars(
 )
 }
 \arguments{
-\item{variant}{One of \code{"travtek"} (the default), \code{"digitaldash"}, or
-\code{"teal"}.}
+\item{variant}{One of \code{"travtek"} (the default), \code{"digitaldash"},
+\code{"teal"}, or \code{"crt"}.}
 
 \item{mode}{\code{"dark"} or \code{"light"}. Defaults to the variant's own look.}
 
@@ -45,10 +45,13 @@ title like the warning lights.
 \item \code{"teal"}: teal paint, here a Chevrolet Cavalier in Bright Aqua Metallic:
 an overcast sky background, an aqua frame and strips, aqua, amber
 lamp, bumper black, and highlight blue marks, and a Barlow title.
+\item \code{"crt"}: a late 80s GM CRT touchscreen showing its navigation compass:
+a dark bezel, a blue screen with a green grid, orange button strips,
+green, orange, white, and pink marks, and a Barlow Condensed title.
 }
 
-Every variant has a dark and a light mode. TravTek and the digital dash
-default to dark, teal to light.
+Every variant has a dark and a light mode. TravTek, the digital dash, and
+the CRT default to dark, teal to light.
 }
 \examples{
 library(ggplot2)
@@ -59,4 +62,5 @@ p + theme_cars("travtek", base_family = "sans", title_family = "sans")
 p + theme_cars("digitaldash", base_family = "sans", title_family = "sans")
 p + theme_cars("teal", mode = "dark", base_family = "sans",
                title_family = "sans")
+p + theme_cars("crt", base_family = "sans", title_family = "sans")
 }

@@ -13,12 +13,15 @@
 #' * `"teal"`: teal paint, here a Chevrolet Cavalier in Bright Aqua Metallic:
 #'   an overcast sky background, an aqua frame and strips, aqua, amber
 #'   lamp, bumper black, and highlight blue marks, and a Barlow title.
+#' * `"crt"`: a late 80s GM CRT touchscreen showing its navigation compass:
+#'   a dark bezel, a blue screen with a green grid, orange button strips,
+#'   green, orange, white, and pink marks, and a Barlow Condensed title.
 #'
-#' Every variant has a dark and a light mode. TravTek and the digital dash
-#' default to dark, teal to light.
+#' Every variant has a dark and a light mode. TravTek, the digital dash, and
+#' the CRT default to dark, teal to light.
 #'
-#' @param variant One of `"travtek"` (the default), `"digitaldash"`, or
-#'     `"teal"`.
+#' @param variant One of `"travtek"` (the default), `"digitaldash"`,
+#'     `"teal"`, or `"crt"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Arimo, which
@@ -39,7 +42,8 @@
 #' p + theme_cars("digitaldash", base_family = "sans", title_family = "sans")
 #' p + theme_cars("teal", mode = "dark", base_family = "sans",
 #'                title_family = "sans")
-theme_cars <- function(variant = c("travtek", "digitaldash", "teal"),
+#' p + theme_cars("crt", base_family = "sans", title_family = "sans")
+theme_cars <- function(variant = c("travtek", "digitaldash", "teal", "crt"),
                        mode = NULL,
                        base_size = 15,
                        base_family = NULL,
@@ -178,6 +182,33 @@ cars_specs <- list(
                fill = "#61C2EA"),
       # aqua, amber, chrome, lot line yellow
       discrete = c("#61C2EA", "#F2884B", "#E3EAEC", "#E2C64A")
+    )
+  ),
+  # GM CRT navigation screen (Oldsmobile_CRT.jpg on Wikimedia Commons,
+  # linked not bundled): bezel #1E1C20, screen blue #0104FC, grid green
+  # #18BC58, PWR and OFF button orange #EA7211, screen text #D0E9FF, red
+  # heading stripe. Blue is darkened and green brightened for contrast.
+  crt = list(
+    title_font = "Barlow Condensed", title_weight = 700, title_face = NULL,
+    title_size = 1.6, grid_width = 0.4, mode = "dark",
+    dark = list(
+      cols = c(bg = "#1E1C20", frame = "#5A5560", panel = "#1418B8",
+               grid = "#23935A", text = "#D0E9FF", title = "#D0E9FF",
+               strip = "#EA7211", strip_text = "#1E1C20", key = "#1418B8",
+               ink = "#D0E9FF", accent = "#F59A3C", colour = "#3FD46E",
+               fill = "#3FD46E"),
+      # grid green, button orange, screen white, stripe pink
+      discrete = c("#3FD46E", "#F59A3C", "#D0E9FF", "#FF7A9A")
+    ),
+    # the screen colours on paper
+    light = list(
+      cols = c(bg = "#DCDAE0", frame = "#1418B8", panel = "#FFFFFF",
+               grid = "#DADDF2", text = "#1E1C20", title = "#1418B8",
+               strip = "#1418B8", strip_text = "#FFFFFF", key = "#FFFFFF",
+               ink = "#1E1C20", accent = "#C2560A", colour = "#1418B8",
+               fill = "#1418B8"),
+      # screen blue, grid green, button orange, bezel black
+      discrete = c("#1418B8", "#0E8A45", "#C2560A", "#1E1C20")
     )
   )
 )
