@@ -47,6 +47,7 @@ reference:
   - theme_snacks
   - theme_dna
   - theme_cars
+  - theme_shoes
 - title: Fonts
   contents:
   - font_path

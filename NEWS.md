@@ -1,6 +1,14 @@
 # ggrewindr (development version)
 
 * `theme_tech("visor", mode = "dark")` gains a fourth discrete color, orange, like the orange Visor Deluxe.
+* New `theme_shoes()` family for popular 90s shoe companies and styles, with a dark and a light `mode`:
+    * `theme_shoes("jordan")`: the black and red Air Jordan XI (1995), with an Anton title. Defaults to dark.
+    * `theme_shoes("lagear")`: L.A. Gear Lights, with a Kaushan Script title. Defaults to dark.
+    * `theme_shoes("britishknights")`: the shoes in British Knights print ads, with an Archivo Black title. Defaults to light.
+    * `theme_shoes("reebokpump")`: the Reebok Pump, from three print ads, with an Archivo Narrow title. Defaults to dark.
+    * `theme_shoes("airmax")`: the Nike Air Max 95 in Grape, with a Barlow Condensed title. Defaults to light.
+    * `theme_shoes("docmartens")`: Dr. Martens boots, with cherry red (oxblood in light mode) and forest green marks and a Yellowtail title. Defaults to dark.
+    * `theme_shoes("timberland")`: Timberland 6 inch boots, with an Arvo title. Defaults to light.
 * New `theme_cars()` family for weird 90s car trends, with a dark and a light `mode`:
     * `theme_cars("travtek")`: the 1992 TravTek in-car navigation screen, with a Cousine title. Defaults to dark.
     * `theme_cars("digitaldash")`: a vacuum fluorescent digital dashboard (Mercury Grand Marquis), with an Archivo Narrow title. Defaults to dark.
