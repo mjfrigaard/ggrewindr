@@ -65,7 +65,7 @@ ggplot(lights, aes(x = month, y = lit, colour = grade)) +
   theme_shoes("lagear", base_size = 13)
 ```
 
-With `mode = "light"`:
+With `mode = "light"`, the colors come from two pairs of the L.A. Gear Regulator, the shoe with a compression button on the tongue. A print ad gives the cream paper background, black frame, lime strips, and teal title, and a seller's photo of a white pair adds the orange and royal blue laces. The marks are lime, orange, royal blue, teal, and black. Both pictures are copyrighted, so they are not bundled.
 
 ```{r}
 #| label: lagear-light

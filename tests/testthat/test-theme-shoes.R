@@ -33,6 +33,8 @@ test_that("theme_shoes has a dark and light mode for every variant", {
   }
   expect_equal(theme_shoes("jordan", mode = "light", base_family = "sans",
                            title_family = "sans")$plot.background$fill, "#E9E7E4")
+  expect_equal(theme_shoes("lagear", mode = "light", base_family = "sans",
+                           title_family = "sans")$plot.background$fill, "#F8F1DC")
   expect_equal(theme_shoes("airmax", mode = "dark", base_family = "sans",
                            title_family = "sans")$plot.background$fill, "#16151B")
 })

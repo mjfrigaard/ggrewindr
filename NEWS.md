@@ -4,7 +4,7 @@
 * Each theme family has its own vignette, such as `vignette("theme_shoes")`, with every variant in its dark and light modes. `vignette("themes")` links to them and covers fonts, call stacks, and `theme_set()`.
 * New `theme_shoes()` family for popular 90s shoe companies and styles, with a dark and a light `mode`:
     * `theme_shoes("jordan")`: the black and red Air Jordan XI (1995), with an Anton title. Defaults to dark.
-    * `theme_shoes("lagear")`: L.A. Gear Lights, with a Kaushan Script title. Defaults to dark.
+    * `theme_shoes("lagear")`: L.A. Gear Lights in dark mode and the Regulator, from a print ad and a photo, in light mode, with a Kaushan Script title. Defaults to dark.
     * `theme_shoes("britishknights")`: the shoes in British Knights print ads, with an Archivo Black title. Defaults to light.
     * `theme_shoes("reebokpump")`: the Reebok Pump, from three print ads, with an Archivo Narrow title. Defaults to dark.
     * `theme_shoes("airmax")`: the Nike Air Max 95 in Grape, with a Barlow Condensed title. Defaults to light.

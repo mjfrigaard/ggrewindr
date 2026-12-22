@@ -7,7 +7,9 @@
 #'   carbon gray, and sky blue marks, and an Anton title.
 #' * `"lagear"`: L.A. Gear Lights: a black shoe with a purple frame, gold
 #'   strips, purple, orange, gold, and heel light red marks, and a gold
-#'   Kaushan Script title.
+#'   Kaushan Script title. Light mode is two pairs of the Regulator:
+#'   cream paper, a black frame, lime strips, lime, orange, royal blue,
+#'   teal, and black marks, and a teal title.
 #' * `"britishknights"`: the shoes in British Knights print ads: white
 #'   leather, a black frame, royal blue strips and title, royal blue, red,
 #'   slate teal, and black marks, and an Archivo Black title.
@@ -142,7 +144,11 @@ shoes_specs <- list(
   # L.A. Gear Lights (davesneakers on Flickr, CC BY-ND 2.0, linked not
   # bundled): black #151415, laces #38363C, tongue purple #3C319D to #6259CF,
   # orange #BF6A17, gold #E2A951 to #F7CB5C. The red is the heel light, which
-  # is off in the photo.
+  # is off in the photo. Light mode is two Regulator pictures
+  # (copyrighted, sampled not bundled). Print ad: paper #FEFBE8, laces
+  # #9FAB63, dial #8EAE5E, logo teal #469180, sole black #191A17. Seller's
+  # photo: laces #F7672F and #2D3F7B, dial #DA513B. Marks are more saturated
+  # than the pictures, and lime and orange are darker, to show on white.
   lagear = list(
     title_font = "Kaushan Script", title_weight = 400, title_face = NULL,
     title_size = 1.5, grid_width = 0.4, mode = "dark",
@@ -155,15 +161,15 @@ shoes_specs <- list(
       # tongue purple, orange, gold, heel light red
       discrete = c("#8F86F2", "#DB7A1C", "#F7CB5C", "#F0405A")
     ),
-    # the white box
+    # the Regulator, lime and orange pairs
     light = list(
-      cols = c(bg = "#EEEBE4", frame = "#3C319D", panel = "#FFFFFF",
-               grid = "#E0DCE8", text = "#151415", title = "#3C319D",
-               strip = "#3C319D", strip_text = "#FFFFFF", key = "#FFFFFF",
-               ink = "#151415", accent = "#B85A0C", colour = "#3C319D",
-               fill = "#3C319D"),
-      # tongue purple, orange, gold, black
-      discrete = c("#3C319D", "#A84A08", "#AC9026", "#151415")
+      cols = c(bg = "#F8F1DC", frame = "#1B1B1D", panel = "#FFFFFF",
+               grid = "#E8E2CF", text = "#1B1B1D", title = "#1A6B60",
+               strip = "#A5CC4A", strip_text = "#1B1B1D", key = "#FFFFFF",
+               ink = "#1B1B1D", accent = "#1A6B60", colour = "#6E9A1F",
+               fill = "#6E9A1F"),
+      # lace lime, lace orange, lace blue, logo teal, sole black
+      discrete = c("#6E9A1F", "#E05A14", "#2B3F9E", "#1A6B60", "#1B1B1D")
     )
   ),
   # Shoes in three British Knights print ads and catalog pages (copyrighted,

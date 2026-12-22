@@ -41,7 +41,9 @@ leather background, a red sole frame, strips, and title, red, white,
 carbon gray, and sky blue marks, and an Anton title.
 \item \code{"lagear"}: L.A. Gear Lights: a black shoe with a purple frame, gold
 strips, purple, orange, gold, and heel light red marks, and a gold
-Kaushan Script title.
+Kaushan Script title. Light mode is two pairs of the Regulator:
+cream paper, a black frame, lime strips, lime, orange, royal blue,
+teal, and black marks, and a teal title.
 \item \code{"britishknights"}: the shoes in British Knights print ads: white
 leather, a black frame, royal blue strips and title, royal blue, red,
 slate teal, and black marks, and an Archivo Black title.

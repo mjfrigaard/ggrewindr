@@ -14,7 +14,7 @@ palette from a freely licensed image of their reference, and every palette
 is checked for text contrast and color blind separation. Nine themes
 sample non-free, restricted, or unclearly licensed images, which are linked or credited rather than bundled:
 `theme_consoles("genesis")` (the *Sonic the Hedgehog* box art),
-`theme_media("wired")` (a WIRED cover), `theme_cars("travtek")` (TravTek video stills), `theme_cars("crt")` (a GM CRT touchscreen photo), `theme_shoes("jordan")` and `theme_shoes("lagear")` (photos that don't allow changes), `theme_shoes("britishknights")` and `theme_shoes("reebokpump")` (print ads), and `theme_shoes("airmax")` (a store's product photo). `theme_media("goosebumps")`
+`theme_media("wired")` (a WIRED cover), `theme_cars("travtek")` (TravTek video stills), `theme_cars("crt")` (a GM CRT touchscreen photo), `theme_shoes("jordan")` and `theme_shoes("lagear")` (photos that don't allow changes, plus a print ad and a seller's photo for light mode L.A. Gear), `theme_shoes("britishknights")` and `theme_shoes("reebokpump")` (print ads), and `theme_shoes("airmax")` (a store's product photo). `theme_media("goosebumps")`
 cites no image. The themes
 started in [`fmggp2`](https://mjfrigaard.github.io/fmggp2/), the support
 package for [ggplot2: field
@@ -85,7 +85,7 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_cars("teal")` | Teal paint (Chevrolet Cavalier, Bright Aqua) | Line graphs (teal share of new cars by vehicle type) |
 | `theme_cars("crt")` | GM CRT touchscreen (late 80s) | Bar graphs (screen touches by page) |
 | `theme_shoes("jordan")` | Air Jordan XI (1995) | Jittered points (vertical leap by shoe) |
-| `theme_shoes("lagear")` | L.A. Gear Lights | Line graphs (pairs that still light up) |
+| `theme_shoes("lagear")` | L.A. Gear Lights (dark) and Regulator (light) | Line graphs (pairs that still light up) |
 | `theme_shoes("britishknights")` | British Knights print ads | Faceted bar graphs (pairs sold by season) |
 | `theme_shoes("reebokpump")` | Reebok Pump print ads | Scatter plots (pressure by pumps) |
 | `theme_shoes("airmax")` | Nike Air Max 95 (Grape) | Overlapping densities (mile times) |
