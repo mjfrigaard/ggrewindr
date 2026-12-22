@@ -23,11 +23,11 @@ Suggests:
     covr,
     glockr
 VignetteBuilder: quarto
-Remotes:  
+Remotes: 
     mjfrigaard/stackcallr,
     mjfrigaard/glockr
 Config/testthat/edition: 3
 URL: https://mjfrigaard.github.io/ggrewindr/, https://github.com/mjfrigaard/ggrewindr
 BugReports: https://github.com/mjfrigaard/ggrewindr/issues
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
 Config/Needs/website: mjfrigaard/glockr, rprojroot
