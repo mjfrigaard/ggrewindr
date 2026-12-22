@@ -5,11 +5,10 @@
 #' * `"jordan"`: Air Jordan XI (1995) in black and red: a black patent
 #'   leather background, a red sole frame, strips, and title, red, white,
 #'   carbon gray, and sky blue marks, and an Anton title.
-#' * `"lagear"`: L.A. Gear Lights: a black shoe with a purple frame, gold
-#'   strips, purple, orange, gold, and heel light red marks, and a gold
-#'   Kaushan Script title. Light mode is two pairs of the Regulator:
-#'   cream paper, a black frame, lime strips, lime, orange, royal blue,
-#'   teal, and black marks, and a teal title.
+#' * `"lagear"`: the L.A. Gear Regulator (1991 and 1992): a black shoe
+#'   box, a teal frame, lime strips, lime, orange, royal blue, white,
+#'   and teal marks, and a lime Kaushan Script title. Light mode has cream
+#'   paper, a black frame, and a teal title, with black marks for white.
 #' * `"britishknights"`: the shoes in British Knights print ads: white
 #'   leather, a black frame, royal blue strips and title, royal blue, red,
 #'   slate teal, and black marks, and an Archivo Black title.
@@ -141,35 +140,32 @@ shoes_specs <- list(
       discrete = c("#C60404", "#131115", "#85878D", "#2F86BD")
     )
   ),
-  # L.A. Gear Lights (davesneakers on Flickr, CC BY-ND 2.0, linked not
-  # bundled): black #151415, laces #38363C, tongue purple #3C319D to #6259CF,
-  # orange #BF6A17, gold #E2A951 to #F7CB5C. The red is the heel light, which
-  # is off in the photo. Light mode is two Regulator pictures
-  # (copyrighted, sampled not bundled). Print ad: paper #FEFBE8, laces
-  # #9FAB63, dial #8EAE5E, logo teal #469180, sole black #191A17. Seller's
-  # photo: laces #F7672F and #2D3F7B, dial #DA513B. Marks are more saturated
-  # than the pictures, and lime and orange are darker, to show on white.
+  # L.A. Gear Regulator pictures, 1991 and 1992 (copyrighted, sampled not
+  # bundled). Print ad: paper #FBFCF2, laces #D3CD2A, dial #A9BE26, sole black
+  # #0B0A0A, logo teal #1B8E77. Photos of a white pair: orange #DF6336 to
+  # #F7672F, blue #08256C to #2D3F7B, box #1D1D1E. Marks are more saturated
+  # than the pictures; light mode darkens lime, and dark mode lightens blue.
   lagear = list(
     title_font = "Kaushan Script", title_weight = 400, title_face = NULL,
     title_size = 1.5, grid_width = 0.4, mode = "dark",
     dark = list(
-      cols = c(bg = "#151415", frame = "#6259CF", panel = "#211F26",
-               grid = "#3B3844", text = "#EEEBE4", title = "#F7CB5C",
-               strip = "#E2A951", strip_text = "#151415", key = "#211F26",
-               ink = "#EEEBE4", accent = "#F7CB5C", colour = "#8F86F2",
-               fill = "#8F86F2"),
-      # tongue purple, orange, gold, heel light red
-      discrete = c("#8F86F2", "#DB7A1C", "#F7CB5C", "#F0405A")
+      cols = c(bg = "#0F0F10", frame = "#1B8E77", panel = "#1B1C1E",
+               grid = "#34363A", text = "#F7F7F2", title = "#B8F01E",
+               strip = "#B8F01E", strip_text = "#0F0F10", key = "#1B1C1E",
+               ink = "#F7F7F2", accent = "#FF6F1F", colour = "#B8F01E",
+               fill = "#B8F01E"),
+      # dial lime, orange, blue, white leather, logo teal
+      discrete = c("#B8F01E", "#FF6F1F", "#3D7BFF", "#F7F7F2", "#1FA98F")
     ),
-    # the Regulator, lime and orange pairs
+    # the ad's paper
     light = list(
-      cols = c(bg = "#F8F1DC", frame = "#1B1B1D", panel = "#FFFFFF",
-               grid = "#E8E2CF", text = "#1B1B1D", title = "#1A6B60",
-               strip = "#A5CC4A", strip_text = "#1B1B1D", key = "#FFFFFF",
-               ink = "#1B1B1D", accent = "#1A6B60", colour = "#6E9A1F",
-               fill = "#6E9A1F"),
-      # lace lime, lace orange, lace blue, logo teal, sole black
-      discrete = c("#6E9A1F", "#E05A14", "#2B3F9E", "#1A6B60", "#1B1B1D")
+      cols = c(bg = "#FAF9E8", frame = "#0F0F10", panel = "#FFFFFF",
+               grid = "#E8E6D6", text = "#141415", title = "#0A7A6A",
+               strip = "#B8E61E", strip_text = "#141415", key = "#FFFFFF",
+               ink = "#141415", accent = "#FF5A00", colour = "#62A000",
+               fill = "#62A000"),
+      # dial lime, orange, blue, sole black, logo teal
+      discrete = c("#62A000", "#FF5A00", "#0B46C4", "#141415", "#0A7A6A")
     )
   ),
   # Shoes in three British Knights print ads and catalog pages (copyrighted,

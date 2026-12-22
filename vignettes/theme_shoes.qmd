@@ -47,25 +47,26 @@ With `mode = "light"`:
 last_plot() + theme_shoes("jordan", base_size = 13, mode = "light")
 ```
 
-## L.A. Gear Lights
+## L.A. Gear Regulator
 
-`theme_shoes("lagear")` uses L.A. Gear Lights, the sneakers with a light in the heel, sampled from [a photo of a black pair](https://www.flickr.com/photos/10651509@N08/5174916381) (davesneakers, CC BY-ND 2.0; linked, not bundled): a black background, a purple frame, gold strips, purple, orange, gold, and heel light red marks, and a gold Kaushan Script title. Below we simulate how many pairs still light up, by month of recess.
+`theme_shoes("lagear")` uses the L.A. Gear Regulator (1991 and 1992), the high top with a compression button on the tongue. The colors come from two pairs: a print ad gives the lime laces and teal logo, and photos of a white pair give the orange and royal blue laces and the black shoe box. Dark mode has a black background, a teal frame, lime strips, lime, orange, royal blue, white, and teal marks, and a lime Kaushan Script title. The pictures are copyrighted, so they are not bundled. Below we simulate how much air is left after inflating the shoe to four levels.
 
 ```{r}
 #| label: lagear
 set.seed(1992)
-lights <- expand.grid(month = 0:9, grade = c("1st", "2nd", "3rd", "4th"))
-rate <- c("1st" = 0.05, "2nd" = 0.08, "3rd" = 0.12, "4th" = 0.18)[lights$grade]
-lights$lit <- 100 * exp(-rate * lights$month) + rnorm(40, 0, 1)
-ggplot(lights, aes(x = month, y = lit, colour = grade)) +
+fits <- c("Snug", "Firm", "Tight", "Max")
+air <- expand.grid(hour = 0:9, fit = factor(fits, levels = fits))
+rate <- c(Snug = 0.05, Firm = 0.08, Tight = 0.12, Max = 0.18)[as.character(air$fit)]
+air$left <- 100 * exp(-rate * air$hour) + rnorm(40, 0, 1)
+ggplot(air, aes(x = hour, y = left, colour = fit)) +
   geom_line(linewidth = 1) +
   scale_x_continuous(breaks = seq(0, 9, 3)) +
-  labs(title = "Still lit (simulated)", x = "Months of recess",
-       y = "Pairs that light up (%)", colour = NULL) +
+  labs(title = "Holding air (simulated)", x = "Hours since inflating",
+       y = "Air left (%)", colour = NULL) +
   theme_shoes("lagear", base_size = 13)
 ```
 
-With `mode = "light"`, the colors come from two pairs of the L.A. Gear Regulator, the shoe with a compression button on the tongue. A print ad gives the cream paper background, black frame, lime strips, and teal title, and a seller's photo of a white pair adds the orange and royal blue laces. The marks are lime, orange, royal blue, teal, and black. Both pictures are copyrighted, so they are not bundled.
+With `mode = "light"`, the background is the ad's cream paper, with a black frame, a teal title, and black in place of the white marks:
 
 ```{r}
 #| label: lagear-light
