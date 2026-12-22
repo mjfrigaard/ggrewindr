@@ -1,5 +1,6 @@
 # ggrewindr (development version)
 
+* `theme_tech("visor", mode = "dark")` gains a fourth discrete color, orange, like the orange Visor Deluxe.
 * New `theme_cars()` family for weird 90s car trends, with a dark and a light `mode`:
     * `theme_cars("travtek")`: the 1992 TravTek in-car navigation screen, with a Cousine title. Defaults to dark.
     * `theme_cars("digitaldash")`: a vacuum fluorescent digital dashboard (Mercury Grand Marquis), with an Archivo Narrow title. Defaults to dark.

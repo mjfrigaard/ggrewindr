@@ -57,3 +57,10 @@ test_that("theme_tech rejects unknown variants and modes", {
   expect_error(theme_tech("pager", mode = "dim", base_family = "sans",
                           title_family = "sans"))
 })
+
+test_that("theme_tech visor has four discrete colors in both modes", {
+  for (m in c("dark", "light")) {
+    thm <- theme_tech("visor", mode = m, base_family = "sans", title_family = "sans")
+    expect_length(thm$palette.fill.discrete, 4)
+  }
+})

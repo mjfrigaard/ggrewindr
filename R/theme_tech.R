@@ -211,8 +211,8 @@ tech_specs <- list(
                strip = "#5CB8AC", strip_text = "#1E1F2A", key = "#2A2D27",
                ink = "#E6E7F2", accent = "#B3A8E6", colour = "#E6E7F2",
                fill = "#3FA595"),
-      # green, lcd, lavender
-      discrete = c("#3FA595", "#D5D9CF", "#B3A8E6")
+      # green, lcd, lavender, and the orange Visor Deluxe case
+      discrete = c("#3FA595", "#D5D9CF", "#B3A8E6", "#E07B39")
     )
   ),
   # IBM and Hitachi Microdrive cards on a tan desk
