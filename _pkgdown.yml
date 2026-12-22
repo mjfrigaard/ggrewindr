@@ -53,9 +53,27 @@ reference:
   - font_path
 
 articles:
-- title: Articles
-  navbar: ~
+- title: Themes
+  navbar: Themes
   contents:
   - themes
+  - theme_cars
+  - theme_consoles
+  - theme_dna
+  - theme_handhelds
+  - theme_internet
+  - theme_media
+  - theme_movies
+  - theme_pc_games
+  - theme_shoes
+  - theme_snacks
+  - theme_soda
+  - theme_tech
+  - theme_toons
+  - theme_toys
+  - theme_shows
+- title: Code
+  navbar: Code
+  contents:
   - code-health
   - code-complexity

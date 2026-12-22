@@ -1,0 +1,48 @@
+---
+title: "90s toons"
+vignette: >
+  %\VignetteIndexEntry{90s toons}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_toons()` covers 90s cartoons. For now it has one variant, `"snick"`, Nickelodeon's Saturday night block. Switch between dark and light with `mode`; SNICK defaults to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## SNICK
+
+`theme_toons("snick")`: Nickelodeon orange and slime green on a night purple sky. Below we simulate 20 weeks of ratings for three nights.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:SNICK_logo.svg), public domain.](../man/figures/theme_toons/snick-logo.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: snick
+set.seed(1992)
+nights <- expand.grid(week = 1:20, night = c("Fri", "Sat", "Sun"))
+nights$rating <- c(Fri = 2.8, Sat = 4.2, Sun = 3.0)[as.character(nights$night)] + rnorm(60, 0, 0.3)
+ggplot(nights, aes(x = week, y = rating, color = night)) +
+  geom_line(linewidth = 1) +
+  labs(title = "SNICK ratings (simulated)", x = "Week", y = "Rating", color = NULL) +
+  theme_toons("snick", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: snick-light
+last_plot() + theme_toons("snick", base_size = 13, mode = "light")
+```

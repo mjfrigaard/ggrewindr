@@ -126,9 +126,9 @@ ggplot(talkboy_clips, aes(x = seconds)) +
 ## Reference images
 
 Each theme’s palette is sampled from a photo or screenshot of its 90s
-reference. The [themes
-vignette](https://mjfrigaard.github.io/ggrewindr/articles/themes.html)
-shows each image with its author and license, and only images licensed
+reference. The [theme
+vignettes](https://mjfrigaard.github.io/ggrewindr/articles/themes.html),
+one per family, show each image with its author and license, and only images licensed
 for reuse (public domain, CC0, CC BY, or CC BY-SA) are included. A few
 themes, like `theme_media("goosebumps")`, don’t have a freely licensed
-image yet, so the vignette shows their graphs without one.
+image yet, so the vignettes show their graphs without one.

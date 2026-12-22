@@ -1,6 +1,7 @@
 # ggrewindr (development version)
 
 * `theme_tech("visor", mode = "dark")` gains a fourth discrete color, orange, like the orange Visor Deluxe.
+* Each theme family has its own vignette, such as `vignette("theme_shoes")`, with every variant in its dark and light modes. `vignette("themes")` links to them and covers fonts, call stacks, and `theme_set()`.
 * New `theme_shoes()` family for popular 90s shoe companies and styles, with a dark and a light `mode`:
     * `theme_shoes("jordan")`: the black and red Air Jordan XI (1995), with an Anton title. Defaults to dark.
     * `theme_shoes("lagear")`: L.A. Gear Lights, with a Kaushan Script title. Defaults to dark.

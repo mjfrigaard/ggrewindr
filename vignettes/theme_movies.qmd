@@ -1,0 +1,95 @@
+---
+title: "90s movies"
+vignette: >
+  %\VignetteIndexEntry{90s movies}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_movies()` covers three 90s movies. Pick one with `variant` (`"batman"`, `"jurassic"`, or `"titanic"`), and switch between dark and light with `mode`. All three default to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## Batman
+
+`theme_movies("batman")` uses the Batman (1989) palette: black, gold, orange, and steel. Below we simulate bat signal sightings over a week.
+
+![Image: Mbrickn, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Pop_Culture_Library_Batman_Conference.jpg), CC BY-SA 4.0.](../man/figures/theme_movies/pop-culture-library-batman-conference.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: batman
+set.seed(1989)
+signals <- data.frame(night = factor(c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"), levels = c("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")), sightings = rpois(7, 12))
+ggplot(signals, aes(x = night, y = sightings)) +
+  geom_col() +
+  labs(title = "Bat signal sightings (simulated)", x = NULL, y = "Sightings") +
+  theme_movies("batman", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: batman-light
+last_plot() + theme_movies("batman", base_size = 13, mode = "light")
+```
+
+## Jurassic Park
+
+`theme_movies("jurassic")` uses the Jurassic Park Post Office souvenir sheet: black, logo red, stamp yellow, and sunset orange. Below we simulate the total weight of the dinosaurs in each paddock.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Jurassic_Park_icon.svg), CC0.](../man/figures/theme_movies/jurassic-park-icon.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: jurassic
+set.seed(1993)
+jp_paddocks <- data.frame(species = c("Brachiosaurus", "Triceratops", "Tyrannosaurus"),
+  total_tons = c(sum(rnorm(3, 40, 5)), sum(rnorm(5, 9, 1.2)), sum(rnorm(2, 8, 1))))
+ggplot(jp_paddocks, aes(x = species, y = total_tons, fill = species)) +
+  geom_col(show.legend = FALSE) +
+  labs(title = "Jurassic Park (simulated)", x = "Paddock", y = "Total weight (tons)") +
+  theme_movies("jurassic", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: jurassic-light
+last_plot() + theme_movies("jurassic", base_size = 13, mode = "light")
+```
+
+## Titanic
+
+`theme_movies("titanic")`: the Vallejo Titanic Colors paint set (black, yellow, canvas, anti-fouling red, faded yellow, stone, and wood deck) with a Libre Caslon Display title. Below we simulate how many times teens and adults saw the movie.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Titanic_in_color.png), public domain.](../man/figures/theme_movies/titanic-in-color.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: titanic
+set.seed(1997)
+fans <- data.frame(age_group = sample(c("Teen", "Adult"), 300, replace = TRUE),
+  viewings = sample(c("Once", "Twice", "3+ times"), 300, replace = TRUE))
+ggplot(fans, aes(x = age_group, fill = viewings)) +
+  geom_bar(position = "fill") +
+  labs(title = "Titanic (simulated)", x = NULL, y = "Share", fill = "Viewings") +
+  theme_movies("titanic", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: titanic-light
+last_plot() + theme_movies("titanic", base_size = 13, mode = "light")
+```

@@ -1,0 +1,145 @@
+---
+title: "90s toys"
+vignette: >
+  %\VignetteIndexEntry{90s toys}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_toys()` covers five 90s toys. Pick one with `variant` (`"bopit"`, `"koosh"`, `"pogs"`, `"supersoaker"`, or `"tamagotchi"`), and switch between dark and light with `mode`. Bop It defaults to dark, the others to light.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## Bop It
+
+`theme_toys("bopit")`: Bop It yellow on deep purple, with a purple to yellow continuous scale. Below we simulate reaction times to two commands.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bop_It_logo.svg), public domain.](../man/figures/theme_toys/bop-it-logo.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: bopit
+set.seed(1996)
+players <- data.frame(bop = rnorm(300, 450, 60))
+players$twist <- 60 + 0.9 * players$bop + rnorm(300, 0, 40)
+ggplot(players, aes(x = bop, y = twist)) +
+  geom_point(aes(color = twist), show.legend = FALSE) +
+  labs(title = "Bop It reaction times", caption = "Simulated data", x = "Bop it! (ms)", y = "Twist it! (ms)") +
+  theme_toys("bopit", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: bopit-light
+last_plot() + theme_toys("bopit", base_size = 13, mode = "light")
+```
+
+## Koosh ball
+
+`theme_toys("koosh")` uses a tri color Koosh ball: a white background, an orange frame, orange, purple, and black marks, and an Varela Round title. Below we simulate the styles of 200 Koosh balls sold at a toy store.
+
+![Image: Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Koosh-Ball-TriColor.jpg), public domain.](../man/figures/theme_toys/koosh-ball-tricolor.jpg){width="50%" fig-align="center"}
+
+```{r}
+#| label: koosh
+set.seed(1993)
+koosh_balls <- data.frame(style = factor(sample(c("Tri color", "Rainbow", "Neon", "Glow"),
+  200, replace = TRUE, prob = c(1/2, 1/4, 1/8, 1/8)),
+  levels = c("Tri color", "Rainbow", "Neon", "Glow")))
+ggplot(koosh_balls, aes(x = style, fill = style)) +
+  geom_bar(show.legend = FALSE) +
+  labs(title = "Koosh balls", caption = "Simulated data", x = NULL, y = "Sold") +
+  theme_toys("koosh", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: koosh-dark
+last_plot() + theme_toys("koosh", base_size = 13, mode = "dark")
+```
+
+## Pogs
+
+`theme_toys("pogs")` uses a cardboard background and the red, sky blue, yellow, teal, purple, and rust milk cap prints. Below we simulate a collection of 100 Pogs.
+
+![Image: "[Remember Pogs?](https://www.flickr.com/photos/mtsofan/6077181975/)" by MTSOfan, [CC BY-NC-SA 2.0](https://creativecommons.org/licenses/by-nc-sa/2.0/).](../man/figures/theme_toys/remember-pogs.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: pogs
+set.seed(1993)
+pogs <- data.frame(type = sample(c("Milk caps", "Printed pogs", "Holographic", "Slammers"),
+  100, replace = TRUE, prob = c(0.45, 0.30, 0.15, 0.10)))
+ggplot(pogs, aes(x = type, fill = type)) +
+  geom_bar(show.legend = FALSE) +
+  labs(title = "A Pogs collection (simulated)", x = NULL, y = "Pieces") +
+  theme_toys("pogs", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: pogs-dark
+last_plot() + theme_toys("pogs", base_size = 13, mode = "dark")
+```
+
+## Super Soaker
+
+`theme_toys("supersoaker")`: neon orange plastic, water blue, and neon green. Below we simulate Super Soaker ranges for two models.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Cps2000front.jpg), CC BY-SA 3.0.](../man/figures/theme_toys/cps2000front.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: supersoaker
+set.seed(1990)
+shots <- data.frame(model = rep(c("SS 50", "CPS 2000"), each = 200))
+shots$feet <- rnorm(400, ifelse(shots$model == "SS 50", 25, 45), ifelse(shots$model == "SS 50", 3, 5.4))
+ggplot(shots, aes(x = feet, color = model)) +
+  geom_freqpoly(binwidth = 2, linewidth = 1) +
+  labs(title = "Super Soaker range (simulated)", x = "Range (feet)", color = "Model") +
+  theme_toys("supersoaker", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: supersoaker-dark
+last_plot() + theme_toys("supersoaker", base_size = 13, mode = "dark")
+```
+
+## Tamagotchi
+
+`theme_toys("tamagotchi")`: a lilac egg shell and a gray green LCD screen. Below we simulate Tamagotchi lifespans from a Weibull distribution.
+
+![Image: Dex Vintage, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Various_Tamagotchi_virtual_pet_devices.png), CC BY 3.0.](../man/figures/theme_toys/various-tamagotchi-virtual-pet-devices.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: tamagotchi
+set.seed(1997)
+pets <- data.frame(care = rep(c("Neglected", "Pampered"), each = 150))
+pets$days <- rweibull(300, shape = 2.2, scale = ifelse(pets$care == "Neglected", 6, 21))
+ggplot(pets, aes(x = days, fill = care)) +
+  geom_histogram(alpha = 2/3, position = "identity", bins = 40) +
+  labs(title = "Tamagotchi lifespans (simulated)", x = "Days", fill = "Care") +
+  theme_toys("tamagotchi", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: tamagotchi-dark
+last_plot() + theme_toys("tamagotchi", base_size = 13, mode = "dark")
+```

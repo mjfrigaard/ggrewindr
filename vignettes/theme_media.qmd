@@ -1,0 +1,122 @@
+---
+title: "90s media culture"
+vignette: >
+  %\VignetteIndexEntry{90s media culture}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_media()` covers four pieces of 90s media culture. Pick one with `variant` (`"wired"`, `"y2k"`, `"blockbuster"`, or `"goosebumps"`), and switch between dark and light with `mode`. Every variant defaults to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## WIRED
+
+`theme_media("wired")` uses the WIRED (US) November/December 2024 "Big Interview" cover: a black background, a white frame, a bold Arimo title, and the cover's red, blue, pink, gray, and steel blue marks. Below we simulate the lengths of 400 interviews in two formats.
+
+![Image: WIRED (US), November/December 2024 cover, via [Wikipedia](https://en.wikipedia.org/wiki/File:Wired_US_magazine_November-December_2024_cover.webp) (non-free, linked rather than hosted).](https://upload.wikimedia.org/wikipedia/en/8/86/Wired_US_magazine_November-December_2024_cover.webp){width="40%" fig-align="center"}
+
+```{r}
+#| label: wired
+set.seed(2024)
+qa <- runif(400) < 0.6
+interviews <- data.frame(format = ifelse(qa, "Q&A", "Profile"),
+  minutes = round(ifelse(qa, rnorm(400, 45, 10), rnorm(400, 90, 20))))
+ggplot(interviews, aes(x = minutes, fill = format)) +
+  geom_density(alpha = 2/3) +
+  labs(title = "WIRED interviews", caption = "Simulated data",
+       x = "Interview length (minutes)", fill = NULL) +
+  theme_media("wired", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: wired-light
+last_plot() + theme_media("wired", base_size = 13, mode = "light")
+```
+
+## Y2K
+
+`theme_media("y2k")`: LED red, terminal amber and green on black. Below we show how 300 households prepared for Y2K across three surveys.
+
+![Image: Bug de l'an 2000, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bug_de_l%27an_2000.jpg), CC BY-SA 3.0.](../man/figures/theme_media/bug-de-l-an-2000.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: y2k
+prep <- data.frame(
+  survey = factor(rep(c("Jan", "Jul", "Dec"), each = 3), levels = c("Jan", "Jul", "Dec")),
+  level = factor(rep(c("Not worried", "Some supplies", "Bunker ready"), 3),
+                 levels = c("Not worried", "Some supplies", "Bunker ready")),
+  households = c(163, 100, 37, 124, 119, 57, 108, 117, 75))
+ggplot(prep, aes(x = survey, y = households, fill = level)) +
+  geom_col() +
+  labs(title = "Y2K prep (simulated)", x = NULL, y = "Households", fill = NULL) +
+  theme_media("y2k", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: y2k-light
+last_plot() + theme_media("y2k", base_size = 13, mode = "light")
+```
+
+## Blockbuster
+
+`theme_media("blockbuster")` uses Blockbuster Video blue and yellow. Below we simulate weekly rentals for 60 households from a Poisson distribution.
+
+![Image: Jon Konrath from Oakland, USA, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Anchorage_Blockbuster_video_store_sign_(41219885734).jpg), CC BY 2.0.](../man/figures/theme_media/anchorage-blockbuster-video-store-sign-41219885734.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: blockbuster
+set.seed(1993)
+blockbuster_rentals <- data.frame(rentals = rpois(n = 60, lambda = 3))
+ggplot(blockbuster_rentals, aes(x = rentals)) +
+  geom_dotplot(binwidth = 1, dotsize = 0.3) +
+  labs(title = "Blockbuster Video (simulated)",
+       x = "Number of rentals") +
+  theme_media("blockbuster", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: blockbuster-light
+last_plot() + theme_media("blockbuster", base_size = 13, mode = "light")
+```
+
+## Goosebumps
+
+`theme_media("goosebumps")`: the slime green logo and purple covers of the Goosebumps books on black, with a Uncial Antiqua title. Below we simulate Goosebumps books read by two grades.
+
+```{r}
+#| label: goosebumps
+set.seed(1992)
+readers <- data.frame(grade = rep(c("3rd grade", "5th grade"), each = 40))
+readers$books <- rpois(80, ifelse(readers$grade == "3rd grade", 3, 9))
+ggplot(readers, aes(x = books, fill = grade)) +
+  geom_dotplot(method = "histodot", binwidth = 1, stackgroups = TRUE, binpositions = "all") +
+  labs(title = "Goosebumps (simulated)", x = "Books read", fill = "Grade") +
+  theme_media("goosebumps", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: goosebumps-light
+last_plot() + theme_media("goosebumps", base_size = 13, mode = "light")
+```

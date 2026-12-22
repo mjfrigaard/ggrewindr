@@ -1,0 +1,122 @@
+---
+title: "90s TV shows"
+vignette: >
+  %\VignetteIndexEntry{90s TV shows}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_shows()` covers four 90s TV shows. Pick one with `variant` (`"freshprince"`, `"savedbythebell"`, `"seinfeld"`, or `"powerrangers"`), and switch between dark and light with `mode`. The Fresh Prince and the Power Rangers default to light, the others to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## Fresh Prince
+
+`theme_shows("freshprince")` uses The Fresh Prince of Bel-Air logo: graffiti greens on a pink glow, with a continuous fill that runs from teal to lime. Below we simulate how often the Carlton dance shows up each season.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Fresh_Prince_Bel_Aire_logo.png), public domain.](../man/figures/theme_shows/fresh-prince-bel-aire-logo.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: freshprince
+set.seed(1990)
+fp <- expand.grid(season = 1:6, gag = c("Will flirts", "Carlton dance"))
+fp$occurrences <- rbinom(12, 24, ifelse(fp$gag == "Will flirts", 0.9, plogis(-2.2 + 0.5 * (fp$season - 3.5))))
+ggplot(fp, aes(x = season, y = gag, fill = occurrences)) +
+  geom_tile() +
+  labs(title = "Fresh Prince (simulated)", x = "Season", y = NULL, fill = "Episodes") +
+  theme_shows("freshprince", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: freshprince-dark
+last_plot() + theme_shows("freshprince", base_size = 13, mode = "dark")
+```
+
+## Saved by the Bell
+
+`theme_shows("savedbythebell")`: the logo's sky blue, pink, yellow, and orange on black. Below we simulate fall and spring quiz averages for three students.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Saved_by_the_Bell_(original_series)_logo_(2).svg), public domain.](../man/figures/theme_shows/saved-by-the-bell-original-series-logo-2.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: savedbythebell
+set.seed(1989)
+grades <- data.frame(student = rep(c("Zack", "Kelly", "Screech"), 2),
+                     semester = rep(c("Fall", "Spring"), each = 3))
+grades$score <- c(70, 82, 93, 80, 82, 95) + rnorm(6, 0, 2)
+ggplot(grades, aes(x = semester, y = score, group = student, color = student)) +
+  geom_line(linewidth = 2) +
+  geom_point(size = 4) +
+  labs(title = "Bayside quizzes (simulated)", x = NULL, y = "Average score", color = NULL) +
+  theme_shows("savedbythebell", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: savedbythebell-light
+last_plot() + theme_shows("savedbythebell", base_size = 13, mode = "light")
+```
+
+## Seinfeld
+
+`theme_shows("seinfeld")`: the Seinfeld logo, with a yellow frame and a red title on the black drop shadow. The light version puts the plot on the yellow oval. Below we simulate laughs and viewers for 60 episodes.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Seinfeld.svg), public domain.](../man/figures/theme_shows/seinfeld.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: seinfeld
+set.seed(1989)
+eps <- data.frame(kramer = rgamma(60, 6, 1.5), viewers = rlnorm(60, log(20), 0.3))
+eps$laughs <- 2 + 0.3 * eps$kramer + rnorm(60, 0, 0.5)
+ggplot(eps, aes(x = kramer, y = laughs, size = viewers)) +
+  geom_point(alpha = 1 / 2) +
+  labs(title = "Seinfeld episodes", caption = "Simulated data", x = "Kramer minutes", y = "Laughs per minute", size = "Viewers") +
+  theme_shows("seinfeld", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: seinfeld-light
+last_plot() + theme_shows("seinfeld", base_size = 13, mode = "light")
+```
+
+## Power Rangers
+
+`theme_shows("powerrangers")`: the six Ranger suits on light gray. Below we simulate putties defeated by each Ranger.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Power_Rangers_logo.svg), public domain.](../man/figures/theme_shows/power-rangers-logo.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: powerrangers
+set.seed(1993)
+fights <- data.frame(ranger = factor(rep(c("Red", "Blue", "Yellow", "Pink", "Black"), each = 20), levels = c("Red", "Blue", "Yellow", "Pink", "Black")), minutes = rgamma(100, 4, 1))
+fights$putties <- rpois(100, 1.6 * fights$minutes)
+ggplot(fights, aes(x = minutes, y = putties, fill = ranger)) +
+  geom_point(shape = 21, size = 3, color = "#000000") +
+  labs(title = "Power Rangers", caption = "Simulated data", x = "Fight minutes", y = "Putties defeated", fill = NULL) +
+  theme_shows("powerrangers", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: powerrangers-dark
+last_plot() + theme_shows("powerrangers", base_size = 13, mode = "dark")
+```

@@ -1,0 +1,129 @@
+---
+title: "90s sodas"
+vignette: >
+  %\VignetteIndexEntry{90s sodas}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_soda()` covers four 90s sodas. Pick one with `variant` (`"oksoda"`, `"surge"`, `"bawls"`, or `"orbitz"`), and switch between dark and light with `mode`. OK Soda defaults to light, the others to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## OK Soda
+
+`theme_soda("oksoda")` uses the gray comic book cans Coca-Cola sold from 1993 to 1995: brushed silver, black ink, OK red bars, slate and brick accents, and an OK red Cousine title. Below we simulate one day of sales at 300 test market stores from a normal distribution.
+
+![Image: TeemPlayer, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:OK_Soda_Original_4.jpg), CC BY-SA 3.0.](../man/figures/theme_soda/ok-soda-original-4.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: oksoda
+set.seed(1014)
+ok_soda_sales <- data.frame(
+  cans = round(rnorm(n = 300, mean = 45, sd = 12))
+)
+ggplot(ok_soda_sales, aes(x = cans)) +
+  geom_histogram(bins = 30) +
+  labs(title = "OK Soda", caption = "Simulated data",
+       subtitle = "Cans sold per store in one day",
+       x = "Cans sold") +
+  theme_soda("oksoda", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: oksoda-dark
+last_plot() + theme_soda("oksoda", base_size = 13, mode = "dark")
+```
+
+## Surge
+
+`theme_soda("surge")`: Surge green on black, with a dark to bright green continuous scale. Below we simulate cans of Surge and hours of video games.
+
+![Image: theimpulsivebuy, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Burger_King_Frozen_Surge_(22789420399).jpg), CC BY-SA 2.0.](../man/figures/theme_soda/burger-king-frozen-surge-22789420399.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: surge
+set.seed(1996)
+teens <- data.frame(cans = rgamma(2000, 2, 0.5))
+teens$hours <- 3 + 1.5 * teens$cans + rnorm(2000, 0, 3)
+ggplot(teens, aes(x = cans, y = hours)) +
+  geom_bin2d(bins = 20) +
+  labs(title = "Surge and video games", caption = "Simulated data", x = "Cans per week", y = "Gaming hours") +
+  theme_soda("surge", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: surge-light
+last_plot() + theme_soda("surge", base_size = 13, mode = "light")
+```
+
+## Bawls
+
+`theme_soda("bawls")` uses a bottle of Bawls Guarana, the 1996 energy drink in cobalt blue glass with raised bumps: a deep navy background, a cobalt frame, glass blue, cap silver, violet, and cyan marks, and a white Libre Caslon Display title. Below we simulate the bottles emptied at a LAN party, by game and night.
+
+![Image: John Prentice, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bawls_bottle_(2009).jpg), CC BY 2.0.](../man/figures/theme_soda/bawls-bottle-2009.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: bawls
+set.seed(1996)
+lan_party <- expand.grid(
+  game = c("Quake", "StarCraft", "Unreal", "Half-Life"),
+  night = c("Friday", "Saturday")
+)
+lan_party$bottles <- rpois(nrow(lan_party), lambda = 30)
+ggplot(lan_party, aes(x = night, y = bottles, fill = game)) +
+  geom_col(position = "dodge") +
+  labs(title = "Bawls at the LAN party", caption = "Simulated data",
+       x = NULL, y = "Bottles emptied", fill = NULL) +
+  theme_soda("bawls", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: bawls-light
+last_plot() + theme_soda("bawls", base_size = 13, mode = "light")
+```
+
+## Orbitz
+
+`theme_soda("orbitz")` uses a bottle of Orbitz, the 1997 drink with floating gel balls: a black background, a gold frame, gold and magenta marks, and a Permanent Marker title. Below we compare the share of kids buying Orbitz and Surge each week after Orbitz arrived.
+
+![Image: Jesse! S?, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Bottle_of_Orbitz_drink.jpg), CC BY 2.0.](../man/figures/theme_soda/bottle-of-orbitz-drink.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: orbitz
+p_surge <- 0.8 * plogis(-2 + 0.6 * (0:6))
+drinks <- data.frame(week = factor(rep(1:7, 2)),
+  choice = factor(rep(c("Surge", "Orbitz"), each = 7), levels = c("Surge", "Orbitz")),
+  share = c(p_surge, -(0.8 - p_surge)))
+ggplot(drinks, aes(x = week, y = share, fill = choice)) +
+  geom_col(width = 0.5) +
+  labs(title = "Orbitz vs. Surge", caption = "Simulated data",
+       x = "Week", y = "Share of kids", fill = NULL) +
+  theme_soda("orbitz", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: orbitz-light
+last_plot() + theme_soda("orbitz", base_size = 13, mode = "light")
+```

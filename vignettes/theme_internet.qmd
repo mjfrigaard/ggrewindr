@@ -1,0 +1,97 @@
+---
+title: "90s internet"
+vignette: >
+  %\VignetteIndexEntry{90s internet}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_internet()` covers three corners of the 90s internet. Pick one with `variant` (`"aim"`, `"geocities"`, or `"netscape"`), and switch between dark and light with `mode`. AIM defaults to light, the others to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## AIM
+
+`theme_internet("aim")`: the sign on window's gray, AOL blue, sky blue, and the yellow running man. Below we simulate buddy list sizes with different shapes.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:AIM_logo.svg), public domain.](../man/figures/theme_internet/aim-logo.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: aim
+set.seed(1997)
+buddies <- data.frame(school = rep(c("Middle school", "College"), each = 150))
+buddies$n <- ifelse(buddies$school == "Middle school", rpois(300, 20), ifelse(runif(300) < 0.7, rnorm(300, 60, 10), rnorm(300, 150, 20)))
+ggplot(buddies, aes(x = school, y = n, fill = school)) +
+  geom_violin(alpha = 2/3, show.legend = FALSE) +
+  labs(title = "AIM buddy lists (simulated)", x = NULL, y = "Buddies") +
+  theme_internet("aim", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: aim-dark
+last_plot() + theme_internet("aim", base_size = 13, mode = "dark")
+```
+
+## GeoCities
+
+`theme_internet("geocities")`: lime text and a yellow Comic Neue title on a dark navy panel. Below we simulate GeoCities page loads.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:GeoCities_logo.svg), public domain.](../man/figures/theme_internet/geocities-logo.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: geocities
+set.seed(1997)
+pages <- data.frame(kb = rlnorm(2000, log(60), 0.45))
+pages$seconds <- 2 + pages$kb * 8 / 44 + rnorm(2000, 0, 1.5)
+ggplot(pages, aes(x = kb, y = seconds)) +
+  geom_bin2d(bins = 25) +
+  labs(title = "GeoCities page loads", caption = "Simulated data", x = "Page size (KB)", y = "Seconds to load") +
+  theme_internet("geocities", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: geocities-light
+last_plot() + theme_internet("geocities", base_size = 13, mode = "light")
+```
+
+## Netscape
+
+`theme_internet("netscape")`: the Netscape Navigator logo, with a night sky background, teal, aurora green, sea glass, and deep teal marks, and a Tinos title. Below we simulate dial up speeds for three modems.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Netscape_Navigator_Icon.svg), CC0.](../man/figures/theme_internet/netscape-navigator-icon.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: netscape
+set.seed(1996)
+modem <- sample(c("14.4k", "28.8k", "56k"), 600, replace = TRUE, prob = c(0.25, 0.45, 0.30))
+speeds <- data.frame(modem = modem,
+  kbps = rnorm(600, c(`14.4k` = 13, `28.8k` = 26, `56k` = 44)[modem], c(`14.4k` = 1.2, `28.8k` = 2.5, `56k` = 5)[modem]))
+ggplot(speeds, aes(x = kbps, after_stat(count), fill = modem)) +
+  geom_density(position = "fill") +
+  labs(title = "Dial up speeds (simulated)", x = "Speed (kbps)", fill = "Modem") +
+  theme_internet("netscape", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: netscape-light
+last_plot() + theme_internet("netscape", base_size = 13, mode = "light")
+```

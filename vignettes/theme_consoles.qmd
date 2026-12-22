@@ -1,0 +1,156 @@
+---
+title: "90s consoles"
+vignette: >
+  %\VignetteIndexEntry{90s consoles}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_consoles()` covers five 90s game consoles. Pick one with `variant` (`"consolewars"`, `"genesis"`, `"n64"`, `"nes"`, or `"rzone"`), and switch between dark and light with `mode`. The Nintendo 64 and the NES default to light, the others to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## Console wars
+
+`theme_consoles("consolewars")`: Sega blue vs. Nintendo red on charcoal. Below we simulate games owned and hours played for two consoles.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sega-Genesis-NA-Mk2-Console-Set.png), public domain.](../man/figures/theme_consoles/sega-genesis-na-mk2-console-set.png){width="60%" fig-align="center"}
+
+![Image: Digital Game Museum, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Super_Nintendo_(7973380020).jpg), CC BY 2.0.](../man/figures/theme_consoles/super-nintendo-7973380020.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: consolewars
+set.seed(1991)
+kids <- data.frame(console = rep(c("Genesis", "SNES"), each = 60), games = rnorm(120, 11, 3))
+kids$hours <- 2 + 0.6 * kids$games + ifelse(kids$console == "SNES", 2, 0) + rnorm(120, 0, 2)
+ggplot(kids, aes(x = games, y = hours, color = console)) +
+  geom_point() +
+  labs(title = "The console wars", caption = "Simulated data", x = "Games owned", y = "Hours per week", color = NULL) +
+  theme_consoles("consolewars", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: consolewars-light
+last_plot() + theme_consoles("consolewars", base_size = 13, mode = "light")
+```
+
+## Sega Genesis
+
+`theme_consoles("genesis")` takes its colors from the *Sonic the Hedgehog* (1991) [box art](https://en.wikipedia.org/wiki/File:Sonic_the_Hedgehog_1_Genesis_box_art.jpg), since the console itself is all black: the black grid background, a white frame, Sonic blue, peach, pink, green, and gold marks, and a pink Anton title. Below we simulate the rings 100 players held at the end of three zones.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sega-Genesis-NA-Mk2-Console-Set.png), public domain.](../man/figures/theme_consoles/sega-genesis-na-mk2-console-set.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: genesis
+set.seed(1991)
+rings <- data.frame(zone = rep(c("Green Hill", "Marble", "Spring Yard"),
+                               each = 100))
+rings$rings <- rpois(300, c("Green Hill" = 60, "Marble" = 25,
+                            "Spring Yard" = 45)[rings$zone])
+ggplot(rings, aes(x = rings, colour = zone)) +
+  stat_ecdf(linewidth = 1) +
+  labs(title = "Sonic the Hedgehog", caption = "Simulated data",
+       x = "Rings at the end of the zone", y = "Share of players",
+       colour = NULL) +
+  theme_consoles("genesis", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: genesis-light
+last_plot() + theme_consoles("genesis", base_size = 13, mode = "light")
+```
+
+## Nintendo 64
+
+`theme_consoles("n64")` uses controller gray and the four button colors: a blue frame, a green panel border, yellow strips, a red title, and all four as marks. Below we simulate 200 Mario Kart 64 lap times from a heavy tailed t distribution.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:N64-Console-Set.png), public domain.](../man/figures/theme_consoles/n64-console-set.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: n64
+set.seed(64)
+mario_kart_laps <- data.frame(seconds = 45 + 2 * rt(n = 200, df = 3))
+ggplot(mario_kart_laps, aes(x = "", y = seconds)) +
+  geom_boxplot() +
+  labs(title = "Mario Kart 64 (simulated)",
+       x = NULL, y = "Lap time (seconds)") +
+  theme_consoles("n64", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: n64-dark
+last_plot() + theme_consoles("n64", base_size = 13, mode = "dark")
+```
+
+## Nintendo Entertainment System
+
+`theme_consoles("nes")` uses the NES console and controller: console gray, a charcoal frame, red, charcoal, and gray marks from the A and B buttons, the controller face, and the lower body, and a Nintendo red Press Start 2P title. Below we simulate the cartridges sold each year in three genres.
+
+![Image: Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:NES-Console-Set.png), public domain.](../man/figures/theme_consoles/nes-console-set.png){width="60%" fig-align="center"}
+
+![Image: Evan-Amos, modified by Gunnar.offel, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Nintendo-Entertainment-System-NES-Controller-FL.png), public domain.](../man/figures/theme_consoles/nes-controller.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: nes
+set.seed(1985)
+cartridges <- expand.grid(year = 1986:1990,
+                          genre = c("Platformer", "Sports", "Puzzle"))
+cartridges$sold <- rpois(nrow(cartridges),
+                         c(Platformer = 40, Sports = 25, Puzzle = 15)[cartridges$genre])
+ggplot(cartridges, aes(x = factor(year), y = sold, fill = genre)) +
+  geom_col() +
+  labs(title = "NES carts", caption = "Simulated data",
+       x = NULL, y = "Cartridges sold (thousands)", fill = NULL) +
+  theme_consoles("nes", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: nes-dark
+last_plot() + theme_consoles("nes", base_size = 13, mode = "dark")
+```
+
+## Tiger R-Zone
+
+`theme_consoles("rzone")` uses Tiger's 1995 R-Zone headset: black plastic, a red frame and title, red LCD, purple, and pink marks, pale blue visor text, and an Archivo Narrow title. Below we simulate the seconds 100 players needed to clear the first level on two tries.
+
+![Image: Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tiger-RZone-Headset.jpg), public domain.](../man/figures/theme_consoles/tiger-rzone-headset.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: rzone
+set.seed(1993)
+tries <- data.frame(try = rep(c("First", "Second"), each = 100))
+tries$seconds <- rlnorm(200, log(ifelse(tries$try == "First", 40, 20)), 0.5)
+ggplot(tries, aes(x = seconds, y = try, fill = try)) +
+  geom_boxplot(width = 0.3, show.legend = FALSE) +
+  labs(title = "Tiger R-Zone", caption = "Simulated data",
+       x = "Seconds to clear the first level", y = NULL) +
+  theme_consoles("rzone", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: rzone-light
+last_plot() + theme_consoles("rzone", base_size = 13, mode = "light")
+```

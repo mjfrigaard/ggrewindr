@@ -1,0 +1,72 @@
+---
+title: "90s PC games"
+vignette: >
+  %\VignetteIndexEntry{90s PC games}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_pc_games()` covers two 90s computer games. Pick one with `variant` (`"oregontrail"` or `"doom"`), and switch between dark and light with `mode`. Both default to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## Oregon Trail
+
+`theme_pc_games("oregontrail")`: The Oregon Trail running in an Apple II emulator, with a gray window frame, a black screen, and three shades of phosphor green. Below we simulate days to reach Oregon from a log normal distribution.
+
+![Image: The Pug Father, [Flickr](https://www.flickr.com/photos/fleur-design/1155468051), CC BY 2.0.](../man/figures/theme_pc_games/nicole-has-dysentary.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: oregontrail
+set.seed(1985)
+trips <- data.frame(profession = rep(c("Banker", "Carpenter", "Farmer"), each = 100))
+trips$days <- rlnorm(300, log(c(Banker = 140, Carpenter = 155, Farmer = 170)[trips$profession]), 0.2)
+ggplot(trips, aes(x = profession, y = days, fill = profession)) +
+  geom_boxplot(alpha = 2/3, show.legend = FALSE) +
+  labs(title = "The Oregon Trail (simulated)", x = NULL, y = "Days") +
+  theme_pc_games("oregontrail", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: oregontrail-light
+last_plot() + theme_pc_games("oregontrail", base_size = 13, mode = "light")
+```
+
+## Doom
+
+`theme_pc_games("doom")`: hellfire red and orange on scorched brown. Below we simulate Doom frame rates by processor speed.
+
+![Image: Bethesda, Copyright Microsoft, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Doom_classic_box_art.png), CC BY 3.0.](../man/figures/theme_pc_games/doom-classic-box-art.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: doom
+set.seed(1993)
+pcs <- data.frame(mhz = runif(100, 25, 100))
+pcs$fps <- pmin(35, 0.45 * pcs$mhz + rnorm(100, 0, 3))
+ggplot(pcs, aes(x = mhz, y = fps)) +
+  geom_point() +
+  labs(title = "Doom frame rates", caption = "Simulated data", x = "CPU (MHz)", y = "Frames per second") +
+  theme_pc_games("doom", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: doom-light
+last_plot() + theme_pc_games("doom", base_size = 13, mode = "light")
+```

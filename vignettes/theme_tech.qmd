@@ -1,0 +1,246 @@
+---
+title: "90s tech"
+vignette: >
+  %\VignetteIndexEntry{90s tech}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_tech()` covers nine pieces of 90s tech. Pick one with `variant` (`"audrey"`, `"cuseeme"`, `"cuecat"`, `"visor"`, `"microdrive"`, `"palmpilot"`, `"walkman"`, `"talkboy"`, or `"pager"`), and switch between dark and light with `mode`. The PalmPilot and Talkboy default to dark, the others to light.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## 3Com Audrey
+
+`theme_tech("audrey")` uses a 3Com Audrey on a kitchen counter: a white plastic background, a black tile frame, teal, navy, tan, brown, and aqua marks, and a teal Varela Round title. Below we simulate what 300 households used their Audrey for.
+
+![Image: Andrew Turner, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:3Com_Audrey.jpg), CC BY 2.0.](../man/figures/theme_tech/3com-audrey.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: audrey
+set.seed(2000)
+uses <- data.frame(month = rep(c("Oct", "Nov", "Dec"), each = 300),
+  task = sample(c("Email", "Weather", "Recipes", "Calendar", "Browsing"), 900, replace = TRUE))
+uses$month <- factor(uses$month, levels = c("Oct", "Nov", "Dec"))
+ggplot(uses, aes(x = month, fill = task)) +
+  geom_bar(position = "fill") +
+  labs(title = "Audrey at home", caption = "Simulated data", x = NULL, y = "Share of households", fill = NULL) +
+  theme_tech("audrey", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: tech-audrey-dark
+last_plot() + theme_tech("audrey", base_size = 13, mode = "dark")
+```
+
+## CU-SeeMe
+
+`theme_tech("cuseeme")` uses the CU-SeeMe phone book window: a dithered gray background, a black frame, a white panel, black, magenta, and gray marks, and a magenta Noto Sans title. Below we simulate video call frame rates over three kinds of connections.
+
+![Image: Lt Georgios Floros, HN, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CU-SeeMe_application_screenshot.png), public domain.](../man/figures/theme_tech/cu-seeme-application-screenshot.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: cuseeme
+set.seed(1995)
+calls <- data.frame(connection = rep(c("28.8k modem", "ISDN", "T1"), each = 60))
+calls$fps <- pmax(0.5, rnorm(180, c("28.8k modem" = 2, "ISDN" = 6, "T1" = 14)[calls$connection], 1.5))
+ggplot(calls, aes(x = connection, y = fps, color = connection)) +
+  geom_jitter(width = 0.2, show.legend = FALSE) +
+  labs(title = "CU-SeeMe frame rates", caption = "Simulated data", x = NULL, y = "Frames per second") +
+  theme_tech("cuseeme", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: tech-cuseeme-dark
+last_plot() + theme_tech("cuseeme", base_size = 13, mode = "dark")
+```
+
+## CueCat
+
+`theme_tech("cuecat")` uses the :CueCat barcode scanner: a pale paper background, a putty frame, red, ink, LED orange, and putty marks, and a red Permanent Marker title. Below we simulate weekly barcode scans after the free scanners shipped in 2000.
+
+![Image: Shaddack, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:CueCat-upside.jpg), public domain.](../man/figures/theme_tech/cuecat-upside.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: cuecat
+set.seed(2000)
+scans <- data.frame(week = 1:52)
+scans$scans <- rpois(52, 5000 * exp(-scans$week / 10))
+ggplot(scans, aes(x = week, y = scans)) +
+  geom_area(alpha = 0.8) +
+  labs(title = "CueCat scans", caption = "Simulated data", x = "Week", y = "Barcodes scanned") +
+  theme_tech("cuecat", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: tech-cuecat-dark
+last_plot() + theme_tech("cuecat", base_size = 13, mode = "dark")
+```
+
+## Handspring Visor
+
+`theme_tech("visor")` uses a green Handspring Visor Deluxe: a pale lavender background, a translucent green frame, a gray LCD panel, green, gray, mint, and silver marks, and a Fira Sans title. Below we simulate sales of four Springboard modules.
+
+![Image: Waldohreule, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Handspring_Visor_DeLuxe_Green.jpg), CC BY-SA 3.0.](../man/figures/theme_tech/handspring-visor-deluxe-green.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: visor
+set.seed(2000)
+modules <- data.frame(module = sample(c("Games", "MP3 player", "Modem", "Phone"),
+  size = 500, replace = TRUE, prob = c(0.35, 0.25, 0.25, 0.15)))
+ggplot(modules, aes(y = module, fill = module)) +
+  geom_bar(show.legend = FALSE) +
+  labs(title = "Springboard modules", caption = "Simulated data", x = "Modules sold", y = NULL) +
+  theme_tech("visor", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: tech-visor-dark
+last_plot() + theme_tech("visor", base_size = 13, mode = "dark")
+```
+
+## IBM Microdrive
+
+`theme_tech("microdrive")` uses an IBM and a Hitachi Microdrive on a tan desk: a black frame, IBM blue, red, navy, and Hitachi sky blue marks, and a red Tinos title. Below we simulate photo file sizes from three digital cameras that wrote to a Microdrive.
+
+![Image: MiNe, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:IBM_340MB_Microdrive_and_Hitachi_1GB_Microdrive_sold_from_Weikeng_Industrial_20080327.jpg), CC BY 2.0.](../man/figures/theme_tech/ibm-340mb-microdrive.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: microdrive
+set.seed(1999)
+photos <- data.frame(camera = rep(c("2 MP", "3 MP", "4 MP"), each = 100))
+photos$mb <- rlnorm(300, log(c("2 MP" = 0.9, "3 MP" = 1.4, "4 MP" = 2)[photos$camera]), 0.25)
+ggplot(photos, aes(x = camera, y = mb, fill = camera)) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(title = "Microdrive photos", caption = "Simulated data", x = NULL, y = "Photo size (MB)") +
+  theme_tech("microdrive", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: tech-microdrive-dark
+last_plot() + theme_tech("microdrive", base_size = 13, mode = "dark")
+```
+
+## Palm Pilot
+
+`theme_tech("palmpilot")` uses a PalmPilot Professional: a charcoal case background, a HotSync teal frame, a green LCD panel, ink, LCD green, plum, and teal marks, and a white Jost title. Below we simulate how Graffiti accuracy improves over a user's first ten weeks.
+
+![Image: Museo8bits, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Palm_Pilot_Professional_01.JPG), CC BY-SA 3.0.](../man/figures/theme_tech/palm-pilot-professional-01.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: palmpilot
+set.seed(1997)
+graffiti <- data.frame(week = runif(200, 0, 10))
+graffiti$accuracy <- pmin(100, 98 - 30 * exp(-graffiti$week / 2) + rnorm(200, 0, 3))
+ggplot(graffiti, aes(x = week, y = accuracy)) +
+  geom_point(alpha = 1 / 2) +
+  geom_smooth(method = "loess", formula = y ~ x, se = FALSE) +
+  labs(title = "Learning Graffiti", caption = "Simulated data", x = "Weeks of use", y = "Characters recognized (%)") +
+  theme_tech("palmpilot", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: tech-palmpilot-light
+last_plot() + theme_tech("palmpilot", base_size = 13, mode = "light")
+```
+
+## Sony Walkman
+
+`theme_tech("walkman")` uses the Sports Walkman: a sports yellow body, blue buttons, a charcoal display, and an orange SPORTS label. Below we simulate median battery life for three models and two battery types.
+
+![Image: Itsramon, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Sony_Walkman02.jpg), CC BY-SA 3.0.](../man/figures/theme_tech/sony-walkman02.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: walkman
+set.seed(1979)
+walkman <- data.frame(model = rep(c("WM-2", "WM-F45 Sports", "WM-EX194 Mega Bass"), times = 2),
+  battery = rep(c("Alkaline", "Rechargeable"), each = 3), hours = c(10, 16, 22, 7, 12, 17) + rnorm(6, 0, 0.5))
+ggplot(walkman, aes(x = hours, y = model)) +
+  geom_line(aes(group = model)) +
+  geom_point(aes(color = battery), size = 3) +
+  labs(title = "Sony Walkman (simulated)", x = "Median battery life (hours)", y = NULL, color = "Battery") +
+  theme_tech("walkman", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: tech-walkman-dark
+last_plot() + theme_tech("walkman", base_size = 13, mode = "dark")
+```
+
+## Talkboy
+
+`theme_tech("talkboy")` uses the Deluxe Talkboy from *Home Alone 2* sitting on a walnut table: a silver panel, button blue marks, and a Kaushan Script title. Below we simulate the length of 300 recorded messages from a right skewed gamma distribution.
+
+![Image: Y2kcrazyjoker4, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Deluxe_Talkboy_on_table.jpg), CC BY-SA 4.0.](../man/figures/theme_tech/deluxe-talkboy-on-table.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: talkboy
+set.seed(1999)
+talkboy_clips <- data.frame(
+  seconds = round(rgamma(n = 300, shape = 4, rate = 0.5), 1)
+)
+ggplot(talkboy_clips, aes(x = seconds)) +
+  geom_freqpoly(bins = 30) +
+  labs(title = "Talkboy", caption = "Simulated data",
+       subtitle = "Length of 300 recorded messages",
+       x = "Message length (seconds)") +
+  theme_tech("talkboy", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: tech-talkboy-light
+last_plot() + theme_tech("talkboy", base_size = 13, mode = "light")
+```
+
+## Two-way pagers
+
+`theme_tech("pager")` uses a RIM 950 pager on concrete: a charcoal frame and title, a pale LCD panel, charcoal, orange, and slate marks, and an Archivo Black title. Below we simulate the messages one pager received in each hour of a workday.
+
+![Image: Ruben de Rijcke, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:RIM_BlackBerry_950.jpg), CC BY-SA 4.0.](../man/figures/theme_tech/rim-blackberry-950.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: pager
+set.seed(1998)
+pages <- data.frame(hour = 7:20)
+pages$messages <- rpois(nrow(pages), 2 + 10 * dnorm(pages$hour, 13, 3) / dnorm(0, 0, 3))
+ggplot(pages, aes(x = hour, y = messages)) +
+  geom_col() +
+  labs(title = "Messages by hour", caption = "Simulated data", x = "Hour", y = "Messages") +
+  theme_tech("pager", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: tech-pager-dark
+last_plot() + theme_tech("pager", base_size = 13, mode = "dark")
+```

@@ -1,0 +1,198 @@
+---
+title: "90s shoes"
+vignette: >
+  %\VignetteIndexEntry{90s shoes}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_shoes()` covers popular 90s shoe companies and styles. Pick one with `variant` (`"jordan"`, `"lagear"`, `"britishknights"`, `"reebokpump"`, `"airmax"`, `"docmartens"`, or `"timberland"`), and switch between dark and light with `mode`. British Knights, Air Max, and Timberland default to light, the others to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## Air Jordan
+
+`theme_shoes("jordan")` uses the black and red Air Jordan XI from 1995, sampled from [a photo of an original pair](https://www.flickr.com/photos/45855975@N03/6224402276) (Ma Got Sole, CC BY-ND 2.0; linked, not bundled): a black patent leather background, a red sole frame, strips, and title, red, white, carbon gray, and sky blue marks, and an Anton title. Below we simulate the vertical leap of 80 players in four pairs of shoes.
+
+```{r}
+#| label: jordan
+set.seed(1995)
+leaps <- data.frame(shoe = rep(c("Jordan XI", "Jordan X", "Jordan IX", "Loafers"), each = 20))
+leaps$inches <- rnorm(80, mean = c("Jordan XI" = 28, "Jordan X" = 26,
+                                   "Jordan IX" = 25, "Loafers" = 18)[leaps$shoe], sd = 2.5)
+ggplot(leaps, aes(x = shoe, y = inches, colour = shoe)) +
+  geom_jitter(width = 0.15, size = 2, show.legend = FALSE) +
+  labs(title = "Is it the shoes? (simulated)", x = NULL,
+       y = "Vertical leap (inches)") +
+  theme_shoes("jordan", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: jordan-light
+last_plot() + theme_shoes("jordan", base_size = 13, mode = "light")
+```
+
+## L.A. Gear Lights
+
+`theme_shoes("lagear")` uses L.A. Gear Lights, the sneakers with a light in the heel, sampled from [a photo of a black pair](https://www.flickr.com/photos/10651509@N08/5174916381) (davesneakers, CC BY-ND 2.0; linked, not bundled): a black background, a purple frame, gold strips, purple, orange, gold, and heel light red marks, and a gold Kaushan Script title. Below we simulate how many pairs still light up, by month of recess.
+
+```{r}
+#| label: lagear
+set.seed(1992)
+lights <- expand.grid(month = 0:9, grade = c("1st", "2nd", "3rd", "4th"))
+rate <- c("1st" = 0.05, "2nd" = 0.08, "3rd" = 0.12, "4th" = 0.18)[lights$grade]
+lights$lit <- 100 * exp(-rate * lights$month) + rnorm(40, 0, 1)
+ggplot(lights, aes(x = month, y = lit, colour = grade)) +
+  geom_line(linewidth = 1) +
+  scale_x_continuous(breaks = seq(0, 9, 3)) +
+  labs(title = "Still lit (simulated)", x = "Months of recess",
+       y = "Pairs that light up (%)", colour = NULL) +
+  theme_shoes("lagear", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: lagear-light
+last_plot() + theme_shoes("lagear", base_size = 13, mode = "light")
+```
+
+## British Knights
+
+`theme_shoes("britishknights")` takes its colors from the shoes in three British Knights print ads and catalog pages, including the "U can't touch this" ads: a white leather background, a black frame, royal blue strips and title, royal blue, red, slate teal, and black marks, and an Archivo Black title. The ads are copyrighted, so they are not bundled; the photo below shows another pair, the Kings SL. Below we simulate the pairs sold at one mall in each season.
+
+![Image: Firepower23, [Flickr](https://www.flickr.com/photos/41351758@N04/13186154285), CC BY 2.0.](../man/figures/theme_shoes/british-knights-kings-sl.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: britishknights
+set.seed(1990)
+bks <- expand.grid(season = c("Spring", "Summer", "Fall", "Winter"),
+                   store = c("Food court", "Upper level"))
+bks$pairs <- rpois(8, c(30, 40, 75, 55))
+ggplot(bks, aes(x = season, y = pairs, fill = season)) +
+  geom_col(show.legend = FALSE) +
+  facet_wrap(vars(store)) +
+  labs(title = "BKs sold (simulated)", x = NULL, y = "Pairs") +
+  theme_shoes("britishknights", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: britishknights-dark
+last_plot() + theme_shoes("britishknights", base_size = 13, mode = "dark")
+```
+
+## Reebok Pump
+
+`theme_shoes("reebokpump")` takes its colors from three print ads for the Reebok Pump: "How to adjust for inflation" (the black Omni Zone, 1990), "The Pump. A mother of an invention" (white and blue), and the Dominique Wilkins ad (white and lime). The ads are copyrighted, so they are not bundled; the photo below shows a 2013 rerelease of the black shoe. Dark mode follows the black shoe: a black background, a pump button orange frame, lime strips, orange, lime, white, and blue marks, and a white Archivo Narrow title like the ad headlines. Light mode follows the white shoes. Below we simulate air pressure by the number of pumps.
+
+![Image: ReebokUSA, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:PumpOmni.JPG), CC BY-SA 4.0.](../man/figures/theme_shoes/reebok-pump-omni-zone-ii.jpg){width="50%" fig-align="center"}
+
+```{r}
+#| label: reebokpump
+set.seed(1991)
+pumps <- data.frame(pumps = rep(1:20, times = 3),
+                    fit = rep(c("Narrow", "Regular", "Wide"), each = 20))
+pumps$psi <- c(Narrow = 6, Regular = 5, Wide = 4)[pumps$fit] *
+  (1 - exp(-pumps$pumps / 8)) + rnorm(60, 0, 0.15)
+ggplot(pumps, aes(x = pumps, y = psi, colour = fit)) +
+  geom_point(size = 2) +
+  labs(title = "Pump it up (simulated)", x = "Pumps", y = "Pressure (psi)",
+       colour = NULL) +
+  theme_shoes("reebokpump", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: reebokpump-light
+last_plot() + theme_shoes("reebokpump", base_size = 13, mode = "light")
+```
+
+## Air Max 95
+
+`theme_shoes("airmax")` uses the Nike Air Max 95 in Grape, sampled from [a product photo](https://commons.wikimedia.org/wiki/File:Nike_Air_Max_95.png) (Footshop; linked, not bundled, since a store uploaded it without confirmed permission): a gray gradient background and frame, purple strips and title, purple, Air bubble teal, black, and gray marks, and a Barlow Condensed title. Below we simulate the mile times of 300 runners.
+
+```{r}
+#| label: airmax
+set.seed(95)
+miles <- data.frame(level = rep(c("Varsity", "JV", "Gym class"), each = 100))
+miles$minutes <- rnorm(300, mean = c(Varsity = 5.2, JV = 6.3,
+                                     "Gym class" = 9)[miles$level],
+                       sd = c(Varsity = 0.3, JV = 0.5, "Gym class" = 1)[miles$level])
+ggplot(miles, aes(x = minutes, fill = level)) +
+  geom_density(alpha = 0.7, colour = NA) +
+  labs(title = "The mile run (simulated)", x = "Minutes", y = "Density",
+       fill = NULL) +
+  theme_shoes("airmax", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: airmax-dark
+last_plot() + theme_shoes("airmax", base_size = 13, mode = "dark")
+```
+
+## Dr. Martens
+
+`theme_shoes("docmartens")` is sampled from a pair of black Dr. Martens boots: a black leather background, a welt stitch yellow frame, yellow strips, yellow, cherry red, forest green, white, and slate marks, and a Yellowtail title like the heel loop. Cherry red and forest green are other popular boot colors, not ones in the photo; light mode deepens the red to oxblood. Below we simulate the days needed to break in 200 pairs of five styles.
+
+![Image: Khaosaming, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dr_Martens_10_Eyelet_Boots.JPG), CC BY-SA 3.0.](../man/figures/theme_shoes/dr-martens-10-eyelet-boots.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: docmartens
+set.seed(1460)
+boots <- data.frame(eyelets = factor(rep(c(3, 6, 8, 10, 14), each = 40)))
+boots$days <- rgamma(200, shape = 12, scale = c(1, 1.3, 1.6, 2, 2.4)[boots$eyelets])
+ggplot(boots, aes(x = eyelets, y = days, fill = eyelets)) +
+  geom_violin(show.legend = FALSE) +
+  labs(title = "Breaking them in (simulated)", x = "Eyelets", y = "Days") +
+  theme_shoes("docmartens", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: docmartens-light
+last_plot() + theme_shoes("docmartens", base_size = 13, mode = "light")
+```
+
+## Timberland
+
+`theme_shoes("timberland")` is sampled from a pair of Timberland 6 inch boots: a wheat nubuck background, a brown frame, wheat strips, wheat, brown, blue, and gray marks, and an Arvo title. Below we simulate 200 pairs by size.
+
+![Image: Dough4872, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Timberland_6_inch_boots.jpg), public domain.](../man/figures/theme_shoes/timberland-6-inch-boots.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: timberland
+set.seed(1994)
+timbs <- data.frame(size = round(rnorm(200, mean = 10, sd = 1.3) * 2) / 2)
+ggplot(timbs, aes(x = size)) +
+  geom_histogram(binwidth = 0.5, colour = "#FBF5EA") +
+  labs(title = "Wheat 6 inch boots (simulated)", x = "US size", y = "Pairs") +
+  theme_shoes("timberland", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: timberland-dark
+last_plot() + theme_shoes("timberland", base_size = 13, mode = "dark")
+```

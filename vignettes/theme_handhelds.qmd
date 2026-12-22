@@ -1,0 +1,103 @@
+---
+title: "90s handhelds"
+vignette: >
+  %\VignetteIndexEntry{90s handhelds}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_handhelds()` covers two 90s handhelds and Tetris. Pick one with `variant` (`"gameboy"`, `"gamegear"`, or `"tetris"`), and switch between dark and light with `mode`. The Game Boy defaults to light, the Game Gear and Tetris to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## Game Boy
+
+`theme_handhelds("gameboy")` uses the four shades of green from the original Game Boy screen and the pixel font Press Start 2P, which ships with `ggrewindr`. Below we simulate the starter chosen by 300 *Pokémon Red and Blue* players.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Game-Boy-FL.jpg), public domain.](../man/figures/theme_handhelds/game-boy-fl.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: gameboy
+set.seed(1998)
+pokemon_starters <- data.frame(
+  starter = sample(c("Bulbasaur", "Charmander", "Squirtle"),
+    size = 300, replace = TRUE, prob = c(0.30, 0.42, 0.28))
+)
+ggplot(pokemon_starters, aes(x = starter, fill = starter)) +
+  geom_bar(show.legend = FALSE) +
+  labs(title = "Pokemon Red and Blue (simulated)",
+       subtitle = "Starter chosen by 300 players",
+       x = "Starter", y = "Count") +
+  theme_handhelds("gameboy", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: gameboy-dark
+last_plot() + theme_handhelds("gameboy", base_size = 13, mode = "dark")
+```
+
+## Game Gear
+
+`theme_handhelds("gamegear")` uses Sega's 1990 Game Gear: a black bezel, a charcoal frame, the red, green, and blue logo dots as marks, a teal subtitle, and a white Russo One title. Below we simulate how long six AA batteries lasted for 100 players of each game.
+
+![Image: Evan-Amos, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Game-Gear-Handheld.jpg), public domain.](../man/figures/theme_handhelds/game-gear-handheld.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: gamegear
+set.seed(1990)
+batteries <- data.frame(
+  game = rep(c("Sonic", "Columns", "Shinobi", "Mortal Kombat"), each = 100)
+)
+batteries$hours <- rgamma(400, shape = 12, rate = 3)
+ggplot(batteries, aes(x = game, y = hours, fill = game)) +
+  geom_boxplot(show.legend = FALSE) +
+  labs(title = "Game Gear", subtitle = "Hours of play on six AA batteries",
+       caption = "Simulated data", x = NULL, y = "Hours") +
+  theme_handhelds("gamegear", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: gamegear-light
+last_plot() + theme_handhelds("gamegear", base_size = 13, mode = "light")
+```
+
+## Tetris
+
+`theme_handhelds("tetris")`: Tetris, the Game Boy's pack in game, with a black well and the seven tetromino colors. Below we simulate lines cleared from a negative binomial distribution.
+
+![Image: [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Tetrominoes_IJLO_STZ_Worlds.svg), public domain.](../man/figures/theme_handhelds/tetrominoes-ijlo-stz-worlds.png){width="60%" fig-align="center"}
+
+```{r}
+#| label: tetris
+set.seed(1989)
+games <- data.frame(player = rep(c("Casual", "Expert"), each = 80))
+games$lines <- rnbinom(160, size = 5, mu = ifelse(games$player == "Casual", 25, 120))
+ggplot(games, aes(x = player, y = lines, color = player)) +
+  geom_jitter(width = 0.2, show.legend = FALSE) +
+  labs(title = "Tetris (simulated)", x = NULL, y = "Lines cleared") +
+  theme_handhelds("tetris", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: tetris-light
+last_plot() + theme_handhelds("tetris", base_size = 13, mode = "light")
+```

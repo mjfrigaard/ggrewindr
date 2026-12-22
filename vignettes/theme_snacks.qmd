@@ -1,0 +1,99 @@
+---
+title: "90s snacks"
+vignette: >
+  %\VignetteIndexEntry{90s snacks}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_snacks()` covers three 90s snacks. Pick one with `variant` (`"squeezit"`, `"gushers"`, or `"happymeal"`), and switch between dark and light with `mode`. Squeezit and Gushers default to light, the Happy Meal box to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## Squeezit
+
+`theme_snacks("squeezit")` uses Squeezit bottles standing in gravel: a gravel background, a red frame and title, red, orange, green, pink, blue, and gold marks, and a Marcellus title. Below we use a gamma distribution to simulate the seconds it took to finish three flavors.
+
+![Image: ZolHaj, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Squeezeit-flavours.jpg), CC BY-SA 4.0.](../man/figures/theme_snacks/squeezeit-flavours.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: squeezit
+set.seed(1998)
+bottles <- data.frame(flavor = factor(rep(c("Cherry", "Orange", "Green punch"), each = 60),
+  levels = c("Cherry", "Orange", "Green punch")))
+bottles$seconds <- rgamma(180, shape = 2.5,
+  scale = c(Cherry = 12, Orange = 18, `Green punch` = 22)[as.character(bottles$flavor)] / 2.5)
+ggplot(bottles, aes(x = seconds, fill = flavor)) +
+  geom_density(alpha = 2/3) +
+  labs(title = "Squeezit", caption = "Simulated data",
+       x = "Seconds to finish", fill = "Flavor") +
+  theme_snacks("squeezit", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: squeezit-dark
+last_plot() + theme_snacks("squeezit", base_size = 13, mode = "dark")
+```
+
+## Fruit Gushers
+
+`theme_snacks("gushers")` uses a pile of Fruit Gushers on a white plate: a red frame and title, red, green, teal, orange, and pink marks, and a Patrick Hand title. Below we simulate fruit snack trades at one lunch table before and after Gushers arrived in 1991.
+
+![Image: Thomson200, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Betty_Crocker_Fruit_Gushers_pieces.jpg), CC0.](../man/figures/theme_snacks/betty-crocker-fruit-gushers-pieces.jpg){width="50%" fig-align="center"}
+
+```{r}
+#| label: gushers
+set.seed(1993)
+trades <- expand.grid(year = 1985:2000, flavor = c("Strawberry", "Lime", "Blue raspberry"))
+trades$n <- rpois(nrow(trades), ifelse(trades$year < 1991, 0.5, 3))
+ggplot(subset(trades, n > 0), aes(x = year, y = flavor, color = flavor, alpha = n)) +
+  geom_point(shape = 124, size = 6, show.legend = FALSE) +
+  labs(title = "Fruit Gushers", caption = "Simulated data", x = NULL, y = NULL) +
+  theme_snacks("gushers", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: gushers-dark
+last_plot() + theme_snacks("gushers", base_size = 13, mode = "dark")
+```
+
+## Happy Meals
+
+`theme_snacks("happymeal")` uses the red and yellow of a Happy Meal box. Below we simulate average daily Happy Meal sales for four toy promotions.
+
+![Image: Newtown grafitti from Sydney, Australia, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Happy_meal_(6955434713).jpg), CC BY 2.0.](../man/figures/theme_snacks/happy-meal-6955434713.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: happymeal
+set.seed(1997)
+happy_meals <- data.frame(promotion = c("Teenie Beanie Babies", "Furby", "Hot Wheels", "Inspector Gadget"),
+  avg_sold = sapply(c(420, 310, 220, 180), function(l) mean(rpois(28, l))))
+ggplot(happy_meals, aes(x = promotion, y = avg_sold, fill = promotion)) +
+  geom_col(show.legend = FALSE) +
+  labs(title = "Happy Meals (simulated)", x = "Toy promotion", y = "Average sold per day") +
+  theme_snacks("happymeal", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: happymeal-light
+last_plot() + theme_snacks("happymeal", base_size = 13, mode = "light")
+```

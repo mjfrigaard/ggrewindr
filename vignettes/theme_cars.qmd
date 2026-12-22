@@ -1,0 +1,133 @@
+---
+title: "90s cars"
+vignette: >
+  %\VignetteIndexEntry{90s cars}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_cars()` covers weird 90s car trends. Pick one with `variant` (`"travtek"`, `"digitaldash"`, `"teal"`, or `"crt"`), and switch between dark and light with `mode`. Teal defaults to light, the others to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## TravTek
+
+TravTek put GPS navigation in 100 Oldsmobile Toronados rented out in Orlando from 1992 to 1993. `theme_cars("travtek")` takes its colors from [video stills of the TravTek screen](https://images-stag.jazelc.com/uploads/theautopian-m2en/Early-In-Car-Navigation-System-Throwback-Thursday-1-20-screenshot-1536x864.png) (Motoring TV, via The Autopian; the stills are copyrighted, so they are linked, not bundled): a black dashboard, a charcoal CRT, cyan touchscreen buttons as strips, cyan, green, yellow, and red map marks, and a yellow Cousine title like the welcome screen. Its light mode follows the black and white screens printed in the Federal Highway Administration's evaluation. Below are trip planning times read from Figure 18 of that report (approximate), by display and voice guidance.
+
+![Image: TravTek local area map, Federal Highway Administration, [FHWA-RD-95-197](https://www.fhwa.dot.gov/publications/research/safety/95197/sec2.cfm), public domain.](../man/figures/theme_cars/fhwa-travtek-local-area-map.png){width="50%" fig-align="center"}
+
+```{r}
+#| label: travtek
+travtek <- data.frame(
+  display = rep(c("None", "Guidance", "Route map"), each = 2),
+  voice = rep(c("Voice on", "Voice off"), times = 3),
+  minutes = c(1.2, 7.2, 1.2, 1.2, 1.4, 1.3))
+travtek$display <- factor(travtek$display, levels = c("None", "Guidance", "Route map"))
+ggplot(travtek, aes(x = display, y = minutes, fill = voice)) +
+  geom_col(position = "dodge") +
+  labs(title = "TravTek trip planning", x = "Visual display",
+       y = "Minutes", fill = NULL, caption = "FHWA-RD-95-197, Figure 18") +
+  theme_cars("travtek", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: travtek-light
+last_plot() + theme_cars("travtek", base_size = 13, mode = "light")
+```
+
+## Digital dashboard
+
+`theme_cars("digitaldash")` uses the vacuum fluorescent cluster of a Mercury Grand Marquis: a black cluster, a charcoal bezel frame, VFD teal text and strips, teal, yellow, red, and orange gauge marks, and a yellow Archivo Narrow title like the warning lights. Below we simulate fuel economy over a week of commuting.
+
+![Image: Ruben de Rijcke, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Vfd_car.jpg), CC BY-SA 3.0.](../man/figures/theme_cars/mercury-grand-marquis-vfd-cluster.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: digitaldash
+set.seed(1992)
+trips <- data.frame(
+  day = factor(rep(c("Mon", "Tue", "Wed", "Thu", "Fri"), times = 3),
+               levels = c("Mon", "Tue", "Wed", "Thu", "Fri")),
+  road = rep(c("City", "Highway", "Mixed"), each = 5))
+trips$mpg <- round(rnorm(15, mean = c(City = 17, Highway = 25, Mixed = 21)[trips$road], sd = 1.2), 1)
+ggplot(trips, aes(x = day, y = mpg, colour = road, group = road)) +
+  geom_line(linewidth = 1) +
+  geom_point(size = 2) +
+  labs(title = "AVG ECON (simulated)", x = NULL, y = "Miles per gallon",
+       colour = NULL) +
+  theme_cars("digitaldash", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: digitaldash-light
+last_plot() + theme_cars("digitaldash", base_size = 13, mode = "light")
+```
+
+## Teal paint
+
+Teal and aqua were among the most popular new car colors in the early 90s. `theme_cars("teal")` is sampled from a Chevrolet Cavalier in Bright Aqua Metallic: an overcast sky background, an aqua frame and strips, aqua, amber lamp, bumper black, and highlight blue marks, and a Barlow title. Below we simulate the share of new cars painted teal or aqua, by vehicle type, from 1990 to 1999.
+
+![Image: Cutlass, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1992-1994_Chevrolet_Cavalier_VL_coupe_in_Bright_Aqua_Metallic,_front_left,_10-12-2020.jpg), CC0.](../man/figures/theme_cars/chevrolet-cavalier-bright-aqua.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: teal
+set.seed(1995)
+paint <- expand.grid(year = 1990:1999,
+                     type = c("Compact", "Midsize", "Minivan", "Pickup"))
+height <- c(Compact = 14, Midsize = 10, Minivan = 12, Pickup = 6)[paint$type]
+paint$share <- height * exp(-((paint$year - 1993)^2) / 8) + 2 +
+  rnorm(nrow(paint), 0, 0.6)
+ggplot(paint, aes(x = year, y = share, colour = type)) +
+  geom_line(linewidth = 1) +
+  scale_x_continuous(breaks = seq(1990, 1998, 2)) +
+  labs(title = "Teal cars (simulated)", x = NULL,
+       y = "Share of new cars (%)", colour = NULL) +
+  theme_cars("teal", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: teal-dark
+last_plot() + theme_cars("teal", base_size = 13, mode = "dark")
+```
+
+## CRT touchscreen
+
+GM put CRT touchscreens in the dash in the late 80s: the 1986 Buick Riviera had one, and the 1988 to 1989 Oldsmobile Toronado had another. `theme_cars("crt")` samples a [photo of one showing its navigation compass](https://commons.wikimedia.org/wiki/File:Oldsmobile_CRT.jpg) (linked, not bundled; its license is unclear): a dark bezel, a blue screen with a green grid, orange button strips, green, orange, white, and pink marks, and a Barlow Condensed title. Below we simulate how often each screen page was touched in a week.
+
+```{r}
+#| label: crt
+set.seed(1988)
+touches <- data.frame(page = c("Radio", "Climate", "Navigation", "Trip comp"),
+                      n = rpois(4, c(40, 25, 15, 10)))
+touches$page <- factor(touches$page, levels = touches$page)
+ggplot(touches, aes(x = page, y = n, fill = page)) +
+  geom_col(show.legend = FALSE) +
+  labs(title = "NAVIGATION", subtitle = "Screen touches in a week (simulated)",
+       x = NULL, y = "Touches") +
+  theme_cars("crt", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: crt-light
+last_plot() + theme_cars("crt", base_size = 13, mode = "light")
+```
