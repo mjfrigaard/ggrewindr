@@ -1,5 +1,8 @@
 # ggrewindr (development version)
 
+* New `theme_sports()` family for 90s sports, with a dark and a light `mode`:
+    * `theme_sports("dreamteam")`: the 1992 United States Olympic basketball team, from a U.S. Air Force photo (public domain), with a Russo One title. Defaults to dark.
+* `theme_dna("flavrsavr")`: the Flavr Savr tomato (1994), from a USDA photo of transgenic crops (public domain), with a Varela Round title. It has a dark and a light `mode` and defaults to light. `theme_dna()` now covers DNA and biotech.
 * `theme_tech("visor", mode = "dark")` gains a fourth discrete color, orange, like the orange Visor Deluxe.
 * Each theme family has its own vignette, such as `vignette("theme_shoes")`, with every variant in its dark and light modes. `vignette("themes")` links to them and covers fonts, call stacks, and `theme_set()`.
 * New `theme_shoes()` family for popular 90s shoe companies and styles, with a dark and a light `mode`:

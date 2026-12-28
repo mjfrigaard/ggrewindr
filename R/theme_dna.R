@@ -1,8 +1,8 @@
-#' 90s DNA evidence theme
+#' 90s DNA and biotech theme
 #'
 #' A `ggplot2` theme built from 90s forensic DNA typing, as described in the
 #' National Research Council report *The Evaluation of Forensic DNA Evidence*
-#' (1996):
+#' (1996), and from 90s biotech:
 #'
 #' * `"autorad"`: an RFLP autoradiograph held up to a light box (National
 #'   Cancer Institute photo 2488): a pale cyan glow, blue film, navy chrome,
@@ -10,10 +10,15 @@
 #' * `"str"`: an STR electropherogram (NIST): a white panel, gray locus box
 #'   strips, blue, green, black, and red dye channel marks, and a bold Arimo
 #'   title.
+#' * `"flavrsavr"`: the Flavr Savr tomato (1994), the first genetically
+#'   engineered whole food sold in the United States, from a USDA photo of
+#'   transgenic crops: cream paper, a vine green frame, tomato red strips and
+#'   title, tomato red, vine green, cloth blue, and stem brown (cream in dark
+#'   mode) marks, and a Varela Round title.
 #'
-#' Every variant has a dark and a light mode. Both default to light.
+#' Every variant has a dark and a light mode. All default to light.
 #'
-#' @param variant One of `"autorad"` (the default) or `"str"`.
+#' @param variant One of `"autorad"` (the default), `"str"`, or `"flavrsavr"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Arimo, which
@@ -34,7 +39,8 @@
 #' p + theme_dna("autorad", mode = "dark", base_family = "sans",
 #'               title_family = "sans")
 #' p + theme_dna("str", base_family = "sans", title_family = "sans")
-theme_dna <- function(variant = c("autorad", "str"),
+#' p + theme_dna("flavrsavr", base_family = "sans", title_family = "sans")
+theme_dna <- function(variant = c("autorad", "str", "flavrsavr"),
                       mode = NULL,
                       base_size = 15,
                       base_family = NULL,
@@ -147,6 +153,34 @@ dna_specs <- list(
                fill = "#8080FF"),
       # blue, green, white, and red dyes
       discrete = c("#8080FF", "#5AD15A", "#E2E4E4", "#D8383A")
+    )
+  ),
+  # USDA photo K11432-1 of transgenic crops (Stephen Ausmus, public domain):
+  # tomato red #CD2F12 to #E85737, shadow #971B0E, highlight #F1DECA, green
+  # #728436 to #B3C96C, blue cloth #423BAB. No free photo of a Flavr Savr
+  # tomato was found. Green is kept lighter than red for red-green colour
+  # blindness.
+  flavrsavr = list(
+    title_font = "Varela Round", title_weight = 400, title_face = NULL,
+    title_size = 1.5, grid_width = 0.4, mode = "light",
+    light = list(
+      cols = c(bg = "#FBEFE0", frame = "#5F7A24", panel = "#FFFDF8",
+               grid = "#EFE3D2", text = "#3A2A18", title = "#B3260E",
+               strip = "#B3260E", strip_text = "#FFFFFF", key = "#FFFDF8",
+               ink = "#3A2A18", accent = "#7C9A35", colour = "#CD2F12",
+               fill = "#CD2F12"),
+      # tomato red, vine green, cloth blue, stem brown
+      discrete = c("#CD2F12", "#7C9A35", "#423BAB", "#3A2A18")
+    ),
+    # the vine
+    dark = list(
+      cols = c(bg = "#141D0D", frame = "#F05A3C", panel = "#1E2A14",
+               grid = "#384728", text = "#F6E7D3", title = "#FF7A5C",
+               strip = "#A9CC4E", strip_text = "#141D0D", key = "#1E2A14",
+               ink = "#F6E7D3", accent = "#A9CC4E", colour = "#F05A3C",
+               fill = "#F05A3C"),
+      # tomato red, vine green, cloth blue, highlight cream
+      discrete = c("#F05A3C", "#A9CC4E", "#8C8CF0", "#F6E7D3")
     )
   )
 )

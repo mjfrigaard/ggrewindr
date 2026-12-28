@@ -48,6 +48,7 @@ reference:
   - theme_dna
   - theme_cars
   - theme_shoes
+  - theme_sports
 - title: Fonts
   contents:
   - font_path
@@ -68,6 +69,7 @@ articles:
   - theme_shoes
   - theme_snacks
   - theme_soda
+  - theme_sports
   - theme_tech
   - theme_toons
   - theme_toys

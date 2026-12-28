@@ -20,7 +20,7 @@ Each `ggrewindr` theme is built around a 90s toy, snack, TV show, or piece of te
 |---|---|---|
 | [Cars](theme_cars.html) | `theme_cars()` | `"travtek"`, `"digitaldash"`, `"teal"`, `"crt"` |
 | [Consoles](theme_consoles.html) | `theme_consoles()` | `"consolewars"`, `"genesis"`, `"n64"`, `"nes"`, `"rzone"` |
-| [DNA evidence](theme_dna.html) | `theme_dna()` | `"autorad"`, `"str"` |
+| [DNA and biotech](theme_dna.html) | `theme_dna()` | `"autorad"`, `"str"`, `"flavrsavr"` |
 | [Handhelds](theme_handhelds.html) | `theme_handhelds()` | `"gameboy"`, `"gamegear"`, `"tetris"` |
 | [Internet](theme_internet.html) | `theme_internet()` | `"aim"`, `"geocities"`, `"netscape"` |
 | [Media culture](theme_media.html) | `theme_media()` | `"wired"`, `"y2k"`, `"blockbuster"`, `"goosebumps"` |
@@ -29,6 +29,7 @@ Each `ggrewindr` theme is built around a 90s toy, snack, TV show, or piece of te
 | [Shoes](theme_shoes.html) | `theme_shoes()` | `"jordan"`, `"lagear"`, `"britishknights"`, `"reebokpump"`, `"airmax"`, `"docmartens"`, `"timberland"` |
 | [Snacks](theme_snacks.html) | `theme_snacks()` | `"squeezit"`, `"gushers"`, `"happymeal"` |
 | [Sodas](theme_soda.html) | `theme_soda()` | `"oksoda"`, `"surge"`, `"bawls"`, `"orbitz"` |
+| [Sports](theme_sports.html) | `theme_sports()` | `"dreamteam"` |
 | [Tech](theme_tech.html) | `theme_tech()` | `"audrey"`, `"cuseeme"`, `"cuecat"`, `"visor"`, `"microdrive"`, `"palmpilot"`, `"walkman"`, `"talkboy"`, `"pager"` |
 | [Toons](theme_toons.html) | `theme_toons()` | `"snick"` |
 | [Toys](theme_toys.html) | `theme_toys()` | `"bopit"`, `"koosh"`, `"pogs"`, `"supersoaker"`, `"tamagotchi"` |
@@ -58,7 +59,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Barlow Condensed (`theme_tech("walkman")` and `theme_cars("crt")`)
 * Cousine (`theme_soda("oksoda")` and `theme_cars("travtek")`)
 * Kaushan Script (`theme_tech("talkboy")` and `theme_shoes("lagear")`)
-* Arimo (`theme_media("wired")` and `theme_dna()`)
+* Arimo (`theme_media("wired")` and `theme_dna("autorad")` and `"str"`)
 * Permanent Marker (`theme_soda("orbitz")`)
 * Tinos (`theme_internet("netscape")`)
 * Libre Caslon Display (`theme_movies("titanic")`)
@@ -76,7 +77,7 @@ These themes use Arimo for the body text and a display font for the title:
 * PT Mono (`theme_media("y2k")`)
 * Patrick Hand (`theme_snacks("gushers")`)
 * Anton (`theme_pc_games("doom")`)
-* Russo One (`theme_consoles("consolewars")` and `theme_handhelds("gamegear")`)
+* Russo One (`theme_consoles("consolewars")`, `theme_handhelds("gamegear")`, and `theme_sports("dreamteam")`)
 * Special Elite (`theme_shows("seinfeld")`)
 * Cormorant SC (`theme_shows("powerrangers")`)
 * Arvo (`theme_toys("bopit")` and `theme_shoes("timberland")`)
@@ -89,7 +90,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Archivo Black (`theme_tech("pager")` and `theme_shoes("britishknights")`)
 * Noto Sans (`theme_tech("cuseeme")`)
 * Permanent Marker (`theme_tech("cuecat")`)
-* Varela Round (`theme_tech("audrey")`)
+* Varela Round (`theme_tech("audrey")` and `theme_dna("flavrsavr")`)
 
 When a font file can't be found, the theme falls back to `"sans"`. You can also pass any family you've registered with `sysfonts::font_add()`:
 

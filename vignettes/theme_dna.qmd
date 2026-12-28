@@ -1,7 +1,7 @@
 ---
-title: "90s DNA evidence"
+title: "90s DNA and biotech"
 vignette: >
-  %\VignetteIndexEntry{90s DNA evidence}
+  %\VignetteIndexEntry{90s DNA and biotech}
   %\VignetteEngine{quarto::html}
   %\VignetteEncoding{UTF-8}
 knitr:
@@ -14,7 +14,7 @@ knitr:
     fig.showtext: true
 ---
 
-`theme_dna()` covers 90s forensic DNA typing, as described in the National Research Council report *The Evaluation of Forensic DNA Evidence* (1996). Pick one with `variant` (`"autorad"` or `"str"`), and switch between dark and light with `mode`. Both default to light.
+`theme_dna()` covers 90s forensic DNA typing, as described in the National Research Council report *The Evaluation of Forensic DNA Evidence* (1996), and 90s biotech. Pick one with `variant` (`"autorad"`, `"str"`, or `"flavrsavr"`), and switch between dark and light with `mode`. All default to light.
 
 ```{r}
 #| label: setup
@@ -77,4 +77,33 @@ With `mode = "dark"`:
 ```{r}
 #| label: str-dark
 last_plot() + theme_dna("str", base_size = 13, mode = "dark")
+```
+
+## Flavr Savr tomato
+
+Calgene's Flavr Savr tomato reached stores in May 1994, the first genetically engineered whole food sold in the United States. An antisense copy of the polygalacturonase gene slowed the softening of the ripe fruit. `theme_dna("flavrsavr")` takes its colors from a USDA photo of transgenic crops: cream paper, a vine green frame, tomato red strips and title, tomato red, vine green, cloth blue, and stem brown marks, and a Varela Round title. The tomatoes in the photo aren't labeled as Flavr Savr. Below we simulate firmness by days since picking; the numbers are invented.
+
+![Image: Stephen Ausmus, USDA, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:K11432-1_(8454752967).jpg), public domain (cropped).](../man/figures/theme_dna/usda-k11432-1-tomatoes.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: flavrsavr
+set.seed(1994)
+tomatoes <- data.frame(
+  tomato = rep(c("Flavr Savr", "Ordinary"), each = 60),
+  days = runif(120, min = 0, max = 21))
+tomatoes$firmness <- 100 * exp(-ifelse(tomatoes$tomato == "Flavr Savr", 0.03, 0.08) *
+                                 tomatoes$days) + rnorm(120, sd = 5)
+ggplot(tomatoes, aes(x = days, y = firmness, colour = tomato)) +
+  geom_point(size = 2) +
+  labs(title = "Slower to soften", x = "Days since picking",
+       y = "Firmness (% of day 0)", colour = "Tomato",
+       caption = "Simulated data") +
+  theme_dna("flavrsavr", base_size = 13)
+```
+
+With `mode = "dark"`:
+
+```{r}
+#| label: flavrsavr-dark
+last_plot() + theme_dna("flavrsavr", base_size = 13, mode = "dark")
 ```

@@ -1,0 +1,56 @@
+---
+title: "90s sports"
+vignette: >
+  %\VignetteIndexEntry{90s sports}
+  %\VignetteEngine{quarto::html}
+  %\VignetteEncoding{UTF-8}
+knitr:
+  opts_chunk:
+    collapse: true
+    comment: "#>"
+    fig.width: 6
+    fig.asp: 0.667
+    out.width: "100%"
+    fig.showtext: true
+---
+
+`theme_sports()` covers 90s sports. There is one `variant` so far, `"dreamteam"`. Switch between dark and light with `mode`; it defaults to dark.
+
+```{r}
+#| label: setup
+#| message: false
+library(ggrewindr)
+library(ggplot2)
+```
+
+## Dream Team
+
+The 1992 United States men's basketball team was the first to bring active NBA players to the Olympics, and it won gold in Barcelona. `theme_sports("dreamteam")` takes its colors from a photo of David Robinson at the free throw line against Puerto Rico: road jersey navy, a red frame and strips, red, white, maple floor, and blue marks, and a white Russo One title. The navy, red, and blue are brighter than the photo. Below are the team's real Olympic totals from [Wikipedia](https://en.wikipedia.org/wiki/1992_United_States_men%27s_Olympic_basketball_team#Olympic_statistics), with positions from its roster table.
+
+![Image: Ken Hackman, U.S. Air Force, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Dream_Team_at_the_1992_Summer_Olympics.JPEG), public domain.](../man/figures/theme_sports/dream-team-1992-olympics.jpg){width="40%" fig-align="center"}
+
+```{r}
+#| label: dreamteam
+dream_team <- data.frame(
+  player = c("Barkley", "Bird", "Drexler", "Ewing", "Johnson", "Jordan",
+             "Laettner", "Malone", "Mullin", "Pippen", "Robinson", "Stockton"),
+  position = c("Forward", "Forward", "Guard", "Center", "Guard", "Guard",
+               "Forward", "Forward", "Forward", "Forward", "Center", "Guard"),
+  fgm = c(59, 25, 37, 33, 17, 51, 9, 40, 39, 28, 27, 4),
+  fga = c(83, 48, 64, 53, 30, 113, 20, 62, 63, 47, 47, 8),
+  threes = c(7, 9, 6, 0, 6, 4, 2, 0, 14, 5, 0, 1),
+  ftm = c(19, 8, 4, 10, 8, 13, 18, 24, 11, 11, 18, 2))
+dream_team$points <- with(dream_team, 2 * fgm + threes + ftm)
+ggplot(dream_team, aes(x = fga, y = points, colour = position)) +
+  geom_point(size = 3) +
+  labs(title = "Dream Team scoring", x = "Shots attempted", y = "Points",
+       colour = "Position", caption = "1992 Olympics, tournament totals") +
+  theme_sports("dreamteam", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: dreamteam-light
+last_plot() + theme_sports("dreamteam", base_size = 13, mode = "light")
+```

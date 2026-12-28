@@ -2,10 +2,10 @@
 % Please edit documentation in R/theme_dna.R
 \name{theme_dna}
 \alias{theme_dna}
-\title{90s DNA evidence theme}
+\title{90s DNA and biotech theme}
 \usage{
 theme_dna(
-  variant = c("autorad", "str"),
+  variant = c("autorad", "str", "flavrsavr"),
   mode = NULL,
   base_size = 15,
   base_family = NULL,
@@ -13,7 +13,7 @@ theme_dna(
 )
 }
 \arguments{
-\item{variant}{One of \code{"autorad"} (the default) or \code{"str"}.}
+\item{variant}{One of \code{"autorad"} (the default), \code{"str"}, or \code{"flavrsavr"}.}
 
 \item{mode}{\code{"dark"} or \code{"light"}. Defaults to the variant's own look.}
 
@@ -31,7 +31,7 @@ A \code{ggplot2} theme object.
 \description{
 A \code{ggplot2} theme built from 90s forensic DNA typing, as described in the
 National Research Council report \emph{The Evaluation of Forensic DNA Evidence}
-(1996):
+(1996), and from 90s biotech:
 }
 \details{
 \itemize{
@@ -41,9 +41,14 @@ band dark and film blue marks, and a bold Arimo title.
 \item \code{"str"}: an STR electropherogram (NIST): a white panel, gray locus box
 strips, blue, green, black, and red dye channel marks, and a bold Arimo
 title.
+\item \code{"flavrsavr"}: the Flavr Savr tomato (1994), the first genetically
+engineered whole food sold in the United States, from a USDA photo of
+transgenic crops: cream paper, a vine green frame, tomato red strips and
+title, tomato red, vine green, cloth blue, and stem brown (cream in dark
+mode) marks, and a Varela Round title.
 }
 
-Every variant has a dark and a light mode. Both default to light.
+Every variant has a dark and a light mode. All default to light.
 }
 \examples{
 library(ggplot2)
@@ -54,4 +59,5 @@ p + theme_dna("autorad", base_family = "sans", title_family = "sans")
 p + theme_dna("autorad", mode = "dark", base_family = "sans",
               title_family = "sans")
 p + theme_dna("str", base_family = "sans", title_family = "sans")
+p + theme_dna("flavrsavr", base_family = "sans", title_family = "sans")
 }

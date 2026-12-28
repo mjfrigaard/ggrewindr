@@ -17,10 +17,16 @@ test_that("theme_dna keeps each variant's default look", {
   expect_equal(thm$palette.fill.discrete,
                c("#3A3AE6", "#2E9A2E", "#1E1E1E", "#B01E1E"))
   expect_no_error(ggplot2::ggplotGrob(dna_plot() + thm))
+  thm <- theme_dna("flavrsavr", base_family = "sans", title_family = "sans")
+  expect_equal(thm$plot.background$fill, "#FBEFE0")
+  expect_equal(thm$geom$fill, "#CD2F12")
+  expect_equal(thm$palette.fill.discrete,
+               c("#CD2F12", "#7C9A35", "#423BAB", "#3A2A18"))
+  expect_no_error(ggplot2::ggplotGrob(dna_plot() + thm))
 })
 
 test_that("theme_dna has a dark and light mode for every variant", {
-  for (v in c("autorad", "str")) {
+  for (v in c("autorad", "str", "flavrsavr")) {
     for (m in c("dark", "light")) {
       thm <- theme_dna(v, mode = m, base_family = "sans",
                        title_family = "sans")
@@ -31,6 +37,8 @@ test_that("theme_dna has a dark and light mode for every variant", {
                          title_family = "sans")$plot.background$fill, "#0F1A24")
   expect_equal(theme_dna("str", mode = "dark", base_family = "sans",
                          title_family = "sans")$plot.background$fill, "#000000")
+  expect_equal(theme_dna("flavrsavr", mode = "dark", base_family = "sans",
+                         title_family = "sans")$plot.background$fill, "#141D0D")
 })
 
 test_that("theme_dna rejects unknown variants and modes", {

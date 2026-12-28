@@ -6,9 +6,9 @@
 
 <!-- badges: end -->
 
-`ggrewindr` is a collection of late 90s `ggplot2` themes in 15 families:
-sodas, cars, shoes, consoles, handhelds, movies, TV shows, cartoons, the internet,
-tech, media, PC games, toys, snacks, and DNA evidence. Pick a reference with `variant`
+`ggrewindr` is a collection of late 90s `ggplot2` themes in 16 families:
+sodas, cars, shoes, sports, consoles, handhelds, movies, TV shows, cartoons, the internet,
+tech, media, PC games, toys, snacks, and DNA and biotech. Pick a reference with `variant`
 and switch between dark and light with `mode`. Most themes sample their
 palette from a freely licensed image of their reference, and every palette
 is checked for text contrast and color blind separation. Nine themes
@@ -80,6 +80,7 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_tech("talkboy")` | Talkboy | Frequency polygons (recorded message lengths) |
 | `theme_dna("autorad")` | RFLP autoradiograph on a light box (NCI photo) | Bar graphs (D2S44 allele counts by bin) |
 | `theme_dna("str")` | STR electropherogram (NIST) | Faceted spike plots (STR peak heights by locus) |
+| `theme_dna("flavrsavr")` | Flavr Savr tomato (1994; USDA photo of transgenic crops) | Scatter plots (firmness by days since picking) |
 | `theme_cars("travtek")` | TravTek in-car navigation (1992) | Dodged bar graphs (trip planning time by display) |
 | `theme_cars("digitaldash")` | Digital dashboard (Mercury Grand Marquis) | Line graphs (fuel economy by road) |
 | `theme_cars("teal")` | Teal paint (Chevrolet Cavalier, Bright Aqua) | Line graphs (teal share of new cars by vehicle type) |
@@ -91,6 +92,7 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_shoes("airmax")` | Nike Air Max 95 (Grape) | Overlapping densities (mile times) |
 | `theme_shoes("docmartens")` | Dr. Martens boots | Violin plots (days to break in) |
 | `theme_shoes("timberland")` | Timberland 6 inch boots | Histograms (pairs by size) |
+| `theme_sports("dreamteam")` | 1992 Olympic Dream Team | Scatter plots (points by shots attempted) |
 
 The two graphs below use `theme_soda("oksoda")` and
 `theme_tech("talkboy")` with simulated data.
