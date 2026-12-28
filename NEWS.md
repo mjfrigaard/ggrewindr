@@ -1,4 +1,4 @@
-# ggrewindr (development version)
+# ggrewindr 0.4.0
 
 * New `theme_sports()` family for 90s sports, with a dark and a light `mode`:
     * `theme_sports("dreamteam")`: the 1992 United States Olympic basketball team, from a U.S. Air Force photo (public domain), with a Russo One title. Defaults to dark.
