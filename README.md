@@ -86,6 +86,7 @@ Each theme pairs with simulated data that fits its reference.
 | `theme_cars("teal")` | Teal paint (Chevrolet Cavalier, Bright Aqua) | Line graphs (teal share of new cars by vehicle type) |
 | `theme_cars("crt")` | GM CRT touchscreen (late 80s) | Bar graphs (screen touches by page) |
 | `theme_cars("countach")` | Lamborghini Countach 25th Anniversary (1988) | Bar graphs (cars built by version) |
+| `theme_cars("f1lm")` | McLaren F1 LM (1995) | Bar graphs (cars built by version) |
 | `theme_shoes("jordan")` | Air Jordan XI (1995) | Jittered points (vertical leap by shoe) |
 | `theme_shoes("lagear")` | L.A. Gear Regulator (1991 and 1992) | Line graphs (air left after inflating) |
 | `theme_shoes("britishknights")` | British Knights print ads | Faceted bar graphs (pairs sold by season) |

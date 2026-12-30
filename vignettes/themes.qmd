@@ -18,7 +18,7 @@ Each `ggrewindr` theme is built around a 90s toy, snack, TV show, or piece of te
 
 | Article | Function | Variants |
 |---|---|---|
-| [Cars](theme_cars.html) | `theme_cars()` | `"travtek"`, `"digitaldash"`, `"teal"`, `"crt"`, `"countach"` |
+| [Cars](theme_cars.html) | `theme_cars()` | `"travtek"`, `"digitaldash"`, `"teal"`, `"crt"`, `"countach"`, `"f1lm"` |
 | [Consoles](theme_consoles.html) | `theme_consoles()` | `"consolewars"`, `"genesis"`, `"n64"`, `"nes"`, `"rzone"` |
 | [DNA and biotech](theme_dna.html) | `theme_dna()` | `"autorad"`, `"str"`, `"flavrsavr"` |
 | [Handhelds](theme_handhelds.html) | `theme_handhelds()` | `"gameboy"`, `"gamegear"`, `"tetris"` |
@@ -80,6 +80,7 @@ These themes use Arimo for the body text and a display font for the title:
 * Russo One (`theme_consoles("consolewars")`, `theme_handhelds("gamegear")`, and `theme_sports("dreamteam")`)
 * Special Elite (`theme_shows("seinfeld")`)
 * Michroma (`theme_cars("countach")`)
+* Chakra Petch (`theme_cars("f1lm")`)
 * Cormorant SC (`theme_shows("powerrangers")`)
 * Arvo (`theme_toys("bopit")` and `theme_shoes("timberland")`)
 * Comic Neue (`theme_internet("geocities")`)

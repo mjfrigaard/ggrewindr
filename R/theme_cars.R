@@ -21,12 +21,18 @@
 #'   white, turn signal amber, and wheel silver marks, and a red Michroma
 #'   title. Light mode has a black frame and strips, with black marks for
 #'   white.
+#' * `"f1lm"`: the McLaren F1 LM (1995). Light mode is the exterior: a papaya
+#'   orange frame, black carbon strips and title, and a pale gray background.
+#'   Dark mode is the interior: bare carbon, a charcoal suede panel, a gray suede frame,
+#'   and papaya strips like the driver's seat. Both have papaya, black (white
+#'   in dark mode), harness buckle blue, and suede gray marks, and a slanted
+#'   Chakra Petch title.
 #'
 #' Every variant has a dark and a light mode. TravTek, the digital dash,
-#' the CRT, and the Countach default to dark, teal to light.
+#' the CRT, and the Countach default to dark, teal and the F1 LM to light.
 #'
 #' @param variant One of `"travtek"` (the default), `"digitaldash"`,
-#'     `"teal"`, `"crt"`, or `"countach"`.
+#'     `"teal"`, `"crt"`, `"countach"`, or `"f1lm"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Arimo, which
@@ -49,8 +55,9 @@
 #'                title_family = "sans")
 #' p + theme_cars("crt", base_family = "sans", title_family = "sans")
 #' p + theme_cars("countach", base_family = "sans", title_family = "sans")
+#' p + theme_cars("f1lm", base_family = "sans", title_family = "sans")
 theme_cars <- function(variant = c("travtek", "digitaldash", "teal", "crt",
-                                   "countach"),
+                                   "countach", "f1lm"),
                        mode = NULL,
                        base_size = 15,
                        base_family = NULL,
@@ -242,6 +249,35 @@ cars_specs <- list(
                fill = "#C4161C"),
       # paint red, trim black, turn signal amber, wheel silver
       discrete = c("#C4161C", "#1A1A1C", "#B8801A", "#7C8288")
+    )
+  ),
+  # McLaren F1 LM. Exterior (Clement Bucco-Lechat, CC BY-SA 3.0, and Chelsea
+  # Jay, CC BY-SA 4.0): papaya #FB9003 to #F7A403, shadow #BF6208, carbon
+  # #110C0D. Interior (Chelsea Jay, linked not bundled): seat #FDA906, suede
+  # #463E3D to #9F9893, carbon #110807, blue harness buckle #1851BC. Papaya
+  # marks are darkened on white, and blue is brightened on charcoal.
+  f1lm = list(
+    title_font = "Chakra Petch Italic", title_weight = 700, title_face = NULL,
+    title_size = 1.7, grid_width = 0.4, mode = "light",
+    # the exterior
+    light = list(
+      cols = c(bg = "#EDEAE7", frame = "#FB9003", panel = "#FFFFFF",
+               grid = "#E6E2DF", text = "#110F10", title = "#110F10",
+               strip = "#110F10", strip_text = "#FB9003", key = "#FFFFFF",
+               ink = "#110F10", accent = "#1851BC", colour = "#D06A00",
+               fill = "#D06A00"),
+      # papaya shadow, carbon black, buckle blue, suede gray
+      discrete = c("#D06A00", "#1A1718", "#1851BC", "#8A8588")
+    ),
+    # the interior
+    dark = list(
+      cols = c(bg = "#110F10", frame = "#5C575B", panel = "#2B2627",
+               grid = "#463E3D", text = "#F2EEE9", title = "#FB9003",
+               strip = "#FB9003", strip_text = "#110F10", key = "#2B2627",
+               ink = "#F2EEE9", accent = "#5B9BF0", colour = "#FB9003",
+               fill = "#FB9003"),
+      # papaya, white, buckle blue, suede gray
+      discrete = c("#FB9003", "#F2EEE9", "#5B9BF0", "#8F898C")
     )
   )
 )

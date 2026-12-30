@@ -5,7 +5,7 @@
 \title{90s car theme}
 \usage{
 theme_cars(
-  variant = c("travtek", "digitaldash", "teal", "crt", "countach"),
+  variant = c("travtek", "digitaldash", "teal", "crt", "countach", "f1lm"),
   mode = NULL,
   base_size = 15,
   base_family = NULL,
@@ -14,7 +14,7 @@ theme_cars(
 }
 \arguments{
 \item{variant}{One of \code{"travtek"} (the default), \code{"digitaldash"},
-\code{"teal"}, \code{"crt"}, or \code{"countach"}.}
+\code{"teal"}, \code{"crt"}, \code{"countach"}, or \code{"f1lm"}.}
 
 \item{mode}{\code{"dark"} or \code{"light"}. Defaults to the variant's own look.}
 
@@ -53,10 +53,16 @@ Rosso Siviglia: a black interior, a red frame and strips, paint red,
 white, turn signal amber, and wheel silver marks, and a red Michroma
 title. Light mode has a black frame and strips, with black marks for
 white.
+\item \code{"f1lm"}: the McLaren F1 LM (1995). Light mode is the exterior: a papaya
+orange frame, black carbon strips and title, and a pale gray background.
+Dark mode is the interior: bare carbon, a charcoal suede panel, a gray suede frame,
+and papaya strips like the driver's seat. Both have papaya, black (white
+in dark mode), harness buckle blue, and suede gray marks, and a slanted
+Chakra Petch title.
 }
 
 Every variant has a dark and a light mode. TravTek, the digital dash,
-the CRT, and the Countach default to dark, teal to light.
+the CRT, and the Countach default to dark, teal and the F1 LM to light.
 }
 \examples{
 library(ggplot2)
@@ -69,4 +75,5 @@ p + theme_cars("teal", mode = "dark", base_family = "sans",
                title_family = "sans")
 p + theme_cars("crt", base_family = "sans", title_family = "sans")
 p + theme_cars("countach", base_family = "sans", title_family = "sans")
+p + theme_cars("f1lm", base_family = "sans", title_family = "sans")
 }

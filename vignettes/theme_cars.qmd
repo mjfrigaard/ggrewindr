@@ -14,7 +14,7 @@ knitr:
     fig.showtext: true
 ---
 
-`theme_cars()` covers 90s cars and weird 90s car trends. Pick one with `variant` (`"travtek"`, `"digitaldash"`, `"teal"`, `"crt"`, or `"countach"`), and switch between dark and light with `mode`. Teal defaults to light, the others to dark.
+`theme_cars()` covers 90s cars and weird 90s car trends. Pick one with `variant` (`"travtek"`, `"digitaldash"`, `"teal"`, `"crt"`, `"countach"`, or `"f1lm"`), and switch between dark and light with `mode`. Teal and the F1 LM default to light, the others to dark.
 
 ```{r}
 #| label: setup
@@ -157,4 +157,32 @@ With `mode = "light"`:
 ```{r}
 #| label: countach-light
 last_plot() + theme_cars("countach", base_size = 13, mode = "light")
+```
+
+## McLaren F1 LM
+
+McLaren built five F1 LMs, plus a prototype, to honor the five F1 GTRs that finished the 1995 24 Hours of Le Mans, including the winner. `theme_cars("f1lm")` uses the outside of the car for light mode and the inside for dark mode. The exterior has a papaya orange frame, black carbon strips, a pale gray background, papaya, black, blue, and gray marks, and a slanted Chakra Petch title. Below are the number of F1s built of each version, from [Wikipedia](https://en.wikipedia.org/wiki/McLaren_F1).
+
+![Image: Clément Bucco-Lechat, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Geneva_MotorShow_2013_-_McLaren_F1_LM.jpg), CC BY-SA 3.0.](../man/figures/theme_cars/mclaren-f1-lm-geneva-2013.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: f1lm
+f1 <- data.frame(
+  version = c("F1", "GTR", "Prototypes", "LM", "GT"),
+  use = c("Road", "Race", "Prototype", "Road", "Road"),
+  built = c(64, 28, 7, 5, 2))
+f1$version <- factor(f1$version, levels = f1$version)
+f1$use <- factor(f1$use, levels = c("Road", "Race", "Prototype"))
+ggplot(f1, aes(x = version, y = built, fill = use)) +
+  geom_col(colour = NA) +
+  labs(title = "McLaren F1", subtitle = "106 cars built, 1992 to 1998",
+       x = NULL, y = "Cars", fill = NULL) +
+  theme_cars("f1lm", base_size = 13)
+```
+
+`mode = "dark"` is the [interior](https://commons.wikimedia.org/wiki/File:1995_McLaren_F1_LM_6.1_Interior.jpg) (photo by Chelsea Jay): bare carbon, charcoal suede, a gray suede frame, strips and marks in the papaya of the driver's seat, and the blue of the harness buckle:
+
+```{r}
+#| label: f1lm-dark
+last_plot() + theme_cars("f1lm", base_size = 13, mode = "dark")
 ```
