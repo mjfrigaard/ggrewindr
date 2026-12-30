@@ -1,6 +1,6 @@
 #' 90s car theme
 #'
-#' A `ggplot2` theme built from weird 90s car trends:
+#' A `ggplot2` theme built from 90s cars and weird 90s car trends:
 #'
 #' * `"travtek"`: TravTek (1992), the in-car navigation test run in 100
 #'   Oldsmobile Toronados in Orlando: a black dashboard, a charcoal CRT,
@@ -16,12 +16,17 @@
 #' * `"crt"`: a late 80s GM CRT touchscreen showing its navigation compass:
 #'   a dark bezel, a blue screen with a green grid, orange button strips,
 #'   green, orange, white, and pink marks, and a Barlow Condensed title.
+#' * `"countach"`: the Lamborghini Countach 25th Anniversary (1988 to 1990) in
+#'   Rosso Siviglia: a black interior, a red frame and strips, paint red,
+#'   white, turn signal amber, and wheel silver marks, and a red Michroma
+#'   title. Light mode has a black frame and strips, with black marks for
+#'   white.
 #'
-#' Every variant has a dark and a light mode. TravTek, the digital dash, and
-#' the CRT default to dark, teal to light.
+#' Every variant has a dark and a light mode. TravTek, the digital dash,
+#' the CRT, and the Countach default to dark, teal to light.
 #'
 #' @param variant One of `"travtek"` (the default), `"digitaldash"`,
-#'     `"teal"`, or `"crt"`.
+#'     `"teal"`, `"crt"`, or `"countach"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Arimo, which
@@ -43,7 +48,9 @@
 #' p + theme_cars("teal", mode = "dark", base_family = "sans",
 #'                title_family = "sans")
 #' p + theme_cars("crt", base_family = "sans", title_family = "sans")
-theme_cars <- function(variant = c("travtek", "digitaldash", "teal", "crt"),
+#' p + theme_cars("countach", base_family = "sans", title_family = "sans")
+theme_cars <- function(variant = c("travtek", "digitaldash", "teal", "crt",
+                                   "countach"),
                        mode = NULL,
                        base_size = 15,
                        base_family = NULL,
@@ -209,6 +216,32 @@ cars_specs <- list(
                fill = "#1418B8"),
       # screen blue, grid green, button orange, bezel black
       discrete = c("#1418B8", "#0E8A45", "#C2560A", "#1E1C20")
+    )
+  ),
+  # Lamborghini Countach 25th Anniversary in Rosso Siviglia (Mr.choppers,
+  # CC BY-SA 4.0): paint #900322 to #C2042D and #A60213 to #C21638, amber
+  # turn signals #E58B1E to #F39009, wheel silver #83939E, black interior.
+  # Red is warmed, and brightened in dark mode, for contrast.
+  countach = list(
+    title_font = "Michroma", title_weight = 400, title_face = NULL,
+    title_size = 1.5, grid_width = 0.4, mode = "dark",
+    dark = list(
+      cols = c(bg = "#121113", frame = "#C4161C", panel = "#1C1B1D",
+               grid = "#343236", text = "#F3F1EC", title = "#F0433A",
+               strip = "#C4161C", strip_text = "#FFFFFF", key = "#1C1B1D",
+               ink = "#F3F1EC", accent = "#E8A838", colour = "#F0433A",
+               fill = "#F0433A"),
+      # paint red, white, turn signal amber, wheel silver
+      discrete = c("#F0433A", "#F3F1EC", "#E8A838", "#8E959C")
+    ),
+    light = list(
+      cols = c(bg = "#ECEAE6", frame = "#1A1A1C", panel = "#FFFFFF",
+               grid = "#E2E0DC", text = "#1A1A1C", title = "#C4161C",
+               strip = "#1A1A1C", strip_text = "#FFFFFF", key = "#FFFFFF",
+               ink = "#1A1A1C", accent = "#B8801A", colour = "#C4161C",
+               fill = "#C4161C"),
+      # paint red, trim black, turn signal amber, wheel silver
+      discrete = c("#C4161C", "#1A1A1C", "#B8801A", "#7C8288")
     )
   )
 )

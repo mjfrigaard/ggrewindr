@@ -14,7 +14,7 @@ knitr:
     fig.showtext: true
 ---
 
-`theme_cars()` covers weird 90s car trends. Pick one with `variant` (`"travtek"`, `"digitaldash"`, `"teal"`, or `"crt"`), and switch between dark and light with `mode`. Teal defaults to light, the others to dark.
+`theme_cars()` covers 90s cars and weird 90s car trends. Pick one with `variant` (`"travtek"`, `"digitaldash"`, `"teal"`, `"crt"`, or `"countach"`), and switch between dark and light with `mode`. Teal defaults to light, the others to dark.
 
 ```{r}
 #| label: setup
@@ -130,4 +130,31 @@ With `mode = "light"`:
 ```{r}
 #| label: crt-light
 last_plot() + theme_cars("crt", base_size = 13, mode = "light")
+```
+
+## Lamborghini Countach
+
+Lamborghini built the 25th Anniversary Countach from 1988 to 1990 to celebrate the company's 25 years. `theme_cars("countach")` takes its colors from one painted Rosso Siviglia: a black interior, a red frame and strips, paint red, white, turn signal amber, and wheel silver marks, and a red Michroma title as wide as the car. Its light mode has a black frame and strips. Below are the number of cars built of each version, from [Wikipedia](https://en.wikipedia.org/wiki/Lamborghini_Countach#Production_figures) (the prototype is left out).
+
+![Image: Mr.choppers, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1989_Lamborghini_Countach_25th_Anniversary_in_Rosso_Siviglia,_front_left.jpg), CC BY-SA 4.0.](../man/figures/theme_cars/lamborghini-countach-25th-anniversary.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: countach
+countach <- data.frame(
+  version = c("LP400", "LP400 S", "LP500 S", "5000 QV", "25th"),
+  engine = c("3.9 L", "3.9 L", "4.8 L", "5.2 L", "5.2 L"),
+  built = c(157, 237, 321, 610, 657))
+countach$version <- factor(countach$version, levels = countach$version)
+ggplot(countach, aes(x = version, y = built, fill = engine)) +
+  geom_col(colour = NA) +
+  labs(title = "Countach", subtitle = "Cars built, 1974 to 1990",
+       x = NULL, y = "Cars", fill = "Engine") +
+  theme_cars("countach", base_size = 13)
+```
+
+With `mode = "light"`:
+
+```{r}
+#| label: countach-light
+last_plot() + theme_cars("countach", base_size = 13, mode = "light")
 ```

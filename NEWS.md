@@ -1,3 +1,7 @@
+# ggrewindr (development version)
+
+* `theme_cars("countach")`: the Lamborghini Countach 25th Anniversary (1988 to 1990) in Rosso Siviglia, with a Michroma title. It has a dark and a light `mode` and defaults to dark. The Michroma font (SIL Open Font License) now ships with the package.
+
 # ggrewindr 0.4.0
 
 * New `theme_sports()` family for 90s sports, with a dark and a light `mode`:

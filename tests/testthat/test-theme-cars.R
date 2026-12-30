@@ -9,7 +9,8 @@ test_that("theme_cars keeps each variant's default look", {
     travtek = c(bg = "#1C1D1E", fill = "#7EC5D7"),
     digitaldash = c(bg = "#121412", fill = "#3FECBA"),
     teal = c(bg = "#E3EAEC", fill = "#126692"),
-    crt = c(bg = "#1E1C20", fill = "#3FD46E")
+    crt = c(bg = "#1E1C20", fill = "#3FD46E"),
+    countach = c(bg = "#121113", fill = "#F0433A")
   )
   for (v in names(expected)) {
     thm <- theme_cars(v, base_family = "sans", title_family = "sans")
@@ -21,7 +22,7 @@ test_that("theme_cars keeps each variant's default look", {
 })
 
 test_that("theme_cars has a dark and light mode for every variant", {
-  for (v in c("travtek", "digitaldash", "teal", "crt")) {
+  for (v in c("travtek", "digitaldash", "teal", "crt", "countach")) {
     for (m in c("dark", "light")) {
       thm <- theme_cars(v, mode = m, base_family = "sans", title_family = "sans")
       expect_no_error(ggplot2::ggplotGrob(cars_plot() + thm))
@@ -31,6 +32,8 @@ test_that("theme_cars has a dark and light mode for every variant", {
                           title_family = "sans")$plot.background$fill, "#E6E7E8")
   expect_equal(theme_cars("teal", mode = "dark", base_family = "sans",
                           title_family = "sans")$plot.background$fill, "#1E2125")
+  expect_equal(theme_cars("countach", mode = "light", base_family = "sans",
+                          title_family = "sans")$plot.background$fill, "#ECEAE6")
 })
 
 test_that("theme_cars rejects unknown variants and modes", {

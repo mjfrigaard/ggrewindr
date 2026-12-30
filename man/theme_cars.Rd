@@ -5,7 +5,7 @@
 \title{90s car theme}
 \usage{
 theme_cars(
-  variant = c("travtek", "digitaldash", "teal", "crt"),
+  variant = c("travtek", "digitaldash", "teal", "crt", "countach"),
   mode = NULL,
   base_size = 15,
   base_family = NULL,
@@ -14,7 +14,7 @@ theme_cars(
 }
 \arguments{
 \item{variant}{One of \code{"travtek"} (the default), \code{"digitaldash"},
-\code{"teal"}, or \code{"crt"}.}
+\code{"teal"}, \code{"crt"}, or \code{"countach"}.}
 
 \item{mode}{\code{"dark"} or \code{"light"}. Defaults to the variant's own look.}
 
@@ -30,7 +30,7 @@ font when it's available, otherwise \code{"sans"}.}
 A \code{ggplot2} theme object.
 }
 \description{
-A \code{ggplot2} theme built from weird 90s car trends:
+A \code{ggplot2} theme built from 90s cars and weird 90s car trends:
 }
 \details{
 \itemize{
@@ -48,10 +48,15 @@ lamp, bumper black, and highlight blue marks, and a Barlow title.
 \item \code{"crt"}: a late 80s GM CRT touchscreen showing its navigation compass:
 a dark bezel, a blue screen with a green grid, orange button strips,
 green, orange, white, and pink marks, and a Barlow Condensed title.
+\item \code{"countach"}: the Lamborghini Countach 25th Anniversary (1988 to 1990) in
+Rosso Siviglia: a black interior, a red frame and strips, paint red,
+white, turn signal amber, and wheel silver marks, and a red Michroma
+title. Light mode has a black frame and strips, with black marks for
+white.
 }
 
-Every variant has a dark and a light mode. TravTek, the digital dash, and
-the CRT default to dark, teal to light.
+Every variant has a dark and a light mode. TravTek, the digital dash,
+the CRT, and the Countach default to dark, teal to light.
 }
 \examples{
 library(ggplot2)
@@ -63,4 +68,5 @@ p + theme_cars("digitaldash", base_family = "sans", title_family = "sans")
 p + theme_cars("teal", mode = "dark", base_family = "sans",
                title_family = "sans")
 p + theme_cars("crt", base_family = "sans", title_family = "sans")
+p + theme_cars("countach", base_family = "sans", title_family = "sans")
 }
