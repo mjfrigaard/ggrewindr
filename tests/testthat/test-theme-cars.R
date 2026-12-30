@@ -11,7 +11,8 @@ test_that("theme_cars keeps each variant's default look", {
     teal = c(bg = "#E3EAEC", fill = "#126692"),
     crt = c(bg = "#1E1C20", fill = "#3FD46E"),
     countach = c(bg = "#121113", fill = "#F0433A"),
-    f1lm = c(bg = "#EDEAE7", fill = "#D06A00")
+    f1lm = c(bg = "#EDEAE7", fill = "#D06A00"),
+    viper = c(bg = "#0A0F24", fill = "#6A93F5")
   )
   for (v in names(expected)) {
     thm <- theme_cars(v, base_family = "sans", title_family = "sans")
@@ -23,7 +24,8 @@ test_that("theme_cars keeps each variant's default look", {
 })
 
 test_that("theme_cars has a dark and light mode for every variant", {
-  for (v in c("travtek", "digitaldash", "teal", "crt", "countach", "f1lm")) {
+  for (v in c("travtek", "digitaldash", "teal", "crt", "countach", "f1lm",
+              "viper")) {
     for (m in c("dark", "light")) {
       thm <- theme_cars(v, mode = m, base_family = "sans", title_family = "sans")
       expect_no_error(ggplot2::ggplotGrob(cars_plot() + thm))
@@ -37,6 +39,8 @@ test_that("theme_cars has a dark and light mode for every variant", {
                           title_family = "sans")$plot.background$fill, "#ECEAE6")
   expect_equal(theme_cars("f1lm", mode = "dark", base_family = "sans",
                           title_family = "sans")$plot.background$fill, "#110F10")
+  expect_equal(theme_cars("viper", mode = "light", base_family = "sans",
+                          title_family = "sans")$plot.background$fill, "#E4E7EC")
 })
 
 test_that("theme_cars rejects unknown variants and modes", {

@@ -2,6 +2,7 @@
 
 * `theme_cars("countach")`: the Lamborghini Countach 25th Anniversary (1988 to 1990) in Rosso Siviglia, with a Michroma title. It has a dark and a light `mode` and defaults to dark. The Michroma font (SIL Open Font License) now ships with the package.
 * `theme_cars("f1lm")`: the McLaren F1 LM (1995), with a slanted Chakra Petch title. The light `mode` (the default) is the papaya orange exterior, and the dark `mode` is the carbon and suede interior. The Chakra Petch font (SIL Open Font License) now ships with the package.
+* `theme_cars("viper")`: the second generation Dodge Viper GTS (1996 to 2002), with a Sedgwick Ave Display title. The dark `mode` (the default) is blue with white stripes, and the light `mode` is silver with blue stripes. The Sedgwick Ave Display font (SIL Open Font License) now ships with the package.
 
 # ggrewindr 0.4.0
 

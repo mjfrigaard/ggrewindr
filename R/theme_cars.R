@@ -27,12 +27,19 @@
 #'   and papaya strips like the driver's seat. Both have papaya, black (white
 #'   in dark mode), harness buckle blue, and suede gray marks, and a slanted
 #'   Chakra Petch title.
+#' * `"viper"`: the second generation Dodge Viper GTS (1996 to 2002) in blue:
+#'   a blue frame, white strips like its racing stripes, and a white title on
+#'   navy. Light mode is a silver GTS with blue stripes: a silver frame and
+#'   background, with blue strips and title. Both have blue, white (black in
+#'   light mode), red, and yellow marks, and a Sedgwick Ave Display title like
+#'   the Viper badge.
 #'
-#' Every variant has a dark and a light mode. TravTek, the digital dash,
-#' the CRT, and the Countach default to dark, teal and the F1 LM to light.
+#' Every variant has a dark and a light mode. Teal and the F1 LM default to
+#' light, the others to dark.
 #'
 #' @param variant One of `"travtek"` (the default), `"digitaldash"`,
-#'     `"teal"`, `"crt"`, `"countach"`, or `"f1lm"`.
+#'     `"teal"`, `"crt"`, `"countach"`, `"f1lm"`, or
+#'     `"viper"`.
 #' @param mode `"dark"` or `"light"`. Defaults to the variant's own look.
 #' @param base_size Base font size. Defaults to `15`.
 #' @param base_family Base font family. Defaults to Arimo, which
@@ -56,8 +63,9 @@
 #' p + theme_cars("crt", base_family = "sans", title_family = "sans")
 #' p + theme_cars("countach", base_family = "sans", title_family = "sans")
 #' p + theme_cars("f1lm", base_family = "sans", title_family = "sans")
+#' p + theme_cars("viper", base_family = "sans", title_family = "sans")
 theme_cars <- function(variant = c("travtek", "digitaldash", "teal", "crt",
-                                   "countach", "f1lm"),
+                                   "countach", "f1lm", "viper"),
                        mode = NULL,
                        base_size = 15,
                        base_family = NULL,
@@ -278,6 +286,34 @@ cars_specs <- list(
                fill = "#FB9003"),
       # papaya, white, buckle blue, suede gray
       discrete = c("#FB9003", "#F2EEE9", "#5B9BF0", "#8F898C")
+    )
+  ),
+  # Dodge Viper GTS, second generation (SR II). Blue with white stripes
+  # (Greg Gjerdingen, CC BY 2.0; Michael Barera, CC BY-SA 4.0): #19206A to
+  # #1B3FA3 to #5984E9. Other factory cars: red #A60508 to #EA3D45, yellow
+  # #D9AA3B to #EFC157, shadow #AC8023, and silver with blue stripes.
+  viper = list(
+    title_font = "Sedgwick Ave Display", title_weight = 400, title_face = NULL,
+    title_size = 1.9, grid_width = 0.4, mode = "dark",
+    # blue with white stripes
+    dark = list(
+      cols = c(bg = "#0A0F24", frame = "#1B3FA3", panel = "#121A3A",
+               grid = "#26305A", text = "#F4F6FA", title = "#F4F6FA",
+               strip = "#F4F6FA", strip_text = "#1B3FA3", key = "#121A3A",
+               ink = "#F4F6FA", accent = "#EFC157", colour = "#6A93F5",
+               fill = "#6A93F5"),
+      # blue, stripe white, red, yellow
+      discrete = c("#6A93F5", "#F4F6FA", "#F2504F", "#EFC157")
+    ),
+    # silver with blue stripes
+    light = list(
+      cols = c(bg = "#E4E7EC", frame = "#9AA3B0", panel = "#FFFFFF",
+               grid = "#DFE3E9", text = "#14161C", title = "#1B3FA3",
+               strip = "#1B3FA3", strip_text = "#FFFFFF", key = "#FFFFFF",
+               ink = "#14161C", accent = "#C8171F", colour = "#1B3FA3",
+               fill = "#1B3FA3"),
+      # blue, tire black, red, yellow
+      discrete = c("#1B3FA3", "#14161C", "#C8171F", "#B58A1E")
     )
   )
 )

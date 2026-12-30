@@ -5,7 +5,7 @@
 \title{90s car theme}
 \usage{
 theme_cars(
-  variant = c("travtek", "digitaldash", "teal", "crt", "countach", "f1lm"),
+  variant = c("travtek", "digitaldash", "teal", "crt", "countach", "f1lm", "viper"),
   mode = NULL,
   base_size = 15,
   base_family = NULL,
@@ -14,7 +14,8 @@ theme_cars(
 }
 \arguments{
 \item{variant}{One of \code{"travtek"} (the default), \code{"digitaldash"},
-\code{"teal"}, \code{"crt"}, \code{"countach"}, or \code{"f1lm"}.}
+\code{"teal"}, \code{"crt"}, \code{"countach"}, \code{"f1lm"}, or
+\code{"viper"}.}
 
 \item{mode}{\code{"dark"} or \code{"light"}. Defaults to the variant's own look.}
 
@@ -59,10 +60,16 @@ Dark mode is the interior: bare carbon, a charcoal suede panel, a gray suede fra
 and papaya strips like the driver's seat. Both have papaya, black (white
 in dark mode), harness buckle blue, and suede gray marks, and a slanted
 Chakra Petch title.
+\item \code{"viper"}: the second generation Dodge Viper GTS (1996 to 2002) in blue:
+a blue frame, white strips like its racing stripes, and a white title on
+navy. Light mode is a silver GTS with blue stripes: a silver frame and
+background, with blue strips and title. Both have blue, white (black in
+light mode), red, and yellow marks, and a Sedgwick Ave Display title like
+the Viper badge.
 }
 
-Every variant has a dark and a light mode. TravTek, the digital dash,
-the CRT, and the Countach default to dark, teal and the F1 LM to light.
+Every variant has a dark and a light mode. Teal and the F1 LM default to
+light, the others to dark.
 }
 \examples{
 library(ggplot2)
@@ -76,4 +83,5 @@ p + theme_cars("teal", mode = "dark", base_family = "sans",
 p + theme_cars("crt", base_family = "sans", title_family = "sans")
 p + theme_cars("countach", base_family = "sans", title_family = "sans")
 p + theme_cars("f1lm", base_family = "sans", title_family = "sans")
+p + theme_cars("viper", base_family = "sans", title_family = "sans")
 }

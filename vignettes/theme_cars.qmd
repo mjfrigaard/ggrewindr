@@ -14,7 +14,7 @@ knitr:
     fig.showtext: true
 ---
 
-`theme_cars()` covers 90s cars and weird 90s car trends. Pick one with `variant` (`"travtek"`, `"digitaldash"`, `"teal"`, `"crt"`, `"countach"`, or `"f1lm"`), and switch between dark and light with `mode`. Teal and the F1 LM default to light, the others to dark.
+`theme_cars()` covers 90s cars and weird 90s car trends. Pick one with `variant` (`"travtek"`, `"digitaldash"`, `"teal"`, `"crt"`, `"countach"`, `"f1lm"`, or `"viper"`), and switch between dark and light with `mode`. Teal and the F1 LM default to light, the others to dark.
 
 ```{r}
 #| label: setup
@@ -185,4 +185,36 @@ ggplot(f1, aes(x = version, y = built, fill = use)) +
 ```{r}
 #| label: f1lm-dark
 last_plot() + theme_cars("f1lm", base_size = 13, mode = "dark")
+```
+
+## Dodge Viper GTS
+
+The second generation Viper (1996 to 2002) added a coupe, the GTS, which paced the 1996 Indianapolis 500 in blue with white stripes. `theme_cars("viper")` wears the same colors: a navy background, a blue frame, white strips like the racing stripes, blue, white, red, and yellow marks from the factory paints, and a white Sedgwick Ave Display title like the Viper badge. Below are the power and torque of four second generation models, from Wikipedia ([Dodge Viper](https://en.wikipedia.org/wiki/Dodge_Viper) and [Dodge Viper (SR II)](https://en.wikipedia.org/wiki/Dodge_Viper_(SR_II))).
+
+![Image: Greg Gjerdingen, [Wikimedia Commons](https://commons.wikimedia.org/wiki/File:1997_Dodge_Viper_(34313435483).jpg), CC BY 2.0.](../man/figures/theme_cars/dodge-viper-gts-1997.jpg){width="60%" fig-align="center"}
+
+```{r}
+#| label: viper
+viper <- data.frame(
+  model = rep(c("RT/10 (1996)", "GTS (1996)", "GT2 (1998)", "ACR (1999)"), times = 2),
+  body = rep(c("Roadster", "Coupe", "Special edition", "Special edition"), times = 2),
+  measure = rep(c("Horsepower", "Torque (lb-ft)"), each = 4),
+  value = c(415, 450, 460, 460, 488, 490, 500, 500))
+viper$model <- factor(viper$model, levels = rev(unique(viper$model)))
+viper$body <- factor(viper$body, levels = c("Coupe", "Roadster", "Special edition"))
+ggplot(viper, aes(x = value, y = model, colour = body)) +
+  geom_point(size = 4) +
+  facet_wrap(~measure, scales = "free_x") +
+  scale_x_continuous(n.breaks = 4, expand = expansion(mult = 0.15)) +
+  labs(title = "VIPER GTS", x = NULL, y = NULL, colour = NULL) +
+  theme_cars("viper", base_size = 13) +
+  theme(legend.position = "bottom")
+```
+
+`mode = "light"` is a [silver GTS with blue stripes](https://commons.wikimedia.org/wiki/File:Dodge_Viper_GTS_(1998)_(54874572553).jpg):
+
+```{r}
+#| label: viper-light
+last_plot() + theme_cars("viper", base_size = 13, mode = "light") +
+  theme(legend.position = "bottom")
 ```
